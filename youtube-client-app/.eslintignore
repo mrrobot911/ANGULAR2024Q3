@@ -2,3 +2,5 @@ node_modules
 documentation
 dist
 build
+package.json
+package-lock.json
