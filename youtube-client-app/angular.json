@@ -99,6 +99,13 @@
           "options": {
             "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
           }
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy",
+          "options": {
+            "baseHref": "/elidion-netizen-ANGULAR2024Q3/",
+            "repo": "https://github.com/rolling-scopes-school/elidion-netizen-ANGULAR2024Q3"
+          }
         }
       }
     }
