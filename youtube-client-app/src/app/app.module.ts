@@ -3,9 +3,12 @@ import { BrowserModule } from '@angular/platform-browser'
 
 import AppRoutingModule from './app-routing.module'
 import AppComponent from './app.component'
+import SearchItemComponent from './search/search-item/search-item.component'
+import HeaderComponent from './header/header/header.component'
+import SearchResultsComponent from './search/search-results/search-results.component'
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, SearchItemComponent, HeaderComponent, SearchResultsComponent],
   imports: [BrowserModule, AppRoutingModule],
   providers: [],
   bootstrap: [AppComponent],
