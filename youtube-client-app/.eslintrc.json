@@ -33,6 +33,7 @@
             "style": "kebab-case"
           }
         ],
+        "no-console": "off",
         "@typescript-eslint/semi": "off",
         "@typescript-eslint/no-explicit-any": "error"
       }
