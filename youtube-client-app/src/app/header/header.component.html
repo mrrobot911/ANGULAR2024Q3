@@ -1,10 +1,14 @@
 <div class="header">
   <img src="logo.svg" alt="play logo" />
   <mat-form-field class="form_field" appearance="outline">
-    <input matInput placeholder="What are you want to find out?" />
+    <input
+      (change)="putSearchValue($event)"
+      matInput
+      placeholder="What are you want to find out?"
+    />
   </mat-form-field>
-  <button mat-flat-button>Search</button>
-  <button mat-mini-fab class="tune">
+  <button mat-flat-button (click)="searchValue()">Search</button>
+  <button mat-mini-fab class="tune" (click)="toggleFilterBlock()">
     <mat-icon>tune</mat-icon>
   </button>
   <div class="user">

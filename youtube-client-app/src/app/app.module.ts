@@ -6,12 +6,14 @@ import { MatInputModule } from '@angular/material/input'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { MatIconModule } from '@angular/material/icon'
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
+import { provideHttpClient } from '@angular/common/http'
 import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
 import { SearchItemComponent } from './search/search-results/search-item/search-item.component'
 import { HeaderComponent } from './header/header.component'
 import { SearchResultsComponent } from './search/search-results/search-results.component'
 import { FiltersComponent } from './filters/filters.component'
+import { SearchService } from './search/search.service'
 
 @NgModule({
   declarations: [
@@ -31,7 +33,7 @@ import { FiltersComponent } from './filters/filters.component'
     FormsModule,
     ReactiveFormsModule,
   ],
-  providers: [provideAnimationsAsync()],
+  providers: [provideAnimationsAsync(), provideHttpClient(), SearchService],
   bootstrap: [AppComponent],
 })
 export default class AppModule {}

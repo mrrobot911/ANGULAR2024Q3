@@ -7,4 +7,16 @@ import { Component } from '@angular/core'
 })
 export class AppComponent {
   title = 'youtube-client-app'
+
+  isOpenFilterBlock = false
+
+  searchString = ''
+
+  showFilterBlock() {
+    this.isOpenFilterBlock = !this.isOpenFilterBlock
+  }
+
+  searchQuerry(input: string) {
+    this.searchString = input
+  }
 }

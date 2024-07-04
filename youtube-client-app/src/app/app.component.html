@@ -1,5 +1,4 @@
-<router-outlet />
-<youtube-header />
-<youtube-filters />
+<youtube-header (filterBtnClick)="showFilterBlock()" (searchQuery)="searchQuerry($event)" />
+<youtube-filters *ngIf="isOpenFilterBlock" />
 <youtube-search-results />
 <youtube-search-item />

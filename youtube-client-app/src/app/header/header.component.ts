@@ -1,8 +1,28 @@
-import { Component } from '@angular/core'
+import { Component, EventEmitter, Output } from '@angular/core'
 
 @Component({
   selector: 'youtube-header',
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export class HeaderComponent {}
+export class HeaderComponent {
+  @Output() filterBtnClick = new EventEmitter<boolean>()
+
+  @Output() searchQuery = new EventEmitter<string>()
+
+  input = ''
+
+  toggleFilterBlock(): void {
+    this.filterBtnClick.emit()
+  }
+
+  searchValue(): void {
+    this.searchQuery.emit(this.input)
+  }
+
+  putSearchValue(event: Event) {
+    if (event.target instanceof HTMLInputElement) {
+      this.input = event.target.value.trim()
+    }
+  }
+}
