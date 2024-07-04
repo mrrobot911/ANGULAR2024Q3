@@ -5,4 +5,4 @@ import { Component } from '@angular/core'
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export default class HeaderComponent {}
+export class HeaderComponent {}

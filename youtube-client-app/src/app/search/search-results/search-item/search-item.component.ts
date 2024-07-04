@@ -5,4 +5,4 @@ import { Component } from '@angular/core'
   templateUrl: './search-item.component.html',
   styleUrl: './search-item.component.scss',
 })
-export default class SearchItemComponent {}
+export class SearchItemComponent {}
