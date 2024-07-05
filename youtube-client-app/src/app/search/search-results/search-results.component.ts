@@ -15,7 +15,7 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
 
   private subscription!: Subscription
 
-  @Input() filterParams!: Array<string | undefined>
+  @Input() filterParams!: Array<string>
 
   constructor(private searchService: SearchService) {}
 

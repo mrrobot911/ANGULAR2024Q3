@@ -6,14 +6,17 @@ import { Component, EventEmitter, Output } from '@angular/core'
   styleUrl: './filters.component.scss',
 })
 export class FiltersComponent {
-  @Output() filterBtnClick = new EventEmitter<Array<string | undefined>>()
+  @Output() filterBtnClick = new EventEmitter<Array<string>>()
 
   lastWord = ''
 
   sortResults(param: string, word?: string) {
-    if (param !== 'search' || (param === 'search' && word !== '' && word !== this.lastWord)) {
-      this.lastWord = word || ''
-      this.filterBtnClick.emit([param, word])
+    if (word && param === 'search' && word !== '' && word !== this.lastWord) {
+      this.lastWord = word.toLowerCase()
+      this.filterBtnClick.emit([param, word.toLowerCase()])
+    } else if (param !== 'search') {
+      this.lastWord = ''
+      this.filterBtnClick.emit([param])
     }
   }
 }

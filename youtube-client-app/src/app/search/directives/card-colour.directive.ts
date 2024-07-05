@@ -26,7 +26,7 @@ export class CardColourDirective implements OnInit {
     } else {
       color = 'blue'
     }
-    console.log('color:', color)
+
     this.renderer2.setStyle(this.elementRef.nativeElement, 'background-color', color)
   }
 }

@@ -12,7 +12,7 @@ export class AppComponent {
 
   searchString = ''
 
-  filterParams: Array<string | undefined> = []
+  filterParams!: Array<string>
 
   showFilterBlock() {
     this.isOpenFilterBlock = !this.isOpenFilterBlock
@@ -22,7 +22,7 @@ export class AppComponent {
     this.searchString = input
   }
 
-  changeFilterParams(input: Array<string | undefined>) {
+  changeFilterParams(input: Array<string>) {
     this.filterParams = input
     console.log(input)
   }

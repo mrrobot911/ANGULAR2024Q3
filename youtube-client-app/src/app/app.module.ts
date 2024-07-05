@@ -16,6 +16,7 @@ import { HeaderComponent } from './header/header.component'
 import { SearchResultsComponent } from './search/search-results/search-results.component'
 import { FiltersComponent } from './filters/filters.component'
 import { CardColourDirective } from './search/directives/card-colour.directive'
+import { ContainsPipe } from './search/pipes/contains.pipe'
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { CardColourDirective } from './search/directives/card-colour.directive'
     MatIconModule,
     FormsModule,
     ReactiveFormsModule,
+    ContainsPipe,
   ],
   providers: [provideAnimationsAsync(), provideHttpClient()],
   bootstrap: [AppComponent],
