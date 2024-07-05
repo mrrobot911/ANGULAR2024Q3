@@ -3,6 +3,8 @@ import { BrowserModule } from '@angular/platform-browser'
 import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
+import { MatCardModule } from '@angular/material/card'
+import { MatProgressBarModule } from '@angular/material/progress-bar'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { MatIconModule } from '@angular/material/icon'
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
@@ -13,7 +15,7 @@ import { SearchItemComponent } from './search/search-results/search-item/search-
 import { HeaderComponent } from './header/header.component'
 import { SearchResultsComponent } from './search/search-results/search-results.component'
 import { FiltersComponent } from './filters/filters.component'
-import { SearchService } from './search/search.service'
+import { CardColourDirective } from './search/directives/card-colour.directive'
 
 @NgModule({
   declarations: [
@@ -22,6 +24,7 @@ import { SearchService } from './search/search.service'
     HeaderComponent,
     SearchResultsComponent,
     FiltersComponent,
+    CardColourDirective,
   ],
   imports: [
     BrowserModule,
@@ -29,11 +32,13 @@ import { SearchService } from './search/search.service'
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
+    MatCardModule,
+    MatProgressBarModule,
     MatIconModule,
     FormsModule,
     ReactiveFormsModule,
   ],
-  providers: [provideAnimationsAsync(), provideHttpClient(), SearchService],
+  providers: [provideAnimationsAsync(), provideHttpClient()],
   bootstrap: [AppComponent],
 })
 export default class AppModule {}

@@ -1,9 +1,9 @@
 <div class="filter">
   <p>Sorting by:</p>
-  <button mat-button>date</button>
-  <button mat-button>count of views</button>
-  <button mat-button>search</button>
+  <button mat-button (click)="sortResults('date')">date</button>
+  <button mat-button (click)="sortResults('count')">count of views</button>
+  <button mat-button (click)="sortResults('search', word.value)">search</button>
   <mat-form-field class="form_field" appearance="outline">
-    <input class="input_el" matInput />
+    <input #word class="input_el" matInput />
   </mat-form-field>
 </div>

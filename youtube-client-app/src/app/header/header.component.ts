@@ -21,7 +21,7 @@ export class HeaderComponent {
   }
 
   putSearchValue(event: Event) {
-    if (event.target instanceof HTMLInputElement) {
+    if (event.target instanceof HTMLInputElement && event.target.value !== '') {
       this.input = event.target.value.trim()
     }
   }

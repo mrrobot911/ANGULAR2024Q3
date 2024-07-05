@@ -1,1 +1,26 @@
-<p>search-item works!</p>
+<mat-card class="card">
+  <img img mat-card-image [src]="item.snippet.thumbnails.medium.url" alt="video preview" />
+  <mat-card-content>
+    <div class="activity">
+      <div class="card_activity">
+        <mat-icon class="mat-icon">visibility</mat-icon>
+        <span>{{ item.statistics.viewCount }}</span>
+      </div>
+      <div class="card_activity">
+        <mat-icon class="mat-icon">favorite</mat-icon>
+        <span>{{ item.statistics.likeCount }}</span>
+      </div>
+      <div class="card_activity">
+        <mat-icon class="mat-icon">heart_broken</mat-icon>
+        <span>{{ item.statistics.dislikeCount }}</span>
+      </div>
+      <div class="card_activity">
+        <mat-icon class="mat-icon">filter_none</mat-icon>
+        <span>{{ item.statistics.commentCount }}</span>
+      </div>
+    </div>
+    <h4>{{ item.snippet.title }}</h4>
+    <button mat-flat-button>more...</button>
+  </mat-card-content>
+  <div #youtubeCardColour [youtubeCardColour]="item.snippet.publishedAt" class="footer"></div>
+</mat-card>

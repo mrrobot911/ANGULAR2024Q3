@@ -1,1 +1,7 @@
-<p>search-results works!</p>
+<div *ngIf="loaded && data?.items?.length; else noData" class="card-container">
+  <youtube-search-item *ngFor="let item of data.items" [item]="item"></youtube-search-item>
+</div>
+<ng-template #noData>
+  <p *ngIf="!loaded">Loading...</p>
+  <p *ngIf="loaded && !data?.items?.length">An error occurred while fetching data.</p>
+</ng-template>

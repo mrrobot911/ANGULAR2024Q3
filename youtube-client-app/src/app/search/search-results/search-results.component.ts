@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core'
+import { Component, OnInit, OnDestroy, Input } from '@angular/core'
 import { Subscription } from 'rxjs'
 import { SearchResponce } from '../search-response.model'
 import { SearchService } from '../search.service'
@@ -11,14 +11,18 @@ import { SearchService } from '../search.service'
 export class SearchResultsComponent implements OnInit, OnDestroy {
   data!: SearchResponce
 
+  loaded: boolean = false
+
   private subscription!: Subscription
+
+  @Input() filterParams!: Array<string | undefined>
 
   constructor(private searchService: SearchService) {}
 
   ngOnInit(): void {
     this.subscription = this.searchService.getData().subscribe((response) => {
       this.data = response
-      console.log(this.data)
+      this.loaded = true
     })
   }
 

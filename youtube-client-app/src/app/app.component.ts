@@ -12,11 +12,18 @@ export class AppComponent {
 
   searchString = ''
 
+  filterParams: Array<string | undefined> = []
+
   showFilterBlock() {
     this.isOpenFilterBlock = !this.isOpenFilterBlock
   }
 
   searchQuerry(input: string) {
     this.searchString = input
+  }
+
+  changeFilterParams(input: Array<string | undefined>) {
+    this.filterParams = input
+    console.log(input)
   }
 }

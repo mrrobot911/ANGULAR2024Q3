@@ -26,7 +26,7 @@ interface Snippet {
   channelId: string
   title: string
   description: string
-  thumbnail: ThumbnailList
+  thumbnails: ThumbnailList
   channelTitle: string
   tags: Array<string>
   categoryId: string
