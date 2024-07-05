@@ -19,18 +19,6 @@ h4 {
   width: 200px;
 }
 
-:host button {
-  color: #ffffff;
-  background-color: #2f80ed;
-  box-shadow: 2px 0px 4px 0px #2f80ed;
-  flex-shrink: 0;
-  border-radius: 4px;
-  width: 120px;
-  height: 32px;
-  margin-top: auto;
-  font-size: 12px;
-}
-
 :host mat-card-content {
   height: 100%;
   display: flex;

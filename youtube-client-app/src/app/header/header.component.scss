@@ -34,35 +34,19 @@
   width: 400px;
   height: 24px;
   background-color: #efefef;
-  color: #929292;
+  color: #1a1b1f;
   padding: 0px 13px;
-  border: none;
-}
-
-:host button {
-  color: #ffffff;
-  background-color: #2f80ed;
-  box-shadow: 2px 0px 4px 0px #2f80ed;
-  flex-shrink: 0;
-  border-radius: 0px 4px 4px 0px;
-  width: 80px;
-  height: 24px;
-}
-
-:host .tune:hover {
-  scale: 1.2;
-}
-
-:host .tune {
-  border-radius: 4px;
-  margin-left: 20px;
-  width: 24px;
-  transition: all 0.5s ease-in-out;
 }
 
 :host raised-button {
   color: #ffffff;
   background-color: #5ea2ff;
+}
+
+:host youtube-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 :host .user {

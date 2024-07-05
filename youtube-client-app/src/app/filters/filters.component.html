@@ -1,8 +1,12 @@
 <div class="filter">
   <p>Sorting by:</p>
-  <button mat-button (click)="sortResults('date')">date</button>
-  <button mat-button (click)="sortResults('count')">count of views</button>
-  <button mat-button (click)="sortResults('search', word.value)">search</button>
+  <youtube-button content="date" buttonClass="filter" (click)="sortResults('date')" />
+  <youtube-button content="count of views" buttonClass="filter" (click)="sortResults('count')" />
+  <youtube-button
+    content="search"
+    buttonClass="filter"
+    (click)="sortResults('search', word.value)"
+  />
   <mat-form-field class="form_field" appearance="outline">
     <input #word class="input_el" matInput />
   </mat-form-field>

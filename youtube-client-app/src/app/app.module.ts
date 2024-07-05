@@ -1,10 +1,8 @@
 import { NgModule } from '@angular/core'
 import { BrowserModule } from '@angular/platform-browser'
-import { MatButtonModule } from '@angular/material/button'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
 import { MatCardModule } from '@angular/material/card'
-import { MatProgressBarModule } from '@angular/material/progress-bar'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { MatIconModule } from '@angular/material/icon'
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
@@ -17,6 +15,7 @@ import { SearchResultsComponent } from './search/search-results/search-results.c
 import { FiltersComponent } from './filters/filters.component'
 import { CardColourDirective } from './search/directives/card-colour.directive'
 import { ContainsPipe } from './search/pipes/contains.pipe'
+import { ButtonComponent } from './common/components/button/button.component'
 
 @NgModule({
   declarations: [
@@ -30,15 +29,14 @@ import { ContainsPipe } from './search/pipes/contains.pipe'
   imports: [
     BrowserModule,
     AppRoutingModule,
-    MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
     MatCardModule,
-    MatProgressBarModule,
     MatIconModule,
     FormsModule,
     ReactiveFormsModule,
     ContainsPipe,
+    ButtonComponent,
   ],
   providers: [provideAnimationsAsync(), provideHttpClient()],
   bootstrap: [AppComponent],

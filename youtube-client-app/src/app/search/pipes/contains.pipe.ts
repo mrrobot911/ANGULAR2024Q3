@@ -14,25 +14,24 @@ export class ContainsPipe implements PipeTransform {
 
   transform(value: SearchItem[], params?: Array<string>) {
     if (params) {
-      if (params[0] === 'search') {
+      const [cash] = params
+      if (cash === 'search') {
         this.cache = ''
         return value.filter((el) => el.snippet.title.includes(params[1]))
       }
-      if (params[0] !== this.cache && params[0] === 'count') {
-        const [cash] = params
+      if (cash !== this.cache && cash === 'count') {
         this.cache = cash
         return value.sort((a, b) => Number(a.statistics.viewCount) - Number(b.statistics.viewCount))
       }
-      if (params[0] === this.cache && params[0] === 'count') {
+      if (cash === this.cache && cash === 'count') {
         this.cache = ''
         return value.sort((a, b) => Number(b.statistics.viewCount) - Number(a.statistics.viewCount))
       }
-      if (params[0] !== this.cache && params[0] === 'date') {
-        const [cash] = params
+      if (cash !== this.cache && cash === 'date') {
         this.cache = cash
         return value.sort((a, b) => ContainsPipe.getDate(a) - ContainsPipe.getDate(b))
       }
-      if (params[0] === this.cache && params[0] === 'date') {
+      if (cash === this.cache && cash === 'date') {
         this.cache = ''
         return value.sort((a, b) => ContainsPipe.getDate(b) - ContainsPipe.getDate(a))
       }
