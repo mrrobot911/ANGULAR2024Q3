@@ -7,10 +7,10 @@
       placeholder="What are you want to find out?"
     />
   </mat-form-field>
-  <youtube-button type="flat" content="Search" buttonClass="search" (click)="searchValue()" />
-  <youtube-button type="fab" content="tune" (click)="toggleFilterBlock()" />
+  <youtube-button type="flat" buttonClass="search" (click)="searchValue()">Search</youtube-button>
+  <youtube-button type="fab" icon="tune" (click)="toggleFilterBlock()" />
   <div class="user">
     Your Name
-    <youtube-button type="fab" content="account_circle" />
+    <youtube-button icon="account_circle" type="fab" />
   </div>
 </div>

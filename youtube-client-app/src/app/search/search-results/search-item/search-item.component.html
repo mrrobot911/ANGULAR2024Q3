@@ -20,7 +20,7 @@
       </div>
     </div>
     <h4>{{ card.snippet.title }}</h4>
-    <youtube-button type="flat" content="more..." buttonClass="card" />
+    <youtube-button type="flat" buttonClass="card">more...</youtube-button>
   </mat-card-content>
   <div #youtubeCardColour [youtubeCardColour]="card.snippet.publishedAt" class="footer"></div>
 </mat-card>

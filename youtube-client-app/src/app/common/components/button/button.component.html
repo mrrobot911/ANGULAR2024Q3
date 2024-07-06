@@ -6,18 +6,18 @@
 
 <ng-template #iconButton>
   <button mat-icon-button class="tune">
-    <mat-icon>{{ content }}</mat-icon>
+    <mat-icon>{{ icon }}</mat-icon>
   </button>
 </ng-template>
 
 <ng-template #fabButton>
   <button mat-mini-fab class="tune">
-    <mat-icon>{{ content }}</mat-icon>
+    <mat-icon>{{ icon }}</mat-icon>
   </button>
 </ng-template>
 
 <ng-template #defaultButton>
   <button mat-flat-button [ngClass]="buttonClass">
-    {{ content }}
+    <ng-content></ng-content>
   </button>
 </ng-template>

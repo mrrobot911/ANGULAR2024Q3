@@ -18,5 +18,5 @@ export class ButtonComponent {
 
   @Input() buttonClass!: string
 
-  @Input() content: string = ''
+  @Input() icon!: string
 }
