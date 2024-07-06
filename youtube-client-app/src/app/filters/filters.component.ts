@@ -10,13 +10,35 @@ export class FiltersComponent {
 
   private lastWord = ''
 
+  buttons: string[] = ['date', 'count', 'search']
+
+  activeButton = {
+    name: '',
+    duration: '',
+  }
+
   sortResults(param: string, word?: string) {
     if (word && param === 'search' && word !== '' && word !== this.lastWord) {
       this.lastWord = word.toLowerCase()
       this.filterBtnClick.emit([param, word.toLowerCase()])
-    } else if (param !== 'search') {
+    }
+    if (param !== 'search') {
       this.lastWord = ''
       this.filterBtnClick.emit([param])
+    }
+    if (param !== 'search') {
+      if (this.activeButton.name !== param) {
+        this.activeButton.duration = 'asc'
+      }
+      if (this.activeButton.duration === 'asc') {
+        this.activeButton.duration = 'desc'
+      } else {
+        this.activeButton.duration = 'asc'
+      }
+      this.activeButton.name = param
+    } else {
+      this.activeButton.name = ''
+      this.activeButton.duration = ''
     }
   }
 }

@@ -24,6 +24,5 @@ export class AppComponent {
 
   changeFilterParams(input: Array<string>) {
     this.filterParams = input
-    console.log(input)
   }
 }

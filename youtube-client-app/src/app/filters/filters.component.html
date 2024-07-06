@@ -1,12 +1,18 @@
 <div class="filter">
   <p>Sorting by:</p>
-  <youtube-button buttonClass="filter" (click)="sortResults('date')">date</youtube-button>
-  <youtube-button buttonClass="filter" (click)="sortResults('count')"
-    >count of views</youtube-button
-  >
-  <youtube-button buttonClass="filter" (click)="sortResults('search', word.value)"
-    >search</youtube-button
-  >
+  <ng-container *ngFor="let name of buttons">
+    <youtube-button
+      [buttonClass]="
+        name === activeButton.name
+          ? activeButton.duration === 'asc'
+            ? 'filter asc'
+            : 'filter desc'
+          : 'filter'
+      "
+      (click)="name === 'search' ? sortResults(name) : sortResults(name, word.value)"
+      >{{ name === 'count' ? 'count of views' : name }}</youtube-button
+    >
+  </ng-container>
   <mat-form-field class="form_field" appearance="outline">
     <input #word class="input_el" matInput />
   </mat-form-field>

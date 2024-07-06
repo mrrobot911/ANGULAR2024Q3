@@ -42,3 +42,17 @@
   border-radius: 4px;
   font-size: 16px;
 }
+
+:host .asc::after {
+  position: absolute;
+  right: 5px;
+  content: '→';
+  transform: rotate(90deg);
+}
+
+:host .desc::after {
+  position: absolute;
+  right: 5px;
+  content: '→';
+  transform: rotate(-90deg);
+}
