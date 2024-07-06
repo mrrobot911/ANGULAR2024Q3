@@ -4,4 +4,4 @@
   (filterBtnClick)="changeFilterParams($event)"
   [isContent]="searchString"
 />
-<youtube-search-results *ngIf="searchString" [filterParams]="filterParams" />
+<youtube-search-results *ngIf="searchString" [filterParams]="filterParams" [searchStr]="searchString" />

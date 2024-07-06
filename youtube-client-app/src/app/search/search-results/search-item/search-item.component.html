@@ -19,7 +19,7 @@
         <span>{{ card.statistics.commentCount }}</span>
       </div>
     </div>
-    <h4>{{ card.snippet.title }}</h4>
+    <h4 [title]="card.snippet.title">{{ card.snippet.title }}</h4>
     <youtube-button type="flat" buttonClass="card">more...</youtube-button>
   </mat-card-content>
   <div #youtubeCardColour [youtubeCardColour]="card.snippet.publishedAt" class="footer"></div>

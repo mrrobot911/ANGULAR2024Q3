@@ -1,15 +1,18 @@
-import { Component, OnInit, OnDestroy, Input } from '@angular/core'
+import { Component, OnInit, OnDestroy, OnChanges, Input, SimpleChanges } from '@angular/core'
 import { Subscription } from 'rxjs'
 import { SearchResponce } from '../search-response.model'
 import { SearchService } from '../search.service'
+import { SearchItem } from '../search-item.model'
 
 @Component({
   selector: 'youtube-search-results',
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.scss',
 })
-export class SearchResultsComponent implements OnInit, OnDestroy {
-  data!: SearchResponce
+export class SearchResultsComponent implements OnInit, OnDestroy, OnChanges {
+  private response!: SearchResponce
+
+  data!: SearchItem[]
 
   loaded: boolean = false
 
@@ -17,13 +20,22 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
 
   @Input() filterParams!: Array<string>
 
+  @Input() searchStr!: string
+
   constructor(private searchService: SearchService) {}
 
   ngOnInit(): void {
-    this.subscription = this.searchService.getData().subscribe((response) => {
-      this.data = response
+    this.subscription = this.searchService.getData().subscribe((resp) => {
+      this.response = resp
+      this.data = resp.items.filter((el) => el.snippet.title.toLowerCase().includes(this.searchStr))
       this.loaded = true
     })
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['searchStr'] && !changes['searchStr'].firstChange) {
+      this.data = this.response.items.filter((el) => el.snippet.title.toLowerCase().includes(this.searchStr))
+    }
   }
 
   ngOnDestroy(): void {
