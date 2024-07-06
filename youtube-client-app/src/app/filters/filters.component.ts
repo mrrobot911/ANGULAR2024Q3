@@ -8,7 +8,7 @@ import { Component, EventEmitter, Output } from '@angular/core'
 export class FiltersComponent {
   @Output() filterBtnClick = new EventEmitter<Array<string>>()
 
-  lastWord = ''
+  private lastWord = ''
 
   sortResults(param: string, word?: string) {
     if (word && param === 'search' && word !== '' && word !== this.lastWord) {

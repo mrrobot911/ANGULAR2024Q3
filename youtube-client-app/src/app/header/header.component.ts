@@ -10,7 +10,7 @@ export class HeaderComponent {
 
   @Output() searchQuery = new EventEmitter<string>()
 
-  input = ''
+  private input = ''
 
   toggleFilterBlock(): void {
     this.filterBtnClick.emit()

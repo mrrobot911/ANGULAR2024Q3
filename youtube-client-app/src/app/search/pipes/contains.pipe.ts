@@ -6,7 +6,7 @@ import { SearchItem } from '../search-item.model'
   standalone: true,
 })
 export class ContainsPipe implements PipeTransform {
-  cache = ''
+  private cache = ''
 
   private static getDate(value: SearchItem) {
     return new Date(value.snippet.publishedAt).getTime()
