@@ -4,7 +4,7 @@
     <div class="activity">
       <div class="card_activity">
         <mat-icon class="mat-icon">visibility</mat-icon>
-        <span>{{ card.statistics.viewCount }}</span>
+        <span>{{ card.statistics.viewCount | abbreviatedViews }}</span>
       </div>
       <div class="card_activity">
         <mat-icon class="mat-icon">favorite</mat-icon>

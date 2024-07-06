@@ -16,6 +16,7 @@ import { FiltersComponent } from './filters/filters.component'
 import { CardColourDirective } from './search/directives/card-colour.directive'
 import { ContainsPipe } from './search/pipes/contains.pipe'
 import { ButtonComponent } from './common/components/button/button.component'
+import { AbbreviatedViewsPipe } from './search/pipes/abbreviated-views.pipe'
 
 @NgModule({
   declarations: [
@@ -35,8 +36,9 @@ import { ButtonComponent } from './common/components/button/button.component'
     MatIconModule,
     FormsModule,
     ReactiveFormsModule,
-    ContainsPipe,
     ButtonComponent,
+    ContainsPipe,
+    AbbreviatedViewsPipe,
   ],
   providers: [provideAnimationsAsync(), provideHttpClient()],
   bootstrap: [AppComponent],

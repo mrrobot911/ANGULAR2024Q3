@@ -1,12 +1,12 @@
 <div class="filter">
   <p>Sorting by:</p>
-  <youtube-button content="date" buttonClass="filter" (click)="sortResults('date')" />
-  <youtube-button content="count of views" buttonClass="filter" (click)="sortResults('count')" />
-  <youtube-button
-    content="search"
-    buttonClass="filter"
-    (click)="sortResults('search', word.value)"
-  />
+  <youtube-button buttonClass="filter" (click)="sortResults('date')">date</youtube-button>
+  <youtube-button buttonClass="filter" (click)="sortResults('count')"
+    >count of views</youtube-button
+  >
+  <youtube-button buttonClass="filter" (click)="sortResults('search', word.value)"
+    >search</youtube-button
+  >
   <mat-form-field class="form_field" appearance="outline">
     <input #word class="input_el" matInput />
   </mat-form-field>
