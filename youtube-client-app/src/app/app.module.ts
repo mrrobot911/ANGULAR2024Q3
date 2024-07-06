@@ -17,6 +17,7 @@ import { CardColourDirective } from './search/directives/card-colour.directive'
 import { ContainsPipe } from './search/pipes/contains.pipe'
 import { ButtonComponent } from './common/components/button/button.component'
 import { AbbreviatedViewsPipe } from './search/pipes/abbreviated-views.pipe'
+import { ContainWordPipe } from './search/pipes/contain-word.pipe'
 
 @NgModule({
   declarations: [
@@ -39,6 +40,7 @@ import { AbbreviatedViewsPipe } from './search/pipes/abbreviated-views.pipe'
     ButtonComponent,
     ContainsPipe,
     AbbreviatedViewsPipe,
+    ContainWordPipe,
   ],
   providers: [provideAnimationsAsync(), provideHttpClient()],
   bootstrap: [AppComponent],

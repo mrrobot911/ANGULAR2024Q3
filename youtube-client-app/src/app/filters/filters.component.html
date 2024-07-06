@@ -9,7 +9,7 @@
             : 'filter desc'
           : 'filter'
       "
-      (click)="name === 'search' ? sortResults(name) : sortResults(name, word.value)"
+      (click)="name === 'search' ? sortResults(name, word.value) : sortResults(name)"
       >{{ name === 'count' ? 'count of views' : name }}</youtube-button
     >
   </ng-container>

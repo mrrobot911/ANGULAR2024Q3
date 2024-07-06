@@ -1,6 +1,6 @@
 <div *ngIf="loaded && data?.items?.length; else noData" class="card-container">
   <youtube-search-item
-    *ngFor="let item of data.items | contains: filterParams"
+    *ngFor="let item of data.items | contains: filterParams | containWord: filterParams"
     [card]="item"
   ></youtube-search-item>
 </div>
