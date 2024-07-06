@@ -11,22 +11,26 @@ export class CardColourDirective implements OnInit {
     private renderer2: Renderer2,
   ) {}
 
+  private colorMap: [number, string][] = [
+    [180, 'red'],
+    [30, 'yellow'],
+    [7, 'green'],
+  ]
+
+  private getColorForTime(time: number): string {
+    const entry = this.colorMap.find(([num]) => time > num)
+    return entry ? entry[1] : 'blue'
+  }
+
   ngOnInit() {
     const currentDate = new Date()
     const publicationDate = new Date(this.date)
     const time = (currentDate.getTime() - publicationDate.getTime()) / (1000 * 60 * 60 * 24)
-    let color: string
 
-    if (time > 180) {
-      color = 'red'
-    } else if (time > 30) {
-      color = 'yellow'
-    } else if (time > 7) {
-      color = 'green'
-    } else {
-      color = 'blue'
-    }
-
-    this.renderer2.setStyle(this.elementRef.nativeElement, 'background-color', color)
+    this.renderer2.setStyle(
+      this.elementRef.nativeElement,
+      'background-color',
+      this.getColorForTime(time),
+    )
   }
 }
