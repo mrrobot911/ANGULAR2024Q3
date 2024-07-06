@@ -60,8 +60,9 @@
   align-items: center;
 }
 
-@media (max-width: 1300px) {
+@media (max-width: 1440px) {
   :host .header > :last-child {
     position: static;
+    margin-left: 30px;
   }
 }
