@@ -49,6 +49,12 @@
   align-items: center;
 }
 
+:host .searchForm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 :host .user {
   display: flex;
   align-items: center;
