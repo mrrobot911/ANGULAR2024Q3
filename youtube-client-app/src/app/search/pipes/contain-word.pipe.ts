@@ -6,14 +6,12 @@ import { SearchItem } from '../search-item.model'
   standalone: true,
 })
 export class ContainWordPipe implements PipeTransform {
-  lastWord = ''
-
-  transform(value: SearchItem[], params?: Array<string>) {
+  // eslint-disable-next-line class-methods-use-this
+  transform(value: SearchItem[], params: Array<string>) {
     if (params) {
       const [, word] = params
       if (word) {
-        this.lastWord = word
-        return value.filter((el) => el.snippet.title.toLowerCase().includes(this.lastWord))
+        return value.filter((el) => el.snippet.title.toLowerCase().includes(word))
       }
     }
     return value
