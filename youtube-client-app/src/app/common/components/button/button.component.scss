@@ -47,12 +47,12 @@
   position: absolute;
   right: 5px;
   content: '→';
-  transform: rotate(90deg);
+  transform: rotate(-90deg);
 }
 
 :host .desc::after {
   position: absolute;
   right: 5px;
   content: '→';
-  transform: rotate(-90deg);
+  transform: rotate(90deg);
 }

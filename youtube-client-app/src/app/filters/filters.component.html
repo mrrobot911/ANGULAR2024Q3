@@ -2,14 +2,10 @@
   <p>Sorting by:</p>
   <ng-container *ngFor="let name of buttons">
     <youtube-button
-      [buttonClass]="
-        name === activeButton.name
-          ? activeButton.duration === 'asc'
-            ? 'filter asc'
-            : 'filter desc'
-          : 'filter'
-      "
-      (click)="name === 'search' ? sortResults(name, word.value) : sortResults(name)"
+      (click)="name === 'search' ? sortByWord(name, word.value) : sortByValue(name)"
+      [open]="isContent"
+      [buttonClass]="'filter'"
+      [youtubeButtonSort]="name"
       >{{ name === 'count' ? 'count of views' : name }}</youtube-button
     >
   </ng-container>

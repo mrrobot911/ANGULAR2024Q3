@@ -12,7 +12,9 @@ export class AppComponent {
 
   searchString = ''
 
-  filterParams!: Array<string>
+  filterWord!: Array<string>
+
+  filterValue!: string
 
   showFilterBlock() {
     this.isOpenFilterBlock = !this.isOpenFilterBlock
@@ -22,7 +24,11 @@ export class AppComponent {
     this.searchString = input
   }
 
-  changeFilterParams(input: Array<string>) {
-    this.filterParams = input
+  changeFilterWord(input: Array<string>) {
+    this.filterWord = input
+  }
+
+  changeFilterValue(input: string) {
+    this.filterValue = input
   }
 }

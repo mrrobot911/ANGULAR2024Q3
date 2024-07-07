@@ -18,7 +18,9 @@ export class SearchResultsComponent implements OnInit, OnDestroy, OnChanges {
 
   private subscription!: Subscription
 
-  @Input() filterParams!: Array<string>
+  @Input() filterWord!: Array<string>
+
+  @Input() filterValue!: string
 
   @Input() searchStr!: string
 

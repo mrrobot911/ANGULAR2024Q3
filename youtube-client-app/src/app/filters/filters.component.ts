@@ -10,22 +10,24 @@ import { FiltersControllerService } from './filters.controller'
 export class FiltersComponent {
   @Input() isContent!: string
 
-  @Output() filterBtnClick = new EventEmitter<Array<string>>()
+  @Output() filterWord = new EventEmitter<Array<string>>()
+
+  @Output() filterValue = new EventEmitter<string>()
 
   buttons: string[] = ['date', 'count', 'search']
 
   constructor(private service: FiltersControllerService) {}
 
-  get activeButton() {
-    return this.service.activeButton
+  sortByWord(param: string, word: string) {
+    if (this.isContent) {
+      this.filterWord.emit([param, word])
+      this.service.resetResults()
+    }
   }
 
-  sortResults(param: string, word?: string) {
+  sortByValue(param: string) {
     if (this.isContent) {
-      const results = this.service.sortResults(param, word)
-      if (results) {
-        this.filterBtnClick.emit(results)
-      }
+      this.filterValue.emit(this.service.sortResults(param))
     }
   }
 }

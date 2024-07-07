@@ -1,7 +1,13 @@
 <youtube-header (filterBtnClick)="showFilterBlock()" (searchQuery)="searchQuerry($event)" />
 <youtube-filters
   *ngIf="isOpenFilterBlock"
-  (filterBtnClick)="changeFilterParams($event)"
+  (filterValue)="changeFilterValue($event)"
+  (filterWord)="changeFilterWord($event)"
   [isContent]="searchString"
 />
-<youtube-search-results *ngIf="searchString" [filterParams]="filterParams" [searchStr]="searchString" />
+<youtube-search-results
+  *ngIf="searchString"
+  [filterWord]="filterWord"
+  [filterValue]="filterValue"
+  [searchStr]="searchString"
+/>

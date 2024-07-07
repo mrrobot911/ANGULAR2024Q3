@@ -1,8 +1,8 @@
-import { ContainsPipe } from './contains.pipe'
+import { SortPipe } from './sort.pipe'
 
-describe('ContainsPipe', () => {
+describe('SortPipe', () => {
   it('create an instance', () => {
-    const pipe = new ContainsPipe()
+    const pipe = new SortPipe()
     expect(pipe).toBeTruthy()
   })
 })

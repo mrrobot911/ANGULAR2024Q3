@@ -14,10 +14,11 @@ import { HeaderComponent } from './header/header.component'
 import { SearchResultsComponent } from './search/search-results/search-results.component'
 import { FiltersComponent } from './filters/filters.component'
 import { CardColourDirective } from './search/directives/card-colour.directive'
-import { ContainsPipe } from './search/pipes/contains.pipe'
+import { SortPipe } from './search/pipes/sort.pipe'
 import { ButtonComponent } from './common/components/button/button.component'
 import { AbbreviatedViewsPipe } from './search/pipes/abbreviated-views.pipe'
 import { ContainWordPipe } from './search/pipes/contain-word.pipe'
+import { ButtonSortDirective } from './search/directives/button-sort.directive'
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { ContainWordPipe } from './search/pipes/contain-word.pipe'
     SearchResultsComponent,
     FiltersComponent,
     CardColourDirective,
+    ButtonSortDirective,
   ],
   imports: [
     BrowserModule,
@@ -38,7 +40,7 @@ import { ContainWordPipe } from './search/pipes/contain-word.pipe'
     FormsModule,
     ReactiveFormsModule,
     ButtonComponent,
-    ContainsPipe,
+    SortPipe,
     AbbreviatedViewsPipe,
     ContainWordPipe,
   ],

@@ -13,8 +13,9 @@ export class ContainWordPipe implements PipeTransform {
       const [, word] = params
       if (word) {
         this.lastWord = word
+        return value.filter((el) => el.snippet.title.toLowerCase().includes(this.lastWord))
       }
     }
-    return value.filter((el) => el.snippet.title.toLowerCase().includes(this.lastWord))
+    return value
   }
 }
