@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { Observable } from 'rxjs'
-import { SearchResponce } from './search-response.model'
+import { SearchResponce } from '../models/search-response.model'
 
 @Injectable({
   providedIn: 'root',

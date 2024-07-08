@@ -27,10 +27,6 @@ export class CardColourDirective implements OnInit {
     const publicationDate = new Date(this.date)
     const time = (currentDate.getTime() - publicationDate.getTime()) / (1000 * 60 * 60 * 24)
 
-    this.renderer2.setStyle(
-      this.elementRef.nativeElement,
-      'background-color',
-      this.getColorForTime(time),
-    )
+    this.renderer2.setStyle(this.elementRef.nativeElement, 'background-color', this.getColorForTime(time))
   }
 }

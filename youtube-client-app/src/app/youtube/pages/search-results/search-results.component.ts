@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy, OnChanges, Input, SimpleChanges } from '@angular/core'
 import { Subscription } from 'rxjs'
-import { SearchResponce } from '../search-response.model'
-import { SearchService } from '../search.service'
-import { SearchItem } from '../search-item.model'
+import { SearchResponce } from '../../models/search-response.model'
+import { SearchItem } from '../../models/search-item.model'
+import { SearchService } from '../../services/search.service'
 
 @Component({
   selector: 'youtube-search-results',
