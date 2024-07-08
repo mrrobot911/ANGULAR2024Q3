@@ -16,15 +16,12 @@ export class ButtonSortDirective {
   ) {}
 
   @HostListener('click') onClick() {
-    if (!this.open) {
+    if (!this.open || this.name === 'search') {
       return
     }
     const buttons = this.elementRef.nativeElement.parentElement.querySelectorAll('youtube-button button')
     const currentButton = this.elementRef.nativeElement.querySelector('button')
 
-    if (this.name === 'search') {
-      return
-    }
     buttons.forEach((button: HTMLElement) => {
       if (button !== currentButton) {
         this.renderer2.removeClass(button, 'asc')
@@ -32,10 +29,9 @@ export class ButtonSortDirective {
       }
     })
 
-    const button = this.elementRef.nativeElement.querySelector('button')
-    const currentClass = button.classList.contains('asc') ? 'desc' : 'asc'
-    this.renderer2.removeClass(button, 'asc')
-    this.renderer2.removeClass(button, 'desc')
-    this.renderer2.addClass(button, currentClass)
+    const currentClass = currentButton.classList.contains('asc') ? 'desc' : 'asc'
+    this.renderer2.removeClass(currentButton, 'asc')
+    this.renderer2.removeClass(currentButton, 'desc')
+    this.renderer2.addClass(currentButton, currentClass)
   }
 }
