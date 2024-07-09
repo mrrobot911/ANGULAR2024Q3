@@ -1,9 +1,9 @@
-<div class="filter">
+<div class="filter" *ngIf="isOpened()">
   <p>Sorting by:</p>
   <ng-container *ngFor="let name of buttons">
     <youtube-button
-      (click)="name === 'search' ? sortByWord(name, word.value) : sortByValue(name)"
-      [open]="isContent"
+      (click)="name === 'search' ? sortByWord(word.value) : sortByValue(name)"
+      [open]="hasSearchWord()"
       [buttonClass]="'filter'"
       [youtubeButtonSort]="name"
       >{{ name === 'count' ? 'count of views' : name }}</youtube-button

@@ -1,4 +1,6 @@
-import { Component, EventEmitter, Output } from '@angular/core'
+import { Component } from '@angular/core'
+import { WordSearchService } from '../../service/word-search.service'
+import { ToggleFilterBlockService } from '../../service/toggle-filter-block.service'
 
 @Component({
   selector: 'youtube-header',
@@ -6,23 +8,26 @@ import { Component, EventEmitter, Output } from '@angular/core'
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  @Output() filterBtnClick = new EventEmitter<boolean>()
+  constructor(
+    private searchService: WordSearchService,
+    private toggleService: ToggleFilterBlockService,
+  ) {}
 
-  @Output() searchQuery = new EventEmitter<string>()
-
-  private input = ''
+  private searchWord!: string
 
   toggleFilterBlock(): void {
-    this.filterBtnClick.emit()
+    this.toggleService.setToggle()
   }
 
-  searchValue(): void {
-    this.searchQuery.emit(this.input)
+  submitSearch() {
+    if (this.searchWord) {
+      this.searchService.setSearchWord(this.searchWord)
+    }
   }
 
   putSearchValue(event: Event) {
     if (event.target instanceof HTMLInputElement && event.target.value !== '') {
-      this.input = event.target.value.trim()
+      this.searchWord = event.target.value.trim()
     }
   }
 }

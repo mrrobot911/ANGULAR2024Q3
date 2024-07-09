@@ -1,15 +1,18 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, SimpleChanges } from '@angular/core'
+import { Component, OnInit, OnDestroy } from '@angular/core'
 import { Subscription } from 'rxjs'
 import { SearchResponce } from '../../models/search-response.model'
 import { SearchItem } from '../../models/search-item.model'
-import { SearchService } from '../../services/search.service'
+import { HttpSearchService } from '../../services/http-search.service'
+import { WordSearchService } from '../../../core/service/word-search.service'
+import { FilterByValueService } from '../../services/filter-by-value.service'
+import { FilterByWordService } from '../../services/filter-by-word.service'
 
 @Component({
   selector: 'youtube-search-results',
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.scss',
 })
-export class SearchResultsComponent implements OnInit, OnDestroy, OnChanges {
+export class SearchResultsComponent implements OnInit, OnDestroy {
   private response!: SearchResponce
 
   data!: SearchItem[]
@@ -18,26 +21,28 @@ export class SearchResultsComponent implements OnInit, OnDestroy, OnChanges {
 
   private subscription!: Subscription
 
-  @Input() filterWord!: Array<string>
+  constructor(
+    private searchService: HttpSearchService,
+    private searchWordService: WordSearchService,
+    private filterValueService: FilterByValueService,
+    private filterWordService: FilterByWordService,
+  ) {}
 
-  @Input() filterValue!: string
+  getFilterValue() {
+    return this.filterValueService.getDirection()
+  }
 
-  @Input() searchStr!: string
-
-  constructor(private searchService: SearchService) {}
+  getFilterWord() {
+    return this.filterWordService.getFilterWord()
+  }
 
   ngOnInit(): void {
     this.subscription = this.searchService.getData().subscribe((resp) => {
+      const word = this.searchWordService.getSearchWord()
       this.response = resp
-      this.data = resp.items.filter((el) => el.snippet.title.toLowerCase().includes(this.searchStr))
+      this.data = resp.items.filter((el) => el.snippet.title.toLowerCase().includes(word))
       this.loaded = true
     })
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['searchStr'] && !changes['searchStr'].firstChange) {
-      this.data = this.response.items.filter((el) => el.snippet.title.toLowerCase().includes(this.searchStr))
-    }
   }
 
   ngOnDestroy(): void {

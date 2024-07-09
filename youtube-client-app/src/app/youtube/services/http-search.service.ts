@@ -6,7 +6,7 @@ import { SearchResponce } from '../models/search-response.model'
 @Injectable({
   providedIn: 'root',
 })
-export class SearchService {
+export class HttpSearchService {
   private jsonUrl = '/response.json'
 
   constructor(private http: HttpClient) {}
