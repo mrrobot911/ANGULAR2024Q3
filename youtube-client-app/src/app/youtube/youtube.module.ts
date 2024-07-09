@@ -1,8 +1,40 @@
 import { NgModule } from '@angular/core'
 import { CommonModule } from '@angular/common'
+import { MatCardModule } from '@angular/material/card'
+import { MatFormFieldModule } from '@angular/material/form-field'
+import { MatInputModule } from '@angular/material/input'
+import { MatIconModule } from '@angular/material/icon'
+import { FormsModule } from '@angular/forms'
+import { SortPipe } from './pipes/sort.pipe'
+import { ContainWordPipe } from './pipes/contain-word.pipe'
+import { AbbreviatedViewsPipe } from './pipes/abbreviated-views.pipe'
+import { ButtonComponent } from '../shared/components/button/button.component'
+import { CardColourDirective } from './directives/card-colour.directive'
+import { SearchItemComponent } from './components/search-item/search-item.component'
+import { SearchResultsComponent } from './pages/search-results/search-results.component'
+import { FiltersComponent } from './components/filters/filters.component'
+import { ButtonSortDirective } from './directives/button-sort.directive'
 
 @NgModule({
-  declarations: [],
-  imports: [CommonModule],
+  declarations: [
+    CardColourDirective,
+    FiltersComponent,
+    SearchItemComponent,
+    SearchResultsComponent,
+    ButtonSortDirective,
+  ],
+  imports: [
+    CommonModule,
+    SortPipe,
+    ContainWordPipe,
+    AbbreviatedViewsPipe,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    FormsModule,
+    ButtonComponent,
+  ],
+  exports: [SearchItemComponent, SearchResultsComponent, FiltersComponent],
 })
 export class YoutubeModule {}
