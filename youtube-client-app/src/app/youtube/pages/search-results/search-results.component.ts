@@ -1,10 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core'
 import { combineLatest, Subscription } from 'rxjs'
-import { SearchItem } from '../../models/search-item.model'
-import { HttpSearchService } from '../../services/http-search.service'
-import { WordSearchService } from '../../../core/service/word-search.service'
-import { FilterByValueService } from '../../services/filter-by-value.service'
-import { FilterByWordService } from '../../services/filter-by-word.service'
+import { SearchItem } from '@youtube/models/search-item.model'
+import { HttpSearchService } from '@youtube/services/http-search.service'
+import { WordSearchService } from '@core/service/word-search.service'
+import { FilterByValueService } from '@youtube/services/filter-by-value.service'
+import { FilterByWordService } from '@youtube/services/filter-by-word.service'
 
 @Component({
   selector: 'youtube-search-results',

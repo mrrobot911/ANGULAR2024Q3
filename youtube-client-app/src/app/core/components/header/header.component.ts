@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
-import { WordSearchService } from '../../service/word-search.service'
-import { ToggleFilterBlockService } from '../../service/toggle-filter-block.service'
+import { WordSearchService } from '@core/service/word-search.service'
+import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
 
 @Component({
   selector: 'youtube-header',

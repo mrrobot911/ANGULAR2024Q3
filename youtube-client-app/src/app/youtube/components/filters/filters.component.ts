@@ -1,9 +1,9 @@
 import { Component } from '@angular/core'
-import { ToggleFilterBlockService } from '../../../core/service/toggle-filter-block.service'
-import { WordSearchService } from '../../../core/service/word-search.service'
-import { FilterByWordService } from '../../services/filter-by-word.service'
-import { FilterByValueService } from '../../services/filter-by-value.service'
-import { ButtonsName } from '../../../shared/enums/buttonsName'
+import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
+import { WordSearchService } from '@core/service/word-search.service'
+import { FilterByWordService } from '@youtube/services/filter-by-word.service'
+import { FilterByValueService } from '@youtube/services/filter-by-value.service'
+import { ButtonsName } from '@shared/enums/buttonsName'
 
 @Component({
   selector: 'youtube-filters',
