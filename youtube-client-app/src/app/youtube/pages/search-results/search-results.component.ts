@@ -1,6 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core'
-import { Subscription } from 'rxjs'
-import { SearchResponce } from '../../models/search-response.model'
+import { combineLatest, Subscription } from 'rxjs'
 import { SearchItem } from '../../models/search-item.model'
 import { HttpSearchService } from '../../services/http-search.service'
 import { WordSearchService } from '../../../core/service/word-search.service'
@@ -13,8 +12,6 @@ import { FilterByWordService } from '../../services/filter-by-word.service'
   styleUrl: './search-results.component.scss',
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
-  private response!: SearchResponce
-
   data!: SearchItem[]
 
   loaded: boolean = false
@@ -36,10 +33,15 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     return this.filterWordService.getFilterWord()
   }
 
+  isOpen() {
+    return this.searchWordService.getSearchWord()
+  }
+
   ngOnInit(): void {
-    this.subscription = this.searchService.getData().subscribe((resp) => {
-      const word = this.searchWordService.getSearchWord()
-      this.response = resp
+    this.subscription = combineLatest([
+      this.searchService.getData(),
+      this.searchWordService.searchWord$,
+    ]).subscribe(([resp, word]) => {
       this.data = resp.items.filter((el) => el.snippet.title.toLowerCase().includes(word))
       this.loaded = true
     })

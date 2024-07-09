@@ -3,6 +3,7 @@ import { ToggleFilterBlockService } from '../../../core/service/toggle-filter-bl
 import { WordSearchService } from '../../../core/service/word-search.service'
 import { FilterByWordService } from '../../services/filter-by-word.service'
 import { FilterByValueService } from '../../services/filter-by-value.service'
+import { ButtonsName } from '../../../shared/enums/buttonsName'
 
 @Component({
   selector: 'youtube-filters',
@@ -10,7 +11,9 @@ import { FilterByValueService } from '../../services/filter-by-value.service'
   styleUrl: './filters.component.scss',
 })
 export class FiltersComponent {
-  buttons: string[] = ['date', 'count', 'search']
+  buttons: ButtonsName[] = Object.values(ButtonsName)
+
+  btnName = ButtonsName
 
   constructor(
     private valueFilterService: FilterByValueService,

@@ -1,8 +1,10 @@
-<div *ngIf="loaded && data?.length; else noData" class="card-container">
-  <youtube-search-item
-    *ngFor="let item of data | containWord: getFilterWord() | sort: getFilterValue()"
-    [card]="item"
-  ></youtube-search-item>
+<div *ngIf="isOpen()">
+  <div *ngIf="loaded && data?.length; else noData" class="card-container">
+    <youtube-search-item
+      *ngFor="let item of data | containWord: getFilterWord() | sort: getFilterValue()"
+      [card]="item"
+    ></youtube-search-item>
+  </div>
 </div>
 <ng-template #noData>
   <p *ngIf="!loaded" class="spinner">Loading...</p>

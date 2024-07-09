@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core'
-import { ButtonName } from '../../shared/enums/buttonName'
+import { ButtonSortName as btnName } from '../../shared/enums/buttonSortName'
+import { ButtonsName } from '../../shared/enums/buttonsName'
 
 @Injectable({
   providedIn: 'root',
@@ -7,25 +8,20 @@ import { ButtonName } from '../../shared/enums/buttonName'
 export class FilterByValueService {
   private button = ''
 
-  private sortDirection = ButtonName.NoSort
+  private sortDirection = btnName.NoSort
 
-  getDirection(): ButtonName {
+  getDirection(): btnName {
     return this.sortDirection
   }
 
   setDirection(buttonName: string) {
-    if (buttonName === 'date' && this.button !== buttonName) {
+    if (this.button !== buttonName) {
       this.button = buttonName
-      this.sortDirection = ButtonName.DateAsc
-    } else if (buttonName === 'date' && this.button === buttonName) {
-      this.sortDirection = this.sortDirection === ButtonName.DateDesc ? ButtonName.DateAsc : ButtonName.DateDesc
-    } else if (buttonName === 'count' && this.button !== buttonName) {
-      this.button = buttonName
-      this.sortDirection = ButtonName.CountAsc
-    } else if (buttonName === 'count' && this.button === buttonName) {
-      this.sortDirection = this.sortDirection === ButtonName.CountDesc ? ButtonName.CountAsc : ButtonName.CountDesc
+      this.sortDirection = buttonName === ButtonsName.Date ? btnName.DateAsc : btnName.CountAsc
+    } else if (this.sortDirection === btnName.DateAsc || this.sortDirection === btnName.DateDesc) {
+      this.sortDirection = this.sortDirection === btnName.DateAsc ? btnName.DateDesc : btnName.DateAsc
     } else {
-      this.sortDirection = ButtonName.NoSort
+      this.sortDirection = this.sortDirection === btnName.CountAsc ? btnName.CountDesc : btnName.CountAsc
     }
   }
 }

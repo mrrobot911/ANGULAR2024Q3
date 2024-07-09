@@ -1,4 +1,4 @@
-export enum ButtonName {
+export enum ButtonSortName {
   CountAsc = 'countAsc',
   CountDesc = 'countDesc',
   DateAsc = 'dateAsc',
