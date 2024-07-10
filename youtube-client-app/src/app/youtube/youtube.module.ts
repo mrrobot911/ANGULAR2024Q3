@@ -15,6 +15,8 @@ import { SearchResultsComponent } from './pages/search-results/search-results.co
 import { FiltersComponent } from './components/filters/filters.component'
 import { ButtonSortDirective } from './directives/button-sort.directive'
 import { YoutubePageComponent } from './pages/youtube-page/youtube-page.component'
+import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtube-details-page.component'
+import { ActivityStatsComponent } from './components/activity-stats/activity-stats.component'
 
 @NgModule({
   declarations: [
@@ -24,6 +26,8 @@ import { YoutubePageComponent } from './pages/youtube-page/youtube-page.componen
     SearchResultsComponent,
     ButtonSortDirective,
     YoutubePageComponent,
+    YoutubeDetailsPageComponent,
+    ActivityStatsComponent,
   ],
   imports: [
     CommonModule,
