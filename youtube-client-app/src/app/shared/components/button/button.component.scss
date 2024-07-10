@@ -9,6 +9,9 @@
 }
 
 :host .tune {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #ffffff;
   background-color: #2f80ed;
   box-shadow: 2px 0px 4px 0px #2f80ed;

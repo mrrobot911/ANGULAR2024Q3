@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common'
 import { Component, Input } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon'
-import { ButtonType } from '../../enums/buttonType'
+import { ButtonType } from '@shared/enums/buttonType'
 
 @Component({
   selector: 'youtube-button',

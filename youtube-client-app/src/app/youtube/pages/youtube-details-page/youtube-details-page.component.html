@@ -1,26 +1,18 @@
-<!-- <mat-card class="detail-card">
-  <img img mat-card-image [src]="card.snippet.thumbnails.medium.url" alt="video preview" />
-  <mat-card-content>
-    <div class="activity">
-      <div class="card_activity">
-        <mat-icon class="mat-icon">visibility</mat-icon>
-        <span>{{ card.statistics.viewCount | abbreviatedViews }}</span>
-      </div>
-      <div class="card_activity">
-        <mat-icon class="mat-icon">favorite</mat-icon>
-        <span>{{ card.statistics.likeCount }}</span>
-      </div>
-      <div class="card_activity">
-        <mat-icon class="mat-icon">heart_broken</mat-icon>
-        <span>{{ card.statistics.dislikeCount }}</span>
-      </div>
-      <div class="card_activity">
-        <mat-icon class="mat-icon">filter_none</mat-icon>
-        <span>{{ card.statistics.commentCount }}</span>
-      </div>
-    </div>
-    <h4 [title]="card.snippet.title">{{ card.snippet.title }}</h4>
-    <youtube-button type="flat" buttonClass="card">more...</youtube-button>
-  </mat-card-content>
-  <div #youtubeCardColour [youtubeCardColour]="card.snippet.publishedAt" class="footer"></div>
-</mat-card> -->
+<div class="card-container">
+  <youtube-button [type]="buttonType.icon" icon="arrow_back_ios" />
+  <mat-card *ngIf="cardData" class="detail-card">
+    <img img mat-card-image [src]="cardData.snippet.thumbnails.maxres.url" alt="video preview" />
+    <section class="card-content">
+      <mat-card-content>
+        <div class="title">
+          <h4>{{ cardData.snippet.title }}</h4>
+          <p>{{ cardData.snippet.publishedAt | date: 'fullDate' }}</p>
+        </div>
+        <p class="description-title">Description:</p>
+        <p class="description-text">{{ cardData.snippet.description }}</p>
+        <youtube-activity-stats class="activity" [card]="cardData" />
+      </mat-card-content>
+      <div #youtubeCardColour [youtubeCardColour]="cardData.snippet.publishedAt" class="footer"></div>
+    </section>
+  </mat-card>
+</div>
