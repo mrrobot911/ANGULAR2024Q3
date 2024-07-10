@@ -14,6 +14,7 @@ import { SearchItemComponent } from './components/search-item/search-item.compon
 import { SearchResultsComponent } from './pages/search-results/search-results.component'
 import { FiltersComponent } from './components/filters/filters.component'
 import { ButtonSortDirective } from './directives/button-sort.directive'
+import { YoutubePageComponent } from './pages/youtube-page/youtube-page.component'
 
 @NgModule({
   declarations: [
@@ -22,6 +23,7 @@ import { ButtonSortDirective } from './directives/button-sort.directive'
     SearchItemComponent,
     SearchResultsComponent,
     ButtonSortDirective,
+    YoutubePageComponent,
   ],
   imports: [
     CommonModule,
