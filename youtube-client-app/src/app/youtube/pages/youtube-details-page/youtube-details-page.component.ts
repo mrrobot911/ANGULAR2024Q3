@@ -1,3 +1,4 @@
+import { Location } from '@angular/common'
 import { Component, OnDestroy, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { ButtonType } from '@shared/enums/buttonType'
@@ -18,6 +19,7 @@ export class YoutubeDetailsPageComponent implements OnInit, OnDestroy {
   cardData!: SearchItem
 
   constructor(
+    private location: Location,
     private searchService: HttpSearchService,
     private route: ActivatedRoute,
   ) {}
@@ -35,5 +37,9 @@ export class YoutubeDetailsPageComponent implements OnInit, OnDestroy {
     if (this.subscription) {
       this.subscription.unsubscribe()
     }
+  }
+
+  goBack() {
+    this.location.back()
   }
 }

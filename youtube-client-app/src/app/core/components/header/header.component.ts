@@ -1,19 +1,31 @@
-import { Component } from '@angular/core'
+import { Component, OnInit } from '@angular/core'
 import { WordSearchService } from '@core/service/word-search.service'
 import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
+import { NavigationEnd, Router } from '@angular/router'
 
 @Component({
   selector: 'youtube-header',
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
+  isSearchPage: boolean = true
+
   constructor(
+    private router: Router,
     private searchService: WordSearchService,
     private toggleService: ToggleFilterBlockService,
   ) {}
 
   private searchWord!: string
+
+  ngOnInit(): void {
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.isSearchPage = this.router.url.endsWith('/search')
+      }
+    })
+  }
 
   toggleFilterBlock(): void {
     this.toggleService.setToggle()

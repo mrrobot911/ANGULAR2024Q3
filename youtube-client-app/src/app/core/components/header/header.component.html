@@ -11,7 +11,7 @@
     </mat-form-field>
     <youtube-button type="flat" buttonClass="search" (click)="searchForm.ngSubmit.emit()">Search</youtube-button>
   </form>
-  <youtube-button type="fab" icon="tune" (click)="toggleFilterBlock()" />
+  <youtube-button *ngIf="isSearchPage" type="fab" icon="tune" (click)="toggleFilterBlock()" />
   <div class="user">
     Your Name
     <youtube-button icon="account_circle" type="fab" />

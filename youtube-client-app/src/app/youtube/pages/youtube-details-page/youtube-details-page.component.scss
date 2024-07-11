@@ -14,7 +14,7 @@
       background-color: #e5e5e5;
       img {
         width: 729px;
-        object-fit: cover;
+        object-fit: fill;
       }
       .card-content {
         display: flex;
@@ -28,19 +28,27 @@
           flex-grow: 1;
           padding: 0;
           padding-left: 34px;
+          padding-right: 20px;
           .title {
             display: flex;
             flex-direction: row;
             align-items: center;
+            justify-content: space-between;
             h4 {
               width: 248px;
+              height: 38px;
               font-size: 24px;
-              white-space: nowrap;
+              white-space: wrap;
               overflow: hidden;
             }
             p {
               font-size: 10px;
             }
+          }
+          .description-text {
+            height: 300px;
+            overflow: hidden;
+            overflow-y: scroll;
           }
           .description-title {
             text-align: start;

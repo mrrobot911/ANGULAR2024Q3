@@ -2,8 +2,10 @@
   <img img mat-card-image [src]="card.snippet.thumbnails.medium.url" alt="video preview" />
   <mat-card-content>
     <youtube-activity-stats [card]="card" />
-    <h4>{{ card.snippet.title }}</h4>
-    <youtube-button [type]="buttonType.flat" buttonClass="card">more...</youtube-button>
+    <h4 [title]="card.snippet.title">{{ card.snippet.title }}</h4>
+    <youtube-button [type]="buttonType.flat" buttonClass="card" (click)="openDetails(card.id)"
+      >more...</youtube-button
+    >
   </mat-card-content>
   <div #youtubeCardColour [youtubeCardColour]="card.snippet.publishedAt" class="footer"></div>
 </mat-card>

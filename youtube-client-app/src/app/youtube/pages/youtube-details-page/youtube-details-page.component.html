@@ -1,11 +1,11 @@
 <div class="card-container">
-  <youtube-button [type]="buttonType.icon" icon="arrow_back_ios" />
+  <youtube-button [type]="buttonType.icon" icon="arrow_back_ios" (click)="goBack()" />
   <mat-card *ngIf="cardData" class="detail-card">
-    <img img mat-card-image [src]="cardData.snippet.thumbnails.maxres.url" alt="video preview" />
+    <img img mat-card-image [src]="cardData.snippet.thumbnails.maxres.url" alt="cardData." />
     <section class="card-content">
       <mat-card-content>
         <div class="title">
-          <h4>{{ cardData.snippet.title }}</h4>
+          <h4 [title]="cardData.snippet.title">{{ cardData.snippet.title }}</h4>
           <p>{{ cardData.snippet.publishedAt | date: 'fullDate' }}</p>
         </div>
         <p class="description-title">Description:</p>
