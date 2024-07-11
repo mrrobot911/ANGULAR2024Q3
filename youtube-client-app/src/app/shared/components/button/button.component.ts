@@ -12,11 +12,13 @@ import { ButtonType } from '@shared/enums/buttonType'
   styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
-  buttonType = ButtonType
+  btnType = ButtonType
 
-  @Input() type: keyof typeof ButtonType = this.buttonType.flat
+  @Input() buttonType: keyof typeof ButtonType = this.btnType.flat
 
   @Input() buttonClass!: string
 
   @Input() icon!: string
+
+  @Input() size!: string
 }

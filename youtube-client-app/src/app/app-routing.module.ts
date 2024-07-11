@@ -10,6 +10,10 @@ const routes: Routes = [
     component: MainPageComponent,
     children: [
       {
+        path: 'auth',
+        loadChildren: () => import('@auth/auth-routing.module').then((m) => m.AuthRoutingModule),
+      },
+      {
         path: 'youtube',
         loadChildren: () => import('@youtube/youtube-routing.module').then((m) => m.YoutubeRoutingModule),
       },

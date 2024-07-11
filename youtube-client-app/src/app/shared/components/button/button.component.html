@@ -1,7 +1,7 @@
-<ng-container [ngSwitch]="type">
-  <ng-container *ngSwitchCase="buttonType.icon" [ngTemplateOutlet]="iconButton" />
-  <ng-container *ngSwitchCase="buttonType.fab" [ngTemplateOutlet]="fabButton" />
-  <ng-container *ngSwitchCase="buttonType.flat" [ngTemplateOutlet]="defaultButton" />
+<ng-container [ngSwitch]="buttonType">
+  <ng-container *ngSwitchCase="btnType.icon" [ngTemplateOutlet]="iconButton" />
+  <ng-container *ngSwitchCase="btnType.fab" [ngTemplateOutlet]="fabButton" />
+  <ng-container *ngSwitchCase="btnType.flat" [ngTemplateOutlet]="defaultButton" />
 </ng-container>
 
 <ng-template #iconButton>
@@ -11,7 +11,7 @@
 </ng-template>
 
 <ng-template #fabButton>
-  <button mat-mini-fab class="tune">
+  <button mat-mini-fab class="tune" [style.width.px]="size" [style.height.px]="size">
     <mat-icon>{{ icon }}</mat-icon>
   </button>
 </ng-template>
