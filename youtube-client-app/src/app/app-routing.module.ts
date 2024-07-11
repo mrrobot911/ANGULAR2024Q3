@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core'
 import { RouterModule, Routes } from '@angular/router'
+import { YoutubeAuthGuard } from '@core/guards/auth.guard'
 import { MainPageComponent } from '@core/pages/main-page/main-page.component'
 import { Page404Component } from '@core/pages/page-404/page-404.component'
 
 const routes: Routes = [
-  { path: '', redirectTo: 'main/youtube', pathMatch: 'full' },
+  { path: '', redirectTo: 'auth', pathMatch: 'full' },
   {
-    path: 'main',
+    path: '',
     component: MainPageComponent,
     children: [
       {
@@ -16,6 +17,7 @@ const routes: Routes = [
       {
         path: 'youtube',
         loadChildren: () => import('@youtube/youtube-routing.module').then((m) => m.YoutubeRoutingModule),
+        canLoad: [YoutubeAuthGuard],
       },
     ],
   },

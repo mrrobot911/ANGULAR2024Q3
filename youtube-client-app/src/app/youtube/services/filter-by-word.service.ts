@@ -6,11 +6,11 @@ import { Injectable } from '@angular/core'
 export class FilterByWordService {
   private word = ''
 
-  getFilterWord() {
+  get filterWord() {
     return this.word && this.word
   }
 
-  setFilterWord(word: string) {
+  set filterWord(word: string) {
     this.word = word
   }
 }

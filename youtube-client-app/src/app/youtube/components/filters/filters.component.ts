@@ -24,13 +24,13 @@ export class FiltersComponent {
 
   sortByWord(word: string) {
     if (this.isOpened()) {
-      this.wordFilterService.setFilterWord(word)
+      this.wordFilterService.filterWord = word
     }
   }
 
   sortByValue(param: string) {
     if (this.isOpened()) {
-      this.valueFilterService.setDirection(param)
+      this.valueFilterService.direction = param
     }
   }
 

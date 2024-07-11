@@ -1,12 +1,14 @@
-<mat-card class="login-form">
+<mat-card class="login-card">
   <h4>Login</h4>
-  <form [formGroup]="form" class="loginForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="form" class="login-form" (ngSubmit)="onSubmit()">
     <mat-form-field class="form-field" appearance="outline">
-      <input formControlName="login" matInput placeholder="What are you want to find out?" />
+      <mat-label>Login</mat-label>
+      <input formControlName="login" matInput placeholder="Enter your login" />
     </mat-form-field>
     <mat-form-field class="form-field" appearance="outline">
-      <input formControlName="password" matInput placeholder="What are you want to find out?" />
+      <mat-label>Password</mat-label>
+      <input formControlName="password" matInput placeholder="Enter your password" />
     </mat-form-field>
-    <youtube-button buttonType="flat" buttonClass="search" type="submit">Search</youtube-button>
+    <youtube-button [buttonType]="buttonType.flat" buttonClass="card" type="submit">Login</youtube-button>
   </form>
 </mat-card>

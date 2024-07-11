@@ -10,11 +10,11 @@ export class FilterByValueService {
 
   private sortDirection = btnName.NoSort
 
-  getDirection(): btnName {
+  get direction(): btnName {
     return this.sortDirection
   }
 
-  setDirection(buttonName: string) {
+  set direction(buttonName: string) {
     if (this.button !== buttonName) {
       this.button = buttonName
       this.sortDirection = buttonName === ButtonsName.Date ? btnName.DateAsc : btnName.CountAsc

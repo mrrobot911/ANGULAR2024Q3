@@ -1,4 +1,4 @@
-:host .header {
+:host {
   height: 80px;
   display: flex;
   flex-direction: row;
@@ -7,12 +7,12 @@
   background-color: #e5e5e5;
 }
 
-:host .header > :last-child {
+:host > :last-child {
   position: absolute;
   right: 20%;
 }
 
-:host img {
+img {
   width: 50px;
   height: 50px;
   margin-right: 10px;
@@ -43,25 +43,25 @@
   background-color: #5ea2ff;
 }
 
-:host youtube-button {
+youtube-button {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-:host .searchForm {
+.searchForm {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-:host .user {
+.user {
   display: flex;
   align-items: center;
 }
 
 @media (max-width: 1440px) {
-  :host .header > :last-child {
+  :host > :last-child {
     position: static;
     margin-left: 30px;
   }

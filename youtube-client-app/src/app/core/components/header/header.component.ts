@@ -1,17 +1,27 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, OnDestroy, OnInit } from '@angular/core'
 import { WordSearchService } from '@core/service/word-search.service'
 import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
 import { NavigationEnd, Router } from '@angular/router'
+import { AuthService } from '@auth/service/auth.service'
+import { Subscription } from 'rxjs'
+import { ButtonType } from '@shared/enums/buttonType'
 
 @Component({
   selector: 'youtube-header',
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
   isSearchPage: boolean = true
 
+  buttonType = ButtonType
+
+  UserLogin!: string
+
+  private userNameSubscription!: Subscription
+
   constructor(
+    private auth: AuthService,
     private router: Router,
     private searchService: WordSearchService,
     private toggleService: ToggleFilterBlockService,
@@ -25,10 +35,24 @@ export class HeaderComponent implements OnInit {
         this.isSearchPage = this.router.url.endsWith('/search')
       }
     })
+    this.userNameSubscription = this.auth.userName$.subscribe((userName) => {
+      this.UserLogin = userName
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.userNameSubscription.unsubscribe()
   }
 
   toggleFilterBlock(): void {
     this.toggleService.setToggle()
+  }
+
+  toggleLogin() {
+    if (this.auth.isLoggedIn) {
+      this.auth.logOut()
+      this.router.navigate(['/'])
+    }
   }
 
   submitSearch() {

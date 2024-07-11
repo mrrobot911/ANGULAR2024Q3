@@ -1,5 +1,8 @@
 import { Component } from '@angular/core'
 import { FormBuilder, FormGroup, Validators } from '@angular/forms'
+import { Router } from '@angular/router'
+import { AuthService } from '@auth/service/auth.service'
+import { ButtonType } from '@shared/enums/buttonType'
 
 @Component({
   selector: 'youtube-auth-page',
@@ -9,7 +12,13 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms'
 export class AuthPageComponent {
   form: FormGroup
 
-  constructor(private builder: FormBuilder) {
+  buttonType = ButtonType
+
+  constructor(
+    private builder: FormBuilder,
+    private auth: AuthService,
+    private router: Router,
+  ) {
     this.form = this.builder.group({
       login: ['', Validators.required],
       password: ['', Validators.required],
@@ -18,7 +27,8 @@ export class AuthPageComponent {
 
   onSubmit(): void {
     if (this.form.valid) {
-      console.log('Form submitted!', this.form.value)
+      this.auth.logIn(this.form.value)
+      this.router.navigate(['youtube/search'])
     }
   }
 }

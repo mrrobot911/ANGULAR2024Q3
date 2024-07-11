@@ -26,11 +26,11 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   ) {}
 
   getFilterValue() {
-    return this.filterValueService.getDirection()
+    return this.filterValueService.direction
   }
 
   getFilterWord() {
-    return this.filterWordService.getFilterWord()
+    return this.filterWordService.filterWord
   }
 
   isOpen() {
