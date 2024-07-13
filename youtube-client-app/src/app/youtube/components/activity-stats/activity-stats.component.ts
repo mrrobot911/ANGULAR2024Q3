@@ -8,4 +8,20 @@ import { SearchItem } from '@youtube/models/search-item.model'
 })
 export class ActivityStatsComponent {
   @Input() card!: SearchItem
+
+  get statisticsEntries() {
+    return Object.entries(this.card.statistics)
+      .map(([key, value]) => ({
+        key,
+        value,
+      }))
+      .filter((entry) => entry.value !== '0')
+  }
+
+  iconsMap: { [key: string]: string } = {
+    viewCount: 'visibility',
+    likeCount: 'favorite',
+    dislikeCount: 'heart_broken',
+    commentCount: 'filter_none',
+  }
 }

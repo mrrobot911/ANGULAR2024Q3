@@ -1,18 +1,7 @@
 <div class="activity">
-  <div class="card_activity">
-    <mat-icon class="mat-icon">visibility</mat-icon>
-    <span>{{ card.statistics.viewCount | abbreviatedViews }}</span>
-  </div>
-  <div class="card_activity">
-    <mat-icon class="mat-icon">favorite</mat-icon>
-    <span>{{ card.statistics.likeCount }}</span>
-  </div>
-  <div class="card_activity">
-    <mat-icon class="mat-icon">heart_broken</mat-icon>
-    <span>{{ card.statistics.dislikeCount }}</span>
-  </div>
-  <div class="card_activity">
-    <mat-icon class="mat-icon">filter_none</mat-icon>
-    <span>{{ card.statistics.commentCount }}</span>
+  <div class="card_activity" *ngFor="let entry of statisticsEntries">
+    <mat-icon class="mat-icon">{{ iconsMap[entry.key] }}</mat-icon>
+    <span *ngIf="entry.key !== 'viewCount'; else withPipe">{{ entry.value }}</span>
+    <ng-template #withPipe>{{ entry.value | abbreviatedViews }}</ng-template>
   </div>
 </div>
