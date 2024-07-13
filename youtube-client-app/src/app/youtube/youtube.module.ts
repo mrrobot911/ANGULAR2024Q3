@@ -5,6 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
 import { MatIconModule } from '@angular/material/icon'
 import { FormsModule } from '@angular/forms'
+import { RouterLink } from '@angular/router'
 import { SortPipe } from './pipes/sort.pipe'
 import { ContainWordPipe } from './pipes/contain-word.pipe'
 import { AbbreviatedViewsPipe } from './pipes/abbreviated-views.pipe'
@@ -40,6 +41,7 @@ import { ActivityStatsComponent } from './components/activity-stats/activity-sta
     MatIconModule,
     FormsModule,
     ButtonComponent,
+    RouterLink,
   ],
   exports: [SearchItemComponent, SearchResultsComponent, FiltersComponent],
 })
