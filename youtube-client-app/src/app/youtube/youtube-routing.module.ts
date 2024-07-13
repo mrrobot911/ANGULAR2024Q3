@@ -11,11 +11,11 @@ const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: '',
+    path: 'search',
     component: YoutubePageComponent,
     children: [
       {
-        path: 'search',
+        path: '',
         component: SearchResultsComponent,
       },
     ],

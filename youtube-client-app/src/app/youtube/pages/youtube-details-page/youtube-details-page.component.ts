@@ -25,9 +25,9 @@ export class YoutubeDetailsPageComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.subscription = combineLatest([this.searchService.getData(), this.route.params]).subscribe(
-      ([resp, params]) => {
-        const searchItem = resp.items.find((item) => item.id === params['id'])
+    this.subscription = combineLatest([this.searchService.getData(), this.route.paramMap]).subscribe(
+      ([resp, param]) => {
+        const searchItem = resp.items.find((item) => item.id === param.get('id'))
         if (searchItem) this.cardData = searchItem
       },
     )
