@@ -17,6 +17,7 @@ const routes: Routes = [
       {
         path: 'youtube',
         loadChildren: () => import('@youtube/youtube-routing.module').then((m) => m.YoutubeRoutingModule),
+        canActivate: [YoutubeAuthGuard],
         canLoad: [YoutubeAuthGuard],
       },
     ],

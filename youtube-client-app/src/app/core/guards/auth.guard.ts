@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core'
-import { CanLoad, Route, Router } from '@angular/router'
+import { CanActivate, CanLoad, Router, UrlTree } from '@angular/router'
 import { AuthService } from '@auth/service/auth.service'
-import { Observable } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
 })
-export class YoutubeAuthGuard implements CanLoad {
+export class YoutubeAuthGuard implements CanActivate, CanLoad {
   public urlFrom!: string
 
   constructor(
@@ -14,14 +13,18 @@ export class YoutubeAuthGuard implements CanLoad {
     private router: Router,
   ) {}
 
-  canLoad(route: Route): Observable<boolean> | Promise<boolean> | boolean {
-    this.urlFrom = route.path || ''
-    const { isLoggedIn } = this.authService
-
-    if (isLoggedIn) {
-      return true
+  private checkAuthState(): boolean | UrlTree {
+    if (this.authService.isLoggedIn) {
+      return this.authService.isLoggedIn
     }
-    this.router.navigate(['/auth'])
-    return false
+    return this.router.createUrlTree(['/auth'])
+  }
+
+  canActivate() {
+    return this.checkAuthState()
+  }
+
+  canLoad() {
+    return this.checkAuthState()
   }
 }
