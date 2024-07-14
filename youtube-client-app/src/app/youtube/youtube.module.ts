@@ -14,7 +14,6 @@ import { CardColourDirective } from './directives/card-colour.directive'
 import { SearchItemComponent } from './components/search-item/search-item.component'
 import { SearchResultsComponent } from './components/search-results/search-results.component'
 import { FiltersComponent } from './components/filters/filters.component'
-import { ButtonSortDirective } from './directives/button-sort.directive'
 import { YoutubePageComponent } from './pages/youtube-page/youtube-page.component'
 import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtube-details-page.component'
 import { ActivityStatsComponent } from './components/activity-stats/activity-stats.component'
@@ -25,7 +24,6 @@ import { ActivityStatsComponent } from './components/activity-stats/activity-sta
     FiltersComponent,
     SearchItemComponent,
     SearchResultsComponent,
-    ButtonSortDirective,
     YoutubePageComponent,
     YoutubeDetailsPageComponent,
     ActivityStatsComponent,

@@ -4,6 +4,7 @@ import { WordSearchService } from '@core/service/word-search.service'
 import { FilterByWordService } from '@youtube/services/filter-by-word.service'
 import { FilterByValueService } from '@youtube/services/filter-by-value.service'
 import { ButtonsName } from '@shared/enums/buttonsName'
+import { FiltersControllerService } from './filters.controller'
 
 @Component({
   selector: 'youtube-filters',
@@ -20,25 +21,33 @@ export class FiltersComponent {
     private wordFilterService: FilterByWordService,
     private toggleService: ToggleFilterBlockService,
     private wordSearchService: WordSearchService,
+    private filtersControllerService: FiltersControllerService,
   ) {}
 
   sortByWord(word: string) {
-    if (this.isOpened()) {
+    if (this.isOpened && this.hasSearchWord) {
       this.wordFilterService.filterWord = word
     }
   }
 
   sortByValue(param: string) {
-    if (this.isOpened()) {
+    if (this.isOpened && this.hasSearchWord) {
       this.valueFilterService.direction = param
     }
   }
 
-  hasSearchWord() {
+  get hasSearchWord() {
     return this.wordSearchService.getSearchWord()
   }
 
-  isOpened() {
+  get isOpened() {
     return this.toggleService.getToggleValue()
+  }
+
+  getSortDirectionArrow(name: ButtonsName): string {
+    if (!this.hasSearchWord) {
+      return 'filter'
+    }
+    return this.filtersControllerService.getSortDirectionArrow(name)
   }
 }
