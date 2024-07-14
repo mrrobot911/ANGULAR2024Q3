@@ -7,25 +7,30 @@ import { FilterByValueService } from '@youtube/services/filter-by-value.service'
   providedIn: 'root',
 })
 export class FiltersControllerService {
+  private valueFilterService = inject(FilterByValueService)
+
   private btnDirection = ButtonSortName
 
   private btnName = ButtonsName
 
-  private valueFilterService = inject(FilterByValueService)
+  private directionMap = new Map<ButtonsName, Map<ButtonSortName, string>>([
+    [
+      this.btnName.Date,
+      new Map<ButtonSortName, string>([
+        [this.btnDirection.DateAsc, 'filter asc'],
+        [this.btnDirection.DateDesc, 'filter desc'],
+      ]),
+    ],
+    [
+      this.btnName.Count,
+      new Map<ButtonSortName, string>([
+        [this.btnDirection.CountAsc, 'filter asc'],
+        [this.btnDirection.CountDesc, 'filter desc'],
+      ]),
+    ],
+  ])
 
   getSortDirectionArrow(name: ButtonsName): string {
-    if (name === this.btnName.Date && this.valueFilterService.direction === this.btnDirection.DateAsc) {
-      return 'filter asc'
-    }
-    if (name === this.btnName.Date && this.valueFilterService.direction === this.btnDirection.DateDesc) {
-      return 'filter desc'
-    }
-    if (name === this.btnName.Count && this.valueFilterService.direction === this.btnDirection.CountAsc) {
-      return 'filter asc'
-    }
-    if (name === this.btnName.Count && this.valueFilterService.direction === this.btnDirection.CountDesc) {
-      return 'filter desc'
-    }
-    return 'filter'
+    return this.directionMap.get(name)?.get(this.valueFilterService.direction) || 'filter'
   }
 }
