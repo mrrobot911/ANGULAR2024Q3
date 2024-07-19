@@ -1,5 +1,5 @@
 <img class="logo-svg" src="logo.svg" alt="play logo" />
-<form #searchForm="ngForm" class="searchForm" (ngSubmit)="submitSearch()">
+<form #searchForm="ngForm" class="searchForm">
   <mat-form-field class="form-field" appearance="outline">
     <input
       name="searchInput"
@@ -8,9 +8,6 @@
       placeholder="What are you want to find out?"
     />
   </mat-form-field>
-  <youtube-button [buttonType]="buttonType.flat" buttonClass="search" (click)="searchForm.ngSubmit.emit()">
-    Search
-  </youtube-button>
 </form>
 <youtube-button
   *ngIf="isSearchPage"

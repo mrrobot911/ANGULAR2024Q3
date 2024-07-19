@@ -47,3 +47,15 @@ export interface SearchItem {
   snippet: Snippet
   statistics: Statistics
 }
+
+interface VideoId {
+  kind: string
+  videoId: string
+}
+export interface SearchItemDTO {
+  kind: string
+  etag: string
+  id: VideoId
+  snippet: Snippet
+  statistics: Statistics
+}

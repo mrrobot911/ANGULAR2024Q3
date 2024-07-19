@@ -21,8 +21,6 @@ export class HeaderComponent implements OnInit {
 
   userLogin!: string
 
-  private searchWord!: string
-
   private namePlaceholder = 'Your Name'
 
   private destroyRef = inject(DestroyRef)
@@ -62,13 +60,9 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  submitSearch() {
-    this.searchService.setSearchWord(this.searchWord)
-  }
-
   putSearchValue(event: Event) {
     if (event.target instanceof HTMLInputElement) {
-      this.searchWord = event.target.value.trim()
+      this.searchService.setSearchWord(event.target.value.trim())
     }
   }
 }

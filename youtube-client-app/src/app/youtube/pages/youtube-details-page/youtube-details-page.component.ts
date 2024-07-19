@@ -4,8 +4,8 @@ import { ActivatedRoute } from '@angular/router'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { SearchItem } from '@youtube/models/search-item.model'
-import { HttpSearchService } from '@youtube/services/http-search.service'
 import { combineLatest, map, Observable } from 'rxjs'
+import { YoutubeHttpService } from '@core/service/youtube-http.service'
 
 @Component({
   selector: 'youtube-details-page',
@@ -21,16 +21,16 @@ export class YoutubeDetailsPageComponent implements OnInit {
   cardData$!: Observable<SearchItem | undefined>
 
   constructor(
-    private searchService: HttpSearchService,
+    private searchService: YoutubeHttpService,
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
-    this.cardData$ = combineLatest([this.searchService.getData(), this.route.paramMap]).pipe(
+    this.cardData$ = combineLatest([this.searchService.getVideoById, this.route.paramMap]).pipe(
       takeUntilDestroyed(this.destroyRef),
       watch(this.cdr),
-      map(([resp, param]) => resp.items.find((item) => item.id === param.get('id'))),
+      map(([resp, param]) => resp.item.find((item) => item.id === param.get('id'))),
     )
   }
 }

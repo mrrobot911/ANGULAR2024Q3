@@ -17,11 +17,15 @@ export class AuthService {
 
   userName$: Observable<string> = this.userNameSubject.asObservable()
 
-  constructor(private loggerService: LoggerService) {}
+  constructor(private loggerService: LoggerService) {
+    const user = localStorage.getItem('user')
+    this.loggedInSubject.next(Boolean(user))
+    if (user) this.userNameSubject.next(user)
+  }
 
-  logIn(user: User) {
-    this.user = user
-    localStorage.setItem('user', 'isLogin')
+  logIn(prop: User) {
+    this.user = prop
+    localStorage.setItem('user', this.user.login)
     this.loggedInSubject.next(true)
     this.userNameSubject.next(this.user.login)
     this.loggerService.logMessage(this.user.login)

@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef, inject } from '@angular/core'
-import { combineLatest, map, Observable } from 'rxjs'
+import { map, Observable } from 'rxjs'
 import { SearchItem } from '@youtube/models/search-item.model'
-import { HttpSearchService } from '@youtube/services/http-search.service'
+import { YoutubeService } from '@youtube/services/youtube-search.service'
 import { SearchWordService } from '@core/service/search-word.service'
 import { FilterByValueService } from '@youtube/services/filter-by-value.service'
 import { FilterByWordService } from '@youtube/services/filter-by-word.service'
@@ -29,7 +29,7 @@ export class SearchResultsComponent implements OnInit {
   private destroyRef = inject(DestroyRef)
 
   constructor(
-    private searchService: HttpSearchService,
+    private youtubeService: YoutubeService,
     private searchWordService: SearchWordService,
     private filterValueService: FilterByValueService,
     private filterWordService: FilterByWordService,
@@ -37,12 +37,7 @@ export class SearchResultsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.items$ = combineLatest([this.searchService.getData(), this.searchWordService.searchWord$]).pipe(
-      map(([resp, word]) => {
-        this.loaded = true
-        return resp.items.filter((el) => el.snippet.title.toLowerCase().includes(word))
-      }),
-    )
+    this.items$ = this.youtubeService.getVideosByWord
 
     this.isOpen$ = this.searchWordService.searchWord$.pipe(map(Boolean))
 

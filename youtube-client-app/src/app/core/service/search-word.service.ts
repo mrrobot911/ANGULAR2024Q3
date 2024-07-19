@@ -13,7 +13,11 @@ export class SearchWordService {
     this.searchWordSubject.next(word)
   }
 
-  getSearchWord(): string {
-    return this.searchWordSubject.value
+  getSearchWord(): Observable<string> {
+    return this.searchWord$
+  }
+
+  isOpen(): boolean {
+    return Boolean(this.searchWordSubject.value)
   }
 }
