@@ -17,14 +17,12 @@ export class YoutubeHttpService {
       .set('part', 'snippet')
       .set('maxResults', this.size)
       .set('q', querry)
-
     return this.http.get<SearchResponceDTO>('search', { params }).pipe(
       map(({ items }) => {
         const videoIDs = items.map((item) => item.id.videoId).join(',')
         return videoIDs
       }),
       switchMap((videoIDs) => this.getVideoById(videoIDs)),
-
       catchError((error: HttpErrorResponse) => {
         console.error('Error fetching video list:', error)
         return throwError(() => new Error('Error fetching video list'))
