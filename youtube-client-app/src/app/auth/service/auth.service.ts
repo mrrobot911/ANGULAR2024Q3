@@ -32,7 +32,7 @@ export class AuthService {
   }
 
   get isLoggedIn() {
-    return Boolean(this.userNameSubject.value)
+    return this.userNameSubject.value !== this.namePlaceholder
   }
 
   get userName() {
