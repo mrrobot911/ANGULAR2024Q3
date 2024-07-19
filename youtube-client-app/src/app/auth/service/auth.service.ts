@@ -1,45 +1,38 @@
 import { Injectable } from '@angular/core'
 import { User } from '@auth/models/user.model'
 import { LoggerService } from '@core/service/loggers/logger.service'
+import { LocalStorageService } from '@core/service/local-storage.service'
 import { BehaviorSubject, Observable } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private user!: User
-
-  private loggedInSubject: BehaviorSubject<boolean> = new BehaviorSubject(false)
-
-  private userNameSubject: BehaviorSubject<string> = new BehaviorSubject('')
-
-  loggedIn$: Observable<boolean> = this.loggedInSubject.asObservable()
+  private userNameSubject: BehaviorSubject<string> = new BehaviorSubject<string>('')
 
   userName$: Observable<string> = this.userNameSubject.asObservable()
 
-  constructor(private loggerService: LoggerService) {
-    const user = localStorage.getItem('user')
-    this.loggedInSubject.next(Boolean(user))
+  constructor(
+    private loggerService: LoggerService,
+    private localStorageService: LocalStorageService,
+  ) {
+    const user = localStorageService.getUser()
     if (user) this.userNameSubject.next(user)
   }
 
-  logIn(prop: User) {
-    this.user = prop
-    localStorage.setItem('user', this.user.login)
-    this.loggedInSubject.next(true)
-    this.userNameSubject.next(this.user.login)
-    this.loggerService.logMessage(this.user.login)
+  logIn({ login }: User) {
+    this.localStorageService.setUser(login)
+    this.userNameSubject.next(login)
+    this.loggerService.logMessage(login)
   }
 
   logOut() {
-    this.user = { login: '', password: '' }
-    localStorage.removeItem('user')
-    this.loggedInSubject.next(false)
+    this.localStorageService.removeUser()
     this.userNameSubject.next('')
   }
 
   get isLoggedIn() {
-    return this.loggedInSubject.value
+    return Boolean(this.userNameSubject.value)
   }
 
   get userName() {
