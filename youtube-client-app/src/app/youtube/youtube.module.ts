@@ -6,6 +6,7 @@ import { MatInputModule } from '@angular/material/input'
 import { MatIconModule } from '@angular/material/icon'
 import { FormsModule } from '@angular/forms'
 import { RouterLink } from '@angular/router'
+import { SharedModule } from '@shared/shared.module'
 import { SortPipe } from './pipes/sort.pipe'
 import { ContainWordPipe } from './pipes/contain-word.pipe'
 import { AbbreviatedViewsPipe } from './pipes/abbreviated-views.pipe'
@@ -17,7 +18,6 @@ import { FiltersComponent } from './components/filters/filters.component'
 import { YoutubePageComponent } from './pages/youtube-page/youtube-page.component'
 import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtube-details-page.component'
 import { ActivityStatsComponent } from './components/activity-stats/activity-stats.component'
-import { YoutubeRoutingModule } from './youtube-routing.module'
 
 @NgModule({
   declarations: [
@@ -41,7 +41,7 @@ import { YoutubeRoutingModule } from './youtube-routing.module'
     FormsModule,
     ButtonComponent,
     RouterLink,
-    YoutubeRoutingModule,
+    SharedModule,
   ],
 })
 export class YoutubeModule {}

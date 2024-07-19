@@ -1,5 +1,5 @@
 <div class="activity">
-  <div class="card_activity" *ngFor="let entry of statisticsEntries">
+  <div class="card_activity" *ngFor="let entry of card.statistics | keyvalue | filterByKey: 'favoriteCount'">
     <mat-icon class="mat-icon">{{ iconsMap[entry.key] }}</mat-icon>
     <span *ngIf="entry.key !== 'viewCount'; else withPipe">{{ entry.value }}</span>
     <ng-template #withPipe>{{ entry.value | abbreviatedViews }}</ng-template>

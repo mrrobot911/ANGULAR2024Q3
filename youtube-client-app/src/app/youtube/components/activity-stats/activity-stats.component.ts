@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core'
-import { ZERO } from '@shared/constants/numbers.const'
+import { ChangeDetectionStrategy, Component, Input, Inject } from '@angular/core'
+import { ICONS_MAP } from '@core/tokens'
 import { SearchItem } from '@youtube/models/search-item.model'
 
 @Component({
@@ -11,19 +11,9 @@ import { SearchItem } from '@youtube/models/search-item.model'
 export class ActivityStatsComponent {
   @Input() card!: SearchItem
 
-  iconsMap: Record<string, string> = {
-    viewCount: 'visibility',
-    likeCount: 'favorite',
-    dislikeCount: 'heart_broken',
-    commentCount: 'filter_none',
-  }
+  iconsMap: Record<string, string>
 
-  get statisticsEntries() {
-    return Object.entries(this.card.statistics)
-      .map(([key, value]) => ({
-        key,
-        value,
-      }))
-      .filter(({ value }) => value !== ZERO)
+  constructor(@Inject(ICONS_MAP) iconsMap: Record<string, string>) {
+    this.iconsMap = iconsMap
   }
 }
