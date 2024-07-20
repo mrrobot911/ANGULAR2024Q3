@@ -2,12 +2,14 @@ import { Injectable } from '@angular/core'
 import { WordSearchService } from '@core/service/word-search.service'
 import { YoutubeHttpService } from '@core/service/youtube-http.service'
 import { SearchResponce } from '@youtube/models/search-response.model'
-import { debounceTime, Observable, switchMap } from 'rxjs'
+import { filter, Observable, of, switchMap, tap, timer } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
 })
 export class YoutubeService {
+  private cache: Map<string, SearchResponce> = new Map<string, SearchResponce>()
+
   constructor(
     private wordService: WordSearchService,
     private http: YoutubeHttpService,
@@ -15,8 +17,21 @@ export class YoutubeService {
 
   getVideosByWord(): Observable<SearchResponce> {
     return this.wordService.getSearchWord().pipe(
-      debounceTime(3000),
-      switchMap((word) => this.http.getVideoList(word)),
+      switchMap((word) => {
+        if (this.cache.has(word)) {
+          return of(this.cache.get(word))
+        }
+        const lastWord = word
+        return timer(3000).pipe(
+          switchMap(() => {
+            if (word.length >= 3 && (!this.cache.has(lastWord) || lastWord !== word)) {
+              return this.http.getVideoList(word).pipe(tap((response) => this.cache.set(word, response)))
+            }
+            return of(this.cache.get(lastWord))
+          }),
+        )
+      }),
+      filter((response): response is SearchResponce => !!response),
     )
   }
 }
