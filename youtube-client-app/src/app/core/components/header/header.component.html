@@ -18,5 +18,13 @@
 />
 <div class="user">
   {{ userLogin }}
-  <youtube-button icon="account_circle" [buttonType]="buttonType.fab" size="24" (click)="toggleLogin()" />
+  <youtube-button icon="account_circle" [buttonType]="buttonType.fab" size="24" />
+  <youtube-button
+    *ngIf="isLogin()"
+    [buttonType]="buttonType.flat"
+    buttonClass="search"
+    class="logout-btn"
+    (click)="toggleLogin()"
+    >Logout</youtube-button
+  >
 </div>

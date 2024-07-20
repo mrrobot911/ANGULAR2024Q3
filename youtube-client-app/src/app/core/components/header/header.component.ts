@@ -65,4 +65,8 @@ export class HeaderComponent implements OnInit {
       this.searchService.setSearchWord(event.target.value.trim())
     }
   }
+
+  isLogin() {
+    return this.auth.isLoggedIn
+  }
 }
