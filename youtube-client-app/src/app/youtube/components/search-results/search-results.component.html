@@ -1,12 +1,18 @@
 <ng-container *ngIf="{ isOpen: isOpen$ | async } as hasSearchWord">
   <div *ngIf="hasSearchWord.isOpen">
+    <div *ngIf="errorMessage; else loadedTemplate" class="card-container">
+      <p class="spinner">{{ errorMessage }}</p>
+    </div>
+  </div>
+
+  <ng-template #loadedTemplate>
     <div *ngIf="items$ | async as items; else noData" class="card-container">
       <youtube-search-item
         *ngFor="let item of items | containWord: (filterWord$ | async) || '' | sort: filterDirection"
         [card]="item"
       />
     </div>
-  </div>
+  </ng-template>
 
   <ng-template #noData>
     <p *ngIf="!loaded" class="spinner">Loading...</p>

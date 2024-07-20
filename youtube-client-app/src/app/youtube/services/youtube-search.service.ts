@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core'
 import { WordSearchService } from '@core/service/word-search.service'
 import { YoutubeHttpService } from '@core/service/youtube-http.service'
 import { SearchResponce } from '@youtube/models/search-response.model'
-import { filter, Observable, of, switchMap, tap, timer } from 'rxjs'
+import { catchError, filter, Observable, of, switchMap, tap, throwError, timer } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -25,13 +25,27 @@ export class YoutubeService {
         return timer(3000).pipe(
           switchMap(() => {
             if (word.length >= 3 && (!this.cache.has(lastWord) || lastWord !== word)) {
-              return this.http.getVideoList(word).pipe(tap((response) => this.cache.set(word, response)))
+              return this.http.getVideoList(word).pipe(
+                tap((response) => this.cache.set(word, response)),
+                catchError((error) => {
+                  console.error('Error fetching video list:', error)
+                  return throwError(() => new Error('Error fetching video list'))
+                }),
+              )
             }
             return of(this.cache.get(lastWord))
+          }),
+          catchError((error) => {
+            console.error('Error when requesting a video by word:', error)
+            return throwError(() => new Error('Error when requesting a video by word'))
           }),
         )
       }),
       filter((response): response is SearchResponce => !!response),
+      catchError((error) => {
+        console.error('A common error when receiving a video:', error)
+        return throwError(() => new Error('A common error when receiving a video'))
+      }),
     )
   }
 }

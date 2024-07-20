@@ -1,7 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http'
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { SearchResponce, SearchResponceDTO } from '@youtube/models/search-response.model'
-import { map, Observable, switchMap } from 'rxjs'
+import { catchError, map, Observable, switchMap, throwError } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -23,11 +23,20 @@ export class YoutubeHttpService {
         return videoIDs
       }),
       switchMap((videoIDs) => this.getVideoById(videoIDs)),
+      catchError((error: HttpErrorResponse) => {
+        console.error('Error fetching video list:', error)
+        return throwError(() => new Error('Error fetching video list'))
+      }),
     )
   }
 
   getVideoById(id: string): Observable<SearchResponce> {
     const params = new HttpParams().set('id', id).set('part', 'snippet,statistics')
-    return this.http.get<SearchResponce>('videos', { params })
+    return this.http.get<SearchResponce>('videos', { params }).pipe(
+      catchError((error: HttpErrorResponse) => {
+        console.error(`Error fetching video by ID:${id}`, error)
+        return throwError(() => new Error('Error fetching video by ID'))
+      }),
+    )
   }
 }

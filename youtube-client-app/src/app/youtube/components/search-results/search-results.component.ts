@@ -26,6 +26,8 @@ export class SearchResultsComponent implements OnInit {
 
   filterDirection!: ButtonSortName
 
+  errorMessage: string | null = null
+
   private destroyRef = inject(DestroyRef)
 
   constructor(
