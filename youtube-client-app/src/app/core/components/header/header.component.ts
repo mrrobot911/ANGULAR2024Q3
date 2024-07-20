@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  Inject,
+  inject,
+  OnInit,
+} from '@angular/core'
 import { SearchWordService } from '@core/service/search-word.service'
 import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
 import { NavigationEnd, Router } from '@angular/router'
@@ -7,6 +15,7 @@ import { ButtonType } from '@shared/enums/button-type.enum'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { filter } from 'rxjs'
+import { IconMap, ICONS_MAP } from '@core/tokens'
 
 @Component({
   selector: 'youtube-header',
@@ -31,6 +40,7 @@ export class HeaderComponent implements OnInit {
     private searchService: SearchWordService,
     private toggleService: ToggleFilterBlockService,
     private cdr: ChangeDetectorRef,
+    @Inject(ICONS_MAP) public iconsMap: IconMap,
   ) {}
 
   ngOnInit(): void {
@@ -67,6 +77,6 @@ export class HeaderComponent implements OnInit {
   }
 
   isLogin() {
-    return this.auth.isLoggedIn
+    return this.authService.isLoggedIn
   }
 }

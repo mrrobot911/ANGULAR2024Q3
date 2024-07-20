@@ -1,8 +1,17 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  Inject,
+  OnInit,
+} from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ActivatedRoute } from '@angular/router'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
+import { IconMap, ICONS_MAP } from '@core/tokens'
 import { SearchItem } from '@youtube/models/search-item.model'
 import { combineLatest, map, Observable } from 'rxjs'
 import { YoutubeHttpService } from '@core/service/youtube-http.service'
@@ -24,6 +33,7 @@ export class YoutubeDetailsPageComponent implements OnInit {
     private searchService: YoutubeHttpService,
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef,
+    @Inject(ICONS_MAP) public iconsMap: IconMap,
   ) {}
 
   ngOnInit(): void {

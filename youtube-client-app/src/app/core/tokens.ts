@@ -10,11 +10,18 @@ export const storageKeyPrefix = new InjectionToken<string>('storageKeyPrefix', {
   factory: () => 'youtubePrefix_',
 })
 
-export const ICONS_MAP = new InjectionToken<{ [key: string]: string }>('ICONS_MAP', {
+export interface IconMap {
+  [key: string]: string
+}
+
+export const ICONS_MAP = new InjectionToken<IconMap>('ICONS_MAP', {
   providedIn: 'root',
   factory: () => ({
     viewCount: 'visibility',
     likeCount: 'favorite',
     commentCount: 'filter_none',
+    arrow: 'arrow_back_ios',
+    tune: 'tune',
+    account: 'account_circle',
   }),
 })

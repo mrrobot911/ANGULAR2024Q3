@@ -12,13 +12,18 @@
 <youtube-button
   *ngIf="isSearchPage"
   [buttonType]="buttonType.fab"
-  icon="tune"
-  size="24"
+  [icon]="iconsMap['tune']"
+  [size]="24"
   (click)="toggleFilterBlock()"
 />
 <div class="user">
+<<<<<<< HEAD
   {{ userLogin }}
   <youtube-button icon="account_circle" [buttonType]="buttonType.fab" size="24" />
+=======
+  {{ UserLogin }}
+  <youtube-button [icon]="iconsMap['account']" [buttonType]="buttonType.fab" [size]="24" />
+>>>>>>> 3f2cdc9 (fix: the condition for the presence of a word in the search)
   <youtube-button
     *ngIf="isLogin()"
     [buttonType]="buttonType.flat"

@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common'
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core'
+import { ChangeDetectionStrategy, Component, Input, Inject } from '@angular/core'
 import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon'
 import { ButtonType } from '@shared/enums/button-type.enum'
+import { IconMap, ICONS_MAP } from '@core/tokens'
 
 @Component({
   selector: 'youtube-button',
@@ -13,13 +14,15 @@ import { ButtonType } from '@shared/enums/button-type.enum'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonComponent {
+  constructor(@Inject(ICONS_MAP) public iconsMap: IconMap) {}
+
   btnType = ButtonType
 
   @Input() buttonType: ButtonType = this.btnType.flat
 
   @Input() buttonClass!: string
 
-  @Input() icon!: string
+  @Input() icon!: keyof typeof this.iconsMap
 
-  @Input() size!: string
+  @Input() size!: number
 }

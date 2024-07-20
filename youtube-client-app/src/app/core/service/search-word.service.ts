@@ -18,6 +18,6 @@ export class SearchWordService {
   }
 
   isOpen(): boolean {
-    return Boolean(this.searchWordSubject.value)
+    return this.searchWordSubject.value.length >= 3
   }
 }
