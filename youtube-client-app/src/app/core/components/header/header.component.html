@@ -21,6 +21,7 @@
 
 <div class="user">
   {{ (userName$ | async) || 'Your Name' }}
+
   <youtube-button [icon]="iconsMap['account']" [buttonType]="buttonType.fab" [size]="24" />
   <youtube-button
     *ngIf="userName$ | async"
