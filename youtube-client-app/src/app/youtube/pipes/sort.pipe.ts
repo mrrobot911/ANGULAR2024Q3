@@ -15,17 +15,15 @@ export class SortPipe implements PipeTransform {
     return new Date(value.snippet.publishedAt).getTime()
   }
 
+  private static sortValue<T>(value: T[], asc: 1 | -1, valueExtractor: (item: T) => number): T[] {
+    return value.sort((a, b) => (valueExtractor(a) - valueExtractor(b)) * asc)
+  }
+
   private sortMap: Map<ButtonSortName, SortFunction> = new Map<ButtonSortName, SortFunction>([
-    [
-      ButtonSortName.CountAsc,
-      (val) => val.sort((a, b) => Number(a.statistics.viewCount) - Number(b.statistics.viewCount)),
-    ],
-    [
-      ButtonSortName.CountDesc,
-      (val) => val.sort((a, b) => Number(b.statistics.viewCount) - Number(a.statistics.viewCount)),
-    ],
-    [ButtonSortName.DateAsc, (val) => val.sort((a, b) => SortPipe.getDate(b) - SortPipe.getDate(a))],
-    [ButtonSortName.DateDesc, (val) => val.sort((a, b) => SortPipe.getDate(a) - SortPipe.getDate(b))],
+    [ButtonSortName.CountAsc, (val) => SortPipe.sortValue(val, 1, (item) => Number(item.statistics.viewCount))],
+    [ButtonSortName.CountDesc, (val) => SortPipe.sortValue(val, -1, (item) => Number(item.statistics.viewCount))],
+    [ButtonSortName.DateAsc, (val) => SortPipe.sortValue(val, -1, (item) => SortPipe.getDate(item))],
+    [ButtonSortName.DateDesc, (val) => SortPipe.sortValue(val, 1, (item) => SortPipe.getDate(item))],
     [ButtonSortName.NoSort, (val) => val],
   ])
 
