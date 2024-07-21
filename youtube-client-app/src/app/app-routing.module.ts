@@ -12,11 +12,11 @@ const routes: Routes = [
     children: [
       {
         path: 'auth',
-        loadChildren: () => import('@auth/auth-routing.module').then((m) => m.AuthRoutingModule),
+        loadChildren: () => import('@auth/auth.module').then((m) => m.AuthModule),
       },
       {
         path: 'youtube',
-        loadChildren: () => import('@youtube/youtube-routing.module').then((m) => m.YoutubeRoutingModule),
+        loadChildren: () => import('@youtube/youtube.module').then((m) => m.YoutubeModule),
         canActivate: [YoutubeAuthGuard],
         canLoad: [YoutubeAuthGuard],
       },

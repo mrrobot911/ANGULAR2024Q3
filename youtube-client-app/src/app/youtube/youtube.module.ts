@@ -17,6 +17,7 @@ import { FiltersComponent } from './components/filters/filters.component'
 import { YoutubePageComponent } from './pages/youtube-page/youtube-page.component'
 import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtube-details-page.component'
 import { ActivityStatsComponent } from './components/activity-stats/activity-stats.component'
+import { YoutubeRoutingModule } from './youtube-routing.module'
 
 @NgModule({
   declarations: [
@@ -40,7 +41,7 @@ import { ActivityStatsComponent } from './components/activity-stats/activity-sta
     FormsModule,
     ButtonComponent,
     RouterLink,
+    YoutubeRoutingModule,
   ],
-  exports: [SearchItemComponent, SearchResultsComponent, FiltersComponent],
 })
 export class YoutubeModule {}
