@@ -26,4 +26,6 @@ export class ButtonComponent {
   @Input() icon!: keyof typeof this.iconsMap
 
   @Input() size!: number
+
+  @Input() isDisabled: boolean = false
 }

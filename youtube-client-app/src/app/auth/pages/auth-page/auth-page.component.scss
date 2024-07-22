@@ -7,7 +7,6 @@
 
 .login-card {
   width: 344px;
-  height: 248px;
   display: flex;
   flex-direction: column;
   padding: 10px 24px;
@@ -32,5 +31,8 @@
 
   .form-field {
     width: 300px;
+  }
+  .error {
+    font-size: 10px;
   }
 }
