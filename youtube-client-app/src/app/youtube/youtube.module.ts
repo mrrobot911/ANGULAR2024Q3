@@ -4,9 +4,11 @@ import { MatCardModule } from '@angular/material/card'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatInputModule } from '@angular/material/input'
 import { MatIconModule } from '@angular/material/icon'
-import { FormsModule } from '@angular/forms'
+import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { RouterLink } from '@angular/router'
 import { SharedModule } from '@shared/shared.module'
+import { MatDatepickerModule } from '@angular/material/datepicker'
+import { MatNativeDateModule } from '@angular/material/core'
 import { SortPipe } from './pipes/sort.pipe'
 import { ContainWordPipe } from './pipes/contain-word.pipe'
 import { AbbreviatedViewsPipe } from './pipes/abbreviated-views.pipe'
@@ -19,6 +21,7 @@ import { YoutubePageComponent } from './pages/youtube-page/youtube-page.componen
 import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtube-details-page.component'
 import { ActivityStatsComponent } from './components/activity-stats/activity-stats.component'
 import { YoutubeRoutingModule } from './youtube-routing.module'
+import { AdminComponent } from './pages/admin/admin.component'
 
 @NgModule({
   declarations: [
@@ -29,6 +32,7 @@ import { YoutubeRoutingModule } from './youtube-routing.module'
     YoutubePageComponent,
     YoutubeDetailsPageComponent,
     ActivityStatsComponent,
+    AdminComponent,
   ],
   imports: [
     CommonModule,
@@ -40,10 +44,14 @@ import { YoutubeRoutingModule } from './youtube-routing.module'
     MatInputModule,
     MatIconModule,
     FormsModule,
+    ReactiveFormsModule,
     ButtonComponent,
     RouterLink,
     SharedModule,
     YoutubeRoutingModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
   ],
+  providers: [MatDatepickerModule],
 })
 export class YoutubeModule {}

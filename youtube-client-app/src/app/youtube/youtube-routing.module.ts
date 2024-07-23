@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router'
 import { YoutubePageComponent } from './pages/youtube-page/youtube-page.component'
 import { SearchResultsComponent } from './components/search-results/search-results.component'
 import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtube-details-page.component'
+import { AdminComponent } from './pages/admin/admin.component'
 
 const routes: Routes = [
   {
@@ -23,6 +24,10 @@ const routes: Routes = [
   {
     path: ':id',
     component: YoutubeDetailsPageComponent,
+  },
+  {
+    path: 'admin',
+    component: AdminComponent,
   },
 ]
 
