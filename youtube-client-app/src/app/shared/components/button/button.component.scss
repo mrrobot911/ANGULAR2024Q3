@@ -45,6 +45,19 @@
     font-size: 16px;
   }
 
+  .disabled {
+    background-color: #b6a9a9;
+    color: #1a1b1f;
+    color: #ffffff;
+    box-shadow: 2px 0px 4px 0px #cec5c5;
+    flex-shrink: 0;
+    border-radius: 4px;
+    width: 120px;
+    height: 32px;
+    margin-top: auto;
+    font-size: 12px;
+  }
+
   .asc::after {
     position: absolute;
     right: 5px;

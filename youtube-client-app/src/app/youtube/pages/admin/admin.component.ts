@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms'
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms'
 import { ButtonType } from '@shared/enums/buttonType'
+import { futureDateValidator } from '@youtube/helpers/date-validator'
 
 @Component({
   selector: 'youtube-admin',
@@ -19,7 +20,7 @@ export class AdminComponent {
       description: ['', [Validators.maxLength(255)]],
       image: ['', [Validators.required]],
       video: ['', [Validators.required]],
-      creationDate: ['', [Validators.required, this.futureDateValidator]],
+      creationDate: ['', [Validators.required, futureDateValidator()]],
       tags: this.builder.array([this.createTag()]),
     })
   }
@@ -58,16 +59,11 @@ export class AdminComponent {
     return control ? control.touched && control.invalid : false
   }
 
-  get tags(): FormArray {
-    return this.form.get('tags') as FormArray
+  getErrorMsg(controlName: string, validator: string) {
+    return this.form.get(controlName)?.errors?.[validator]
   }
 
-  // eslint-disable-next-line class-methods-use-this
-  futureDateValidator(control: AbstractControl): { [key: string]: boolean } | null {
-    const date = new Date(control.value)
-    if (date > new Date()) {
-      return { futureDate: true }
-    }
-    return null
+  get tags(): FormArray {
+    return this.form.get('tags') as FormArray
   }
 }

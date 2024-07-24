@@ -21,7 +21,12 @@
       </ng-container>
     </mat-form-field>
 
-    <youtube-button [buttonType]="buttonType.flat" buttonClass="card" type="submit" [isDisabled]="form.invalid">
+    <youtube-button
+      [buttonType]="buttonType.flat"
+      [buttonClass]="form.invalid ? 'disabled' : 'card'"
+      type="submit"
+      [isDisabled]="form.invalid"
+    >
       Login
     </youtube-button>
   </form>
