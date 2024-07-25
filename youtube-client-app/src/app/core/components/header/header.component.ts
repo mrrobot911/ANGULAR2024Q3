@@ -29,6 +29,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private searchWord!: string
 
+  private namePlaceholder = 'Your Name'
+
   ngOnInit(): void {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
@@ -36,7 +38,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       }
     })
     this.userNameSubscription = this.auth.userName$.subscribe((userName) => {
-      this.UserLogin = userName
+      this.UserLogin = userName === '' ? this.namePlaceholder : userName
     })
   }
 
