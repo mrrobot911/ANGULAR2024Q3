@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ActivatedRoute } from '@angular/router'
 import { ButtonType } from '@shared/enums/button-type.enum'
+import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { SearchItem } from '@youtube/models/search-item.model'
 import { HttpSearchService } from '@youtube/services/http-search.service'
-import { combineLatest, Subscription } from 'rxjs'
+import { combineLatest } from 'rxjs'
 
 @Component({
   selector: 'youtube-details-page',
@@ -11,30 +13,25 @@ import { combineLatest, Subscription } from 'rxjs'
   styleUrl: './youtube-details-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class YoutubeDetailsPageComponent implements OnInit, OnDestroy {
-  buttonType = ButtonType
+export class YoutubeDetailsPageComponent implements OnInit {
+  private destroyRef = inject(DestroyRef)
 
-  private subscription!: Subscription
+  buttonType = ButtonType
 
   cardData!: SearchItem
 
   constructor(
     private searchService: HttpSearchService,
     private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
-    this.subscription = combineLatest([this.searchService.getData(), this.route.paramMap]).subscribe(
-      ([resp, param]) => {
+    combineLatest([this.searchService.getData(), this.route.paramMap])
+      .pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr))
+      .subscribe(([resp, param]) => {
         const searchItem = resp.items.find((item) => item.id === param.get('id'))
         if (searchItem) this.cardData = searchItem
-      },
-    )
-  }
-
-  ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe()
-    }
+      })
   }
 }

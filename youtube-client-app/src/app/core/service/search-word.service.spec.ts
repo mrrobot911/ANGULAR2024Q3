@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing'
 
-import { WordSearchService } from './word-search.service'
+import { SearchWordService } from './search-word.service'
 
 describe('WordSearchService', () => {
-  let service: WordSearchService
+  let service: SearchWordService
 
   beforeEach(() => {
     TestBed.configureTestingModule({})
-    service = TestBed.inject(WordSearchService)
+    service = TestBed.inject(SearchWordService)
   })
 
   it('should be created', () => {

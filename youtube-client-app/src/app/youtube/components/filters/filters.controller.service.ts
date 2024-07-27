@@ -31,6 +31,6 @@ export class FiltersControllerService {
   ])
 
   getSortDirectionArrow(name: ButtonsName): string {
-    return this.directionMap.get(name)?.get(this.valueFilterService.direction) || 'filter'
+    return this.directionMap.get(name)?.get(this.valueFilterService.getDirection()) || 'filter'
   }
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { User } from '@auth/models/user.model'
-import { LoggerService } from '@core/service/logger.service'
+import { LoggerService } from '@core/service/loggers/logger.service'
 import { BehaviorSubject, Observable } from 'rxjs'
 
 @Injectable({
@@ -9,9 +9,11 @@ import { BehaviorSubject, Observable } from 'rxjs'
 export class AuthService {
   private user!: User
 
-  private loggedIn = false
+  private loggedInSubject: BehaviorSubject<boolean> = new BehaviorSubject(false)
 
-  private userNameSubject: BehaviorSubject<string> = new BehaviorSubject<string>('')
+  private userNameSubject: BehaviorSubject<string> = new BehaviorSubject('')
+
+  loggedIn$: Observable<boolean> = this.loggedInSubject.asObservable()
 
   userName$: Observable<string> = this.userNameSubject.asObservable()
 
@@ -20,7 +22,7 @@ export class AuthService {
   logIn(user: User) {
     this.user = user
     localStorage.setItem('user', 'isLogin')
-    this.loggedIn = true
+    this.loggedInSubject.next(true)
     this.userNameSubject.next(this.user.login)
     this.loggerService.logMessage(this.user.login)
   }
@@ -28,12 +30,12 @@ export class AuthService {
   logOut() {
     this.user = { login: '', password: '' }
     localStorage.removeItem('user')
-    this.loggedIn = false
+    this.loggedInSubject.next(false)
     this.userNameSubject.next('')
   }
 
   get isLoggedIn() {
-    return this.loggedIn
+    return this.loggedInSubject.value
   }
 
   get userName() {

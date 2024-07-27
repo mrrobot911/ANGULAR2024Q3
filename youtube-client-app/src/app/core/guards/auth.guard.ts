@@ -6,16 +6,12 @@ import { AuthService } from '@auth/service/auth.service'
   providedIn: 'root',
 })
 export class YoutubeAuthGuard implements CanActivate, CanLoad {
-  public urlFrom!: string
+  urlFrom!: string
 
   constructor(
     private authService: AuthService,
     private router: Router,
   ) {}
-
-  private checkAuthState(): boolean | UrlTree {
-    return this.authService.isLoggedIn || this.router.createUrlTree(['/auth'])
-  }
 
   canActivate() {
     return this.checkAuthState()
@@ -23,5 +19,9 @@ export class YoutubeAuthGuard implements CanActivate, CanLoad {
 
   canLoad() {
     return this.checkAuthState()
+  }
+
+  private checkAuthState(): boolean | UrlTree {
+    return this.authService.isLoggedIn || this.router.createUrlTree(['/auth'])
   }
 }

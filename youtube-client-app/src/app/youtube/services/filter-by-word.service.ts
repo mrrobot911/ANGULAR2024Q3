@@ -1,16 +1,19 @@
 import { Injectable } from '@angular/core'
+import { BehaviorSubject, Observable } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
 })
 export class FilterByWordService {
-  private word = ''
+  private filterWordSubject: BehaviorSubject<string> = new BehaviorSubject('')
 
-  get filterWord() {
-    return this.word && this.word
+  filterWord$: Observable<string> = this.filterWordSubject.asObservable()
+
+  setFilterWord(word: string): void {
+    this.filterWordSubject.next(word)
   }
 
-  set filterWord(word: string) {
-    this.word = word
+  getSearchWord(): string {
+    return this.filterWordSubject.value
   }
 }

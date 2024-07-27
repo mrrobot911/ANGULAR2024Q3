@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable } from 'rxjs'
 @Injectable({
   providedIn: 'root',
 })
-export class WordSearchService {
+export class SearchWordService {
   private searchWordSubject: BehaviorSubject<string> = new BehaviorSubject<string>('')
 
   searchWord$: Observable<string> = this.searchWordSubject.asObservable()
