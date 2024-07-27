@@ -25,9 +25,11 @@ h4 {
   display: flex;
   flex-direction: column;
   align-items: start;
+
   :last-child {
     align-self: flex-end;
   }
+
   .form-field {
     width: 300px;
   }

@@ -14,10 +14,7 @@ export class YoutubeAuthGuard implements CanActivate, CanLoad {
   ) {}
 
   private checkAuthState(): boolean | UrlTree {
-    if (this.authService.isLoggedIn) {
-      return this.authService.isLoggedIn
-    }
-    return this.router.createUrlTree(['/auth'])
+    return this.authService.isLoggedIn || this.router.createUrlTree(['/auth'])
   }
 
   canActivate() {

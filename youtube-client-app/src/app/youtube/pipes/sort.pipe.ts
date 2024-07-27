@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core'
 import { SearchItem } from '@youtube/models/search-item.model'
-import { ButtonSortName } from '@shared/enums/buttonSortName'
+import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 
 interface SortFunction {
   (val: SearchItem[]): SearchItem[]

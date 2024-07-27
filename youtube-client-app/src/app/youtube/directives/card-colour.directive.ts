@@ -19,7 +19,7 @@ export class CardColourDirective implements OnInit {
 
   private getColorForTime(time: number): string {
     const entry = this.colorMap.find(([num]) => time > num)
-    return entry ? entry[1] : 'blue'
+    return entry?.[1] || 'blue'
   }
 
   ngOnInit() {

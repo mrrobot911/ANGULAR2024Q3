@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
-import { ButtonSortName as btnName } from '@shared/enums/buttonSortName'
-import { ButtonsName } from '@shared/enums/buttonsName'
+import { ButtonSortName as btnName } from '@shared/enums/button-sort-name.enum'
+import { ButtonsName } from '@shared/enums/buttons-name.enum'
 
 @Injectable({
   providedIn: 'root',

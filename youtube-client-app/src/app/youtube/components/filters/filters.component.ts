@@ -1,15 +1,16 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
 import { WordSearchService } from '@core/service/word-search.service'
 import { FilterByWordService } from '@youtube/services/filter-by-word.service'
 import { FilterByValueService } from '@youtube/services/filter-by-value.service'
-import { ButtonsName } from '@shared/enums/buttonsName'
-import { FiltersControllerService } from './filters.controller'
+import { ButtonsName } from '@shared/enums/buttons-name.enum'
+import { FiltersControllerService } from './filters.controller.service'
 
 @Component({
   selector: 'youtube-filters',
   templateUrl: './filters.component.html',
   styleUrl: './filters.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FiltersComponent {
   buttons: ButtonsName[] = Object.values(ButtonsName)

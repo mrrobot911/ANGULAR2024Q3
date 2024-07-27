@@ -8,9 +8,9 @@
       placeholder="What are you want to find out?"
     />
   </mat-form-field>
-  <youtube-button [buttonType]="buttonType.flat" buttonClass="search" (click)="searchForm.ngSubmit.emit()"
-    >Search</youtube-button
-  >
+  <youtube-button [buttonType]="buttonType.flat" buttonClass="search" (click)="searchForm.ngSubmit.emit()">
+    Search
+  </youtube-button>
 </form>
 <youtube-button
   *ngIf="isSearchPage"
@@ -20,6 +20,6 @@
   (click)="toggleFilterBlock()"
 />
 <div class="user">
-  {{ UserLogin }}
+  {{ userLogin }}
   <youtube-button icon="account_circle" [buttonType]="buttonType.fab" size="24" (click)="toggleLogin()" />
 </div>

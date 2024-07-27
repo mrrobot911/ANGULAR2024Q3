@@ -4,6 +4,7 @@ interface PageInfo {
   totalResults: number
   resultsPerPage: number
 }
+
 export interface SearchResponce {
   kind: string
   etag: string

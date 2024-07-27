@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { User } from '@auth/models/user-model'
+import { User } from '@auth/models/user.model'
 import { LoggerService } from '@core/service/logger.service'
 import { BehaviorSubject, Observable } from 'rxjs'
 
@@ -15,14 +15,14 @@ export class AuthService {
 
   userName$: Observable<string> = this.userNameSubject.asObservable()
 
-  constructor(private logger: LoggerService) {}
+  constructor(private loggerService: LoggerService) {}
 
-  logIn(prop: User) {
-    this.user = prop
+  logIn(user: User) {
+    this.user = user
     localStorage.setItem('user', 'isLogin')
     this.loggedIn = true
     this.userNameSubject.next(this.user.login)
-    this.logger.logMessage(this.user.login)
+    this.loggerService.logMessage(this.user.login)
   }
 
   logOut() {

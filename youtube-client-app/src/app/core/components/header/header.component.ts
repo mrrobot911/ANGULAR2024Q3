@@ -1,35 +1,36 @@
-import { Component, OnDestroy, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core'
 import { WordSearchService } from '@core/service/word-search.service'
 import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
 import { NavigationEnd, Router } from '@angular/router'
 import { AuthService } from '@auth/service/auth.service'
 import { Subscription } from 'rxjs'
-import { ButtonType } from '@shared/enums/buttonType'
+import { ButtonType } from '@shared/enums/button-type.enum'
 
 @Component({
   selector: 'youtube-header',
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   isSearchPage: boolean = true
 
   buttonType = ButtonType
 
-  UserLogin!: string
+  userLogin!: string
 
   private userNameSubscription!: Subscription
-
-  constructor(
-    private auth: AuthService,
-    private router: Router,
-    private searchService: WordSearchService,
-    private toggleService: ToggleFilterBlockService,
-  ) {}
 
   private searchWord!: string
 
   private namePlaceholder = 'Your Name'
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private searchService: WordSearchService,
+    private toggleService: ToggleFilterBlockService,
+  ) {}
 
   ngOnInit(): void {
     this.router.events.subscribe((event) => {
@@ -37,8 +38,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
         this.isSearchPage = this.router.url.endsWith('/search')
       }
     })
-    this.userNameSubscription = this.auth.userName$.subscribe((userName) => {
-      this.UserLogin = userName === '' ? this.namePlaceholder : userName
+    this.userNameSubscription = this.authService.userName$.subscribe((userName) => {
+      this.userLogin = userName === '' ? this.namePlaceholder : userName
     })
   }
 
@@ -51,8 +52,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   toggleLogin() {
-    if (this.auth.isLoggedIn) {
-      this.auth.logOut()
+    if (this.authService.isLoggedIn) {
+      this.authService.logOut()
       this.router.navigate(['/'])
     }
   }

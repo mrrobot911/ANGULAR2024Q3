@@ -1,13 +1,14 @@
-import { Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { FormBuilder, FormGroup, Validators } from '@angular/forms'
 import { Router } from '@angular/router'
 import { AuthService } from '@auth/service/auth.service'
-import { ButtonType } from '@shared/enums/buttonType'
+import { ButtonType } from '@shared/enums/button-type.enum'
 
 @Component({
   selector: 'youtube-auth-page',
   templateUrl: './auth-page.component.html',
   styleUrl: './auth-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthPageComponent {
   form: FormGroup
@@ -16,7 +17,7 @@ export class AuthPageComponent {
 
   constructor(
     private builder: FormBuilder,
-    private auth: AuthService,
+    private authService: AuthService,
     private router: Router,
   ) {
     this.form = this.builder.group({
@@ -27,7 +28,7 @@ export class AuthPageComponent {
 
   onSubmit(): void {
     if (this.form.valid) {
-      this.auth.logIn(this.form.value)
+      this.authService.logIn(this.form.value)
       this.router.navigate(['youtube/search'])
     }
   }

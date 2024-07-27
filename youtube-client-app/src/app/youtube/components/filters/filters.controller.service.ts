@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core'
-import { ButtonsName } from '@shared/enums/buttonsName'
-import { ButtonSortName } from '@shared/enums/buttonSortName'
+import { ButtonsName } from '@shared/enums/buttons-name.enum'
+import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 import { FilterByValueService } from '@youtube/services/filter-by-value.service'
 
 @Injectable({

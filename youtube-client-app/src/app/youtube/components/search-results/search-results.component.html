@@ -3,7 +3,7 @@
     <youtube-search-item
       *ngFor="let item of data | containWord: getFilterWord() | sort: getFilterValue()"
       [card]="item"
-    ></youtube-search-item>
+    />
   </div>
 </div>
 <ng-template #noData>

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core'
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core'
 import { combineLatest, Subscription } from 'rxjs'
 import { SearchItem } from '@youtube/models/search-item.model'
 import { HttpSearchService } from '@youtube/services/http-search.service'
@@ -10,6 +10,7 @@ import { FilterByWordService } from '@youtube/services/filter-by-word.service'
   selector: 'youtube-search-results',
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchResultsComponent implements OnInit, OnDestroy {
   data!: SearchItem[]

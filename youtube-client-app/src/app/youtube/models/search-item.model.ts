@@ -3,6 +3,7 @@ interface Thumbnail {
   width: number
   height: number
 }
+
 interface ThumbnailList {
   default: Thumbnail
   medium: Thumbnail
@@ -10,6 +11,7 @@ interface ThumbnailList {
   standard: Thumbnail
   maxres: Thumbnail
 }
+
 interface Statistics {
   viewCount: string
   likeCount: string
@@ -17,10 +19,12 @@ interface Statistics {
   favoriteCount: string
   commentCount: string
 }
+
 interface Localized {
   title: string
   description: string
 }
+
 interface Snippet {
   publishedAt: string
   channelId: string
@@ -35,6 +39,7 @@ interface Snippet {
   localized: Localized
   defaultAudioLanguage: string
 }
+
 export interface SearchItem {
   kind: string
   etag: string
