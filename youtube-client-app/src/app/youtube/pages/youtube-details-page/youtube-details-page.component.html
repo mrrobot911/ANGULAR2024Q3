@@ -1,6 +1,7 @@
 <div class="card-container">
-  <youtube-button [buttonType]="buttonType.fab" icon="arrow_back_ios" size="32" [routerLink]="['..']" />
-  <mat-card *ngIf="cardData" class="detail-card">
+  <youtube-button [buttonType]="buttonType.fab" icon="arrow_back_ios" size="32" routerLink="/youtube/search" />
+
+  <mat-card *ngIf="cardData$ | async as cardData; else noData" class="detail-card">
     <img img mat-card-image [src]="cardData.snippet.thumbnails.maxres.url" alt="cardData." />
     <section class="card-content">
       <mat-card-content>
@@ -8,11 +9,17 @@
           <h4 [title]="cardData.snippet.title">{{ cardData.snippet.title }}</h4>
           <p>{{ cardData.snippet.publishedAt | date: 'fullDate' }}</p>
         </div>
+
         <p class="description-title">Description:</p>
         <p class="description-text">{{ cardData.snippet.description }}</p>
         <youtube-activity-stats class="activity" [card]="cardData" />
       </mat-card-content>
-      <div #youtubeCardColour [youtubeCardColour]="cardData.snippet.publishedAt" class="footer"></div>
+
+      <div [youtubeCardColour]="cardData.snippet.publishedAt" class="footer"></div>
     </section>
   </mat-card>
 </div>
+
+<ng-template #noData>
+  <p class="spinner">No data was found</p>
+</ng-template>

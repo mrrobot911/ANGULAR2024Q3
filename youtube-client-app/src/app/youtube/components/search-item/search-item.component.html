@@ -4,10 +4,10 @@
   <mat-card-content>
     <youtube-activity-stats [card]="card" />
     <h4 [title]="card.snippet.title">{{ card.snippet.title }}</h4>
-    <youtube-button [buttonType]="buttonType.flat" buttonClass="card" [routerLink]="card.id">
+    <youtube-button [buttonType]="buttonType.flat" buttonClass="card" routerLink="/youtube/detail/{{ card.id }}">
       more...
     </youtube-button>
   </mat-card-content>
 
-  <div #youtubeCardColour [youtubeCardColour]="card.snippet.publishedAt" class="footer"></div>
+  <div [youtubeCardColour]="card.snippet.publishedAt" class="footer"></div>
 </mat-card>

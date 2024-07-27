@@ -5,7 +5,7 @@ import { ButtonType } from '@shared/enums/button-type.enum'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { SearchItem } from '@youtube/models/search-item.model'
 import { HttpSearchService } from '@youtube/services/http-search.service'
-import { combineLatest } from 'rxjs'
+import { combineLatest, map, Observable } from 'rxjs'
 
 @Component({
   selector: 'youtube-details-page',
@@ -18,7 +18,7 @@ export class YoutubeDetailsPageComponent implements OnInit {
 
   buttonType = ButtonType
 
-  cardData!: SearchItem
+  cardData$!: Observable<SearchItem | undefined>
 
   constructor(
     private searchService: HttpSearchService,
@@ -27,11 +27,10 @@ export class YoutubeDetailsPageComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    combineLatest([this.searchService.getData(), this.route.paramMap])
-      .pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr))
-      .subscribe(([resp, param]) => {
-        const searchItem = resp.items.find((item) => item.id === param.get('id'))
-        if (searchItem) this.cardData = searchItem
-      })
+    this.cardData$ = combineLatest([this.searchService.getData(), this.route.paramMap]).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      watch(this.cdr),
+      map(([resp, param]) => resp.items.find((item) => item.id === param.get('id'))),
+    )
   }
 }

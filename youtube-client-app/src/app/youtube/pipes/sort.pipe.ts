@@ -5,6 +5,7 @@ import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 interface SortFunction {
   (val: SearchItem[]): SearchItem[]
 }
+
 @Pipe({
   name: 'sort',
   standalone: true,

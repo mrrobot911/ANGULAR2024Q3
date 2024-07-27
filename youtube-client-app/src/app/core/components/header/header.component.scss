@@ -5,14 +5,14 @@
   align-items: center;
   justify-content: center;
   background-color: #e5e5e5;
+
+  > :last-child {
+    position: absolute;
+    right: 20%;
+  }
 }
 
-:host > :last-child {
-  position: absolute;
-  right: 20%;
-}
-
-img {
+.logo-svg {
   width: 50px;
   height: 50px;
   margin-right: 10px;
@@ -41,12 +41,6 @@ img {
 :host raised-button {
   color: #ffffff;
   background-color: #5ea2ff;
-}
-
-youtube-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .searchForm {

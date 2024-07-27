@@ -21,7 +21,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: 'search/:id',
+    path: 'detail/:id',
     component: YoutubeDetailsPageComponent,
   },
 ]

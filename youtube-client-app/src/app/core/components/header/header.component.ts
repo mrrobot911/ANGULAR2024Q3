@@ -6,6 +6,7 @@ import { AuthService } from '@auth/service/auth.service'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
+import { filter } from 'rxjs'
 
 @Component({
   selector: 'youtube-header',
@@ -35,11 +36,16 @@ export class HeaderComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.router.events.pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr)).subscribe((event) => {
-      if (event instanceof NavigationEnd) {
+    this.router.events
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        filter((event) => event instanceof NavigationEnd),
+        watch(this.cdr),
+      )
+      .subscribe(() => {
         this.isSearchPage = this.router.url.endsWith('/search')
-      }
-    })
+      })
+
     this.authService.userName$.pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr)).subscribe((userName) => {
       this.userLogin = userName === '' ? this.namePlaceholder : userName
     })

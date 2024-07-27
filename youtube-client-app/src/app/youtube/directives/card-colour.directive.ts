@@ -1,4 +1,5 @@
 import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core'
+import { HOURS, MILLISECONDS, MINUTES, SECONDS } from '@shared/constants/numbers.const'
 
 @Directive({
   selector: '[youtubeCardColour]',
@@ -25,7 +26,7 @@ export class CardColourDirective implements OnInit {
   ngOnInit() {
     const currentDate = new Date()
     const publicationDate = new Date(this.date)
-    const time = (currentDate.getTime() - publicationDate.getTime()) / (1000 * 60 * 60 * 24)
+    const time = (currentDate.getTime() - publicationDate.getTime()) / (MILLISECONDS * SECONDS * MINUTES * HOURS)
 
     this.renderer2.setStyle(this.elementRef.nativeElement, 'background-color', this.getColorForTime(time))
   }
