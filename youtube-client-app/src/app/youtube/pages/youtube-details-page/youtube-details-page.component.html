@@ -2,12 +2,12 @@
   <youtube-button [buttonType]="buttonType.fab" icon="arrow_back_ios" size="32" routerLink="/youtube/search" />
 
   <mat-card *ngIf="cardData$ | async as cardData; else noData" class="detail-card">
-    <img img mat-card-image [src]="cardData.snippet.thumbnails.maxres.url" alt="cardData." />
+    <img class="card-image" img mat-card-image [src]="cardData.snippet.thumbnails.maxres.url" alt="cardData." />
     <section class="card-content">
       <mat-card-content>
         <div class="title">
           <h4 [title]="cardData.snippet.title">{{ cardData.snippet.title }}</h4>
-          <p>{{ cardData.snippet.publishedAt | date: 'fullDate' }}</p>
+          <p class="date">{{ cardData.snippet.publishedAt | date: 'fullDate' }}</p>
         </div>
 
         <p class="description-title">Description:</p>
