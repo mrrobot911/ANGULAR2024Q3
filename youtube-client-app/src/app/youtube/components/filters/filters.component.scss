@@ -10,25 +10,27 @@
   background-color: #e5e5e5;
 }
 
-:host .form-field {
-  display: flex;
-  width: 200px;
-  height: 24px;
-}
+:host {
+  .form-field {
+    display: flex;
+    width: 200px;
+    height: 24px;
+  }
 
-:host .mat-mdc-form-field ::ng-deep div {
-  padding: 0px;
-  height: 24px;
-}
+  .mat-mdc-form-field ::ng-deep div {
+    padding: 0px;
+    height: 24px;
+  }
 
-:host .mat-mdc-input-element {
-  width: 174px;
-  height: 24px;
-  background-color: #ffffff;
-  color: #1a1b1f;
-  padding: 0px 13px;
-}
+  .mat-mdc-input-element {
+    width: 174px;
+    height: 24px;
+    background-color: #ffffff;
+    color: #1a1b1f;
+    padding: 0px 13px;
+  }
 
-:host .input-el {
-  background-color: #ffffff;
+  .input-el {
+    background-color: #ffffff;
+  }
 }

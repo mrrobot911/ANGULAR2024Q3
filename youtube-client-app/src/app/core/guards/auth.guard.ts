@@ -6,8 +6,6 @@ import { AuthService } from '@auth/service/auth.service'
   providedIn: 'root',
 })
 export class YoutubeAuthGuard implements CanActivate, CanLoad {
-  urlFrom!: string
-
   constructor(
     private authService: AuthService,
     private router: Router,

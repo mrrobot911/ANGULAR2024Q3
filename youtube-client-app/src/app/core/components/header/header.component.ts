@@ -43,7 +43,7 @@ export class HeaderComponent implements OnInit {
         watch(this.cdr),
       )
       .subscribe(() => {
-        this.isSearchPage = this.router.url.endsWith('/search')
+        this.isSearchPage = this.router.url.endsWith('/youtube')
       })
 
     this.authService.userName$.pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr)).subscribe((userName) => {
@@ -67,7 +67,7 @@ export class HeaderComponent implements OnInit {
   }
 
   putSearchValue(event: Event) {
-    if (event.target instanceof HTMLInputElement && event.target.value !== '') {
+    if (event.target instanceof HTMLInputElement) {
       this.searchWord = event.target.value.trim()
     }
   }

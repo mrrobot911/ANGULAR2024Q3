@@ -20,9 +20,9 @@ export class SearchResultsComponent implements OnInit {
 
   loaded: boolean = false
 
-  isOpen: boolean = false
+  isOpen$!: Observable<boolean>
 
-  filterWord!: string
+  filterWord$!: Observable<string>
 
   filterDirection!: ButtonSortName
 
@@ -44,17 +44,9 @@ export class SearchResultsComponent implements OnInit {
       }),
     )
 
-    this.searchWordService.searchWord$
-      .pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr))
-      .subscribe((word) => {
-        this.isOpen = Boolean(word)
-      })
+    this.isOpen$ = this.searchWordService.searchWord$.pipe(map(Boolean))
 
-    this.filterWordService.filterWord$
-      .pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr))
-      .subscribe((word) => {
-        this.filterWord = word
-      })
+    this.filterWord$ = this.filterWordService.filterWord$.pipe(map(String))
 
     this.filterValueService.sortDirection$
       .pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr))

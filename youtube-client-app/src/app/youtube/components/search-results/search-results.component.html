@@ -1,12 +1,15 @@
-<div *ngIf="isOpen">
-  <div *ngIf="items$ | async as items; else noData" class="card-container">
-    <youtube-search-item
-      *ngFor="let item of items | containWord: filterWord | sort: filterDirection"
-      [card]="item"
-    />
+<ng-container *ngIf="{ isOpen: isOpen$ | async } as hasSearchWord">
+  <div *ngIf="hasSearchWord.isOpen">
+    <div *ngIf="items$ | async as items; else noData" class="card-container">
+      <youtube-search-item
+        *ngFor="let item of items | containWord: (filterWord$ | async) || '' | sort: filterDirection"
+        [card]="item"
+      />
+    </div>
   </div>
-</div>
-<ng-template #noData>
-  <p *ngIf="!loaded" class="spinner">Loading...</p>
-  <p *ngIf="loaded" class="spinner">No data was found</p>
-</ng-template>
+
+  <ng-template #noData>
+    <p *ngIf="!loaded" class="spinner">Loading...</p>
+    <p *ngIf="loaded" class="spinner">No data was found</p>
+  </ng-template>
+</ng-container>

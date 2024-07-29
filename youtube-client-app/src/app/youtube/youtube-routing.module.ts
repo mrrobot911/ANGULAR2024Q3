@@ -7,11 +7,11 @@ import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtub
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'search',
+    redirectTo: '',
     pathMatch: 'full',
   },
   {
-    path: 'search',
+    path: '',
     component: YoutubePageComponent,
     children: [
       {
@@ -21,7 +21,7 @@ const routes: Routes = [
     ],
   },
   {
-    path: 'detail/:id',
+    path: ':id',
     component: YoutubeDetailsPageComponent,
   },
 ]

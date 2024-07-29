@@ -1,5 +1,5 @@
 <div class="card-container">
-  <youtube-button [buttonType]="buttonType.fab" icon="arrow_back_ios" size="32" routerLink="/youtube/search" />
+  <youtube-button [buttonType]="buttonType.fab" icon="arrow_back_ios" size="32" [routerLink]="['..']" />
 
   <mat-card *ngIf="cardData$ | async as cardData; else noData" class="detail-card">
     <img class="card-image" img mat-card-image [src]="cardData.snippet.thumbnails.maxres.url" alt="cardData." />

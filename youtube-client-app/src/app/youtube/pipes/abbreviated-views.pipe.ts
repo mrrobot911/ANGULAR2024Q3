@@ -9,10 +9,14 @@ export class AbbreviatedViewsPipe implements PipeTransform {
   transform(value: string): string {
     const len = value.length
     if (len > 6) {
-      return value[len - 5] === ZERO ? `${value.slice(0, -6)}M` : `${value.slice(0, -6)},${value[len - 4]}M`
+      const roundingToMillion = value.slice(0, -6)
+      const remainderOfMillion = value[len - 5] === ZERO ? '' : `,${value[len - 4]}M`
+      return `${roundingToMillion}${remainderOfMillion}`
     }
     if (len > 3) {
-      return value[-2] === ZERO ? `${value.slice(0, -3)}K` : `${value.slice(0, -3)},${value[len - 2]}K`
+      const roundingToThousand = value.slice(0, -3)
+      const remainderOfThousand = value[-2] === ZERO ? '' : `,${value[len - 2]}K`
+      return `${roundingToThousand}${remainderOfThousand}`
     }
     return value
   }

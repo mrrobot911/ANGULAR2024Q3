@@ -23,13 +23,16 @@ export class FilterByValueService {
 
   private computeSortDirection(buttonName: ButtonsName): btnName {
     const direction = this.sortDirectionSubject.value
+
     if (this.button !== buttonName) {
       this.button = buttonName
       return buttonName === ButtonsName.Date ? btnName.DateAsc : btnName.CountAsc
     }
+
     if (direction === btnName.DateAsc || direction === btnName.DateDesc) {
       return direction === btnName.DateAsc ? btnName.DateDesc : btnName.DateAsc
     }
+
     return direction === btnName.CountAsc ? btnName.CountDesc : btnName.CountAsc
   }
 }

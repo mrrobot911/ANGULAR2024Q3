@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core'
 import { RouterModule, Routes } from '@angular/router'
 import { YoutubeAuthGuard } from '@core/guards/auth.guard'
+import { noAuthGuard } from '@core/guards/no-auth.guard'
 import { MainPageComponent } from '@core/pages/main-page/main-page.component'
 import { Page404Component } from '@core/pages/page-404/page-404.component'
 
@@ -13,6 +14,7 @@ const routes: Routes = [
       {
         path: 'auth',
         loadChildren: () => import('@auth/auth.module').then((m) => m.AuthModule),
+        canActivate: [noAuthGuard],
       },
       {
         path: 'youtube',

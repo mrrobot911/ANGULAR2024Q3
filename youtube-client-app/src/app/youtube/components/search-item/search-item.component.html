@@ -3,8 +3,8 @@
 
   <mat-card-content>
     <youtube-activity-stats [card]="card" />
-    <h4 [title]="card.snippet.title">{{ card.snippet.title }}</h4>
-    <youtube-button [buttonType]="buttonType.flat" buttonClass="card" routerLink="/youtube/detail/{{ card.id }}">
+    <h4 class="title" [title]="card.snippet.title">{{ card.snippet.title }}</h4>
+    <youtube-button [buttonType]="buttonType.flat" buttonClass="card" [routerLink]="card.id">
       more...
     </youtube-button>
   </mat-card-content>

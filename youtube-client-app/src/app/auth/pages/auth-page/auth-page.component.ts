@@ -29,7 +29,7 @@ export class AuthPageComponent {
   onSubmit(): void {
     if (this.form.valid) {
       this.authService.logIn(this.form.value)
-      this.router.navigate(['youtube/search'])
+      this.router.navigate(['youtube'])
     }
   }
 }

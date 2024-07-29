@@ -5,9 +5,13 @@ import { BehaviorSubject, Observable } from 'rxjs'
   providedIn: 'root',
 })
 export class FilterByWordService {
+  filterWord$!: Observable<string>
+
   private filterWordSubject: BehaviorSubject<string> = new BehaviorSubject('')
 
-  filterWord$: Observable<string> = this.filterWordSubject.asObservable()
+  constructor() {
+    this.filterWord$ = this.filterWordSubject.asObservable()
+  }
 
   setFilterWord(word: string): void {
     this.filterWordSubject.next(word)
