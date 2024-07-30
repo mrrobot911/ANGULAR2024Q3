@@ -12,8 +12,8 @@ export class SortPipe implements PipeTransform {
     return new Date(value.snippet.publishedAt).getTime()
   }
 
-  private static sortValue<T>(value: T[], asc: 1 | -1, valueExtractor: (item: T) => number): T[] {
-    return value.sort((a, b) => (valueExtractor(a) - valueExtractor(b)) * asc)
+  private static sortValue<T>(value: T[], sortDirection: 1 | -1, valueExtractor: (item: T) => number): T[] {
+    return value.sort((a, b) => (valueExtractor(a) - valueExtractor(b)) * sortDirection)
   }
 
   private sortMap: Map<ButtonSortName, SortFunction> = new Map<ButtonSortName, SortFunction>([
