@@ -36,6 +36,6 @@ export class AuthService {
   }
 
   get userName() {
-    return this.userNameSubject.value
+    return this.userName$
   }
 }

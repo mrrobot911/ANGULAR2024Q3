@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { WordSearchService } from '@core/service/word-search.service'
+import { SearchWordService } from '@core/service/search-word.service'
 import { YoutubeHttpService } from '@core/service/youtube-http.service'
 import { SearchResponce } from '@youtube/models/search-response.model'
 import { catchError, filter, Observable, of, switchMap, tap, throwError, timer } from 'rxjs'
@@ -11,7 +11,7 @@ export class YoutubeService {
   private cache: Map<string, SearchResponce> = new Map<string, SearchResponce>()
 
   constructor(
-    private wordService: WordSearchService,
+    private wordService: SearchWordService,
     private http: YoutubeHttpService,
   ) {}
 

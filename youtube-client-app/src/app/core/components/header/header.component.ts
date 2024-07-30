@@ -14,7 +14,7 @@ import { AuthService } from '@auth/service/auth.service'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
-import { filter } from 'rxjs'
+import { filter, Observable } from 'rxjs'
 import { IconMap, ICONS_MAP } from '@core/tokens'
 
 @Component({
@@ -28,9 +28,7 @@ export class HeaderComponent implements OnInit {
 
   buttonType = ButtonType
 
-  userLogin!: string
-
-  private namePlaceholder = 'Your Name'
+  userLogin$!: Observable<string>
 
   private destroyRef = inject(DestroyRef)
 
@@ -54,9 +52,7 @@ export class HeaderComponent implements OnInit {
         this.isSearchPage = this.router.url.endsWith('/youtube')
       })
 
-    this.authService.userName$.pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr)).subscribe((userName) => {
-      this.userLogin = userName === '' ? this.namePlaceholder : userName
-    })
+    this.userLogin$ = this.authService.userName$
   }
 
   toggleFilterBlock(): void {
@@ -66,7 +62,7 @@ export class HeaderComponent implements OnInit {
   toggleLogin() {
     if (this.authService.isLoggedIn) {
       this.authService.logOut()
-      this.router.navigate(['/'])
+      this.router.navigate(['/auth'])
     }
   }
 
