@@ -1,5 +1,6 @@
 <div class="filter" *ngIf="isOpened">
   <p class="label">Sorting by:</p>
+
   <ng-container *ngFor="let name of buttons">
     <youtube-button
       (click)="name === btnName.Search ? sortByWord(word.value) : sortByValue(name)"
@@ -7,6 +8,7 @@
       >{{ name === btnName.Count ? 'count of views' : name }}
     </youtube-button>
   </ng-container>
+
   <mat-form-field class="form-field" appearance="outline">
     <input #word class="input-el" matInput />
   </mat-form-field>

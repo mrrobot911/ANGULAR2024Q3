@@ -8,16 +8,17 @@ import { BehaviorSubject, Observable } from 'rxjs'
   providedIn: 'root',
 })
 export class AuthService {
-  private userNameSubject: BehaviorSubject<string> = new BehaviorSubject<string>('')
+  userName$: Observable<string>
 
-  userName$: Observable<string> = this.userNameSubject.asObservable()
+  private userNameSubject: BehaviorSubject<string>
 
   constructor(
     private loggerService: LoggerService,
     private localStorageService: LocalStorageService,
   ) {
     const user = localStorageService.getUser()
-    if (user) this.userNameSubject.next(user)
+    this.userNameSubject = new BehaviorSubject(user || '')
+    this.userName$ = this.userNameSubject.asObservable()
   }
 
   logIn({ login }: User) {
@@ -33,9 +34,5 @@ export class AuthService {
 
   get isLoggedIn() {
     return this.userNameSubject.value !== ''
-  }
-
-  get userName() {
-    return this.userName$
   }
 }
