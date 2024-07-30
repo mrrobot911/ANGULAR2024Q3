@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component, Input, Inject } from '@angular/core
 import { MatButtonModule } from '@angular/material/button'
 import { MatIconModule } from '@angular/material/icon'
 import { ButtonType } from '@shared/enums/button-type.enum'
-import { IconMap, ICONS_MAP } from '@core/tokens'
+import { ICONS_MAP } from '@core/tokens'
+import { IconsMap } from '@shared/models/icons.model'
 
 @Component({
   selector: 'youtube-button',
@@ -14,7 +15,7 @@ import { IconMap, ICONS_MAP } from '@core/tokens'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonComponent {
-  constructor(@Inject(ICONS_MAP) public iconsMap: IconMap) {}
+  constructor(@Inject(ICONS_MAP) public iconsMap: IconsMap) {}
 
   btnType = ButtonType
 

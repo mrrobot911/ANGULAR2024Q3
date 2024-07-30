@@ -10,14 +10,6 @@ export class SearchWordService {
   searchWord$: Observable<string> = this.searchWordSubject.asObservable()
 
   setSearchWord(word: string): void {
-    this.searchWordSubject.next(word)
-  }
-
-  getSearchWord(): Observable<string> {
-    return this.searchWord$
-  }
-
-  isOpen(): boolean {
-    return this.searchWordSubject.value.length >= 3
+    if (word.length >= 3) this.searchWordSubject.next(word)
   }
 }

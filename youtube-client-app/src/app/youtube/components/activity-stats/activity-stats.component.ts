@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, Inject } from '@angular/core'
-import { IconMap, ICONS_MAP } from '@core/tokens'
+import { ICONS_MAP } from '@core/tokens'
+import { IconsMap } from '@shared/models/icons.model'
 import { SearchItem } from '@youtube/models/search-item.model'
 
 @Component({
@@ -11,5 +12,5 @@ import { SearchItem } from '@youtube/models/search-item.model'
 export class ActivityStatsComponent {
   @Input() card!: SearchItem
 
-  constructor(@Inject(ICONS_MAP) public iconsMap: IconMap) {}
+  constructor(@Inject(ICONS_MAP) public iconsMap: IconsMap) {}
 }

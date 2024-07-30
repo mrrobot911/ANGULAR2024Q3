@@ -1,4 +1,5 @@
 <img class="logo-svg" src="logo.svg" alt="play logo" />
+
 <form #searchForm="ngForm" class="searchForm">
   <mat-form-field class="form-field" appearance="outline">
     <input
@@ -9,6 +10,7 @@
     />
   </mat-form-field>
 </form>
+
 <youtube-button
   *ngIf="isSearchPage"
   [buttonType]="buttonType.fab"
@@ -16,11 +18,12 @@
   [size]="24"
   (click)="toggleFilterBlock()"
 />
+
 <div class="user">
   {{ (userLogin$ | async) || 'Your Name' }}
   <youtube-button [icon]="iconsMap['account']" [buttonType]="buttonType.fab" [size]="24" />
   <youtube-button
-    *ngIf="isLogin()"
+    *ngIf="userLogin$ | async"
     [buttonType]="buttonType.flat"
     buttonClass="search"
     class="logout-btn"

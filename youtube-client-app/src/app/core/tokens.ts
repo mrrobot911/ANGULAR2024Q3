@@ -1,4 +1,5 @@
 import { InjectionToken } from '@angular/core'
+import { IconsMap } from '@shared/models/icons.model'
 
 export const windowGlobal = new InjectionToken<Window>('windowGlobal', {
   providedIn: 'root',
@@ -10,11 +11,7 @@ export const storageKeyPrefix = new InjectionToken<string>('storageKeyPrefix', {
   factory: () => 'youtubePrefix_',
 })
 
-export interface IconMap {
-  [key: string]: string
-}
-
-export const ICONS_MAP = new InjectionToken<IconMap>('ICONS_MAP', {
+export const ICONS_MAP = new InjectionToken<IconsMap>('ICONS_MAP', {
   providedIn: 'root',
   factory: () => ({
     viewCount: 'visibility',

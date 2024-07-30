@@ -15,7 +15,8 @@ import { ButtonType } from '@shared/enums/button-type.enum'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { filter, Observable } from 'rxjs'
-import { IconMap, ICONS_MAP } from '@core/tokens'
+import { ICONS_MAP } from '@core/tokens'
+import { IconsMap } from '@shared/models/icons.model'
 
 @Component({
   selector: 'youtube-header',
@@ -38,7 +39,7 @@ export class HeaderComponent implements OnInit {
     private searchService: SearchWordService,
     private toggleService: ToggleFilterBlockService,
     private cdr: ChangeDetectorRef,
-    @Inject(ICONS_MAP) public iconsMap: IconMap,
+    @Inject(ICONS_MAP) public iconsMap: IconsMap,
   ) {}
 
   ngOnInit(): void {
@@ -70,9 +71,5 @@ export class HeaderComponent implements OnInit {
     if (event.target instanceof HTMLInputElement) {
       this.searchService.setSearchWord(event.target.value.trim())
     }
-  }
-
-  isLogin() {
-    return this.authService.isLoggedIn
   }
 }
