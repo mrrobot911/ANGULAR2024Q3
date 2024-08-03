@@ -19,13 +19,15 @@ export class YoutubeDetailsPageComponent implements OnInit {
   cardData$!: Observable<SearchItem | undefined>
 
   constructor(
-    private httpService: YoutubeHttpService,
+    private youtubeHttpService: YoutubeHttpService,
     private route: ActivatedRoute,
     @Inject(ICONS_MAP) public iconsMap: IconsMap,
   ) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id')
-    if (id) this.cardData$ = this.httpService.getVideoById(id).pipe(map(({ items }) => items[0]))
+    if (id) {
+      this.cardData$ = this.youtubeHttpService.getVideoById(id).pipe(map(({ items }) => items[0]))
+    }
   }
 }

@@ -6,12 +6,14 @@
   </div>
 
   <ng-template #loadedTemplate>
-    <div *ngIf="items$ | async as items; else noData" class="card-container">
-      <youtube-search-item
-        *ngFor="let item of items | containWord: (filterWord$ | async) || '' | sort: filterDirection"
-        [card]="item"
-      />
-    </div>
+    <ng-container *ngIf="items$ | async as items">
+      <div *ngIf="items.length > 0; else noData" class="card-container">
+        <youtube-search-item
+          *ngFor="let item of items | containWord: (filterWord$ | async) || '' | sort: filterDirection"
+          [card]="item"
+        />
+      </div>
+    </ng-container>
   </ng-template>
 
   <ng-template #noData>

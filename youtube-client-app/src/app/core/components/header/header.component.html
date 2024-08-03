@@ -20,14 +20,14 @@
 />
 
 <div class="user">
-  {{ (userLogin$ | async) || 'Your Name' }}
+  {{ (userName$ | async) || 'Your Name' }}
   <youtube-button [icon]="iconsMap['account']" [buttonType]="buttonType.fab" [size]="24" />
   <youtube-button
-    *ngIf="userLogin$ | async"
+    *ngIf="userName$ | async"
     [buttonType]="buttonType.flat"
     buttonClass="search"
     class="logout-btn"
-    (click)="toggleLogin()"
+    (click)="logout()"
   >
     Logout
   </youtube-button>

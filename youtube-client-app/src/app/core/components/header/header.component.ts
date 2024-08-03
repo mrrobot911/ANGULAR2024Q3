@@ -29,7 +29,7 @@ export class HeaderComponent implements OnInit {
 
   buttonType = ButtonType
 
-  userLogin$!: Observable<string>
+  userName$!: Observable<string>
 
   private destroyRef = inject(DestroyRef)
 
@@ -53,14 +53,14 @@ export class HeaderComponent implements OnInit {
         this.isSearchPage = this.router.url.endsWith('/youtube')
       })
 
-    this.userLogin$ = this.authService.userName$
+    this.userName$ = this.authService.userName$
   }
 
   toggleFilterBlock(): void {
     this.toggleService.setToggle()
   }
 
-  toggleLogin() {
+  logout() {
     if (this.authService.isLoggedIn) {
       this.authService.logOut()
       this.router.navigate(['/auth'])

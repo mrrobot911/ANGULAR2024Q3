@@ -18,7 +18,6 @@ import { environment } from '../environments/environment.prod'
     provideAnimationsAsync(),
     provideHttpClient(),
     provideHttpClient(withInterceptors([apiInterceptor])),
-
     {
       provide: LoggerService,
       useClass: environment.production ? ProdLoggerService : DevLoggerService,

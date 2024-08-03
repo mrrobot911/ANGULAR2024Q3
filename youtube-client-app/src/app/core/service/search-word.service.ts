@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { BehaviorSubject, Observable } from 'rxjs'
+import { BehaviorSubject, debounceTime, Observable } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -7,9 +7,11 @@ import { BehaviorSubject, Observable } from 'rxjs'
 export class SearchWordService {
   private searchWordSubject: BehaviorSubject<string> = new BehaviorSubject<string>('')
 
-  searchWord$: Observable<string> = this.searchWordSubject.asObservable()
+  searchWord$: Observable<string> = this.searchWordSubject.asObservable().pipe(debounceTime(1000))
 
   setSearchWord(word: string): void {
-    if (word.length >= 3) this.searchWordSubject.next(word)
+    if (word.length >= 3) {
+      this.searchWordSubject.next(word)
+    }
   }
 }
