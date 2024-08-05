@@ -1,7 +1,7 @@
-import { SearchResponce } from '@youtube/models/search-response.model'
+import { SearchItem } from '@youtube/models/search-item.model'
 
 export interface VideoState {
-  videos: SearchResponce[] | null
+  videos: SearchItem[] | null
   isFetched: boolean
   isLoading: boolean
   error: Error | null
