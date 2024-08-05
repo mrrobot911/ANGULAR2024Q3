@@ -19,11 +19,12 @@ export function passwordValidator(): ValidatorFn {
     if (!passwordValid) {
       return {
         passwordStrength: {
-          message: `Your password isn't strong enough.\n Recommendations:\n ${
-            (!hasUpperCase || !hasLowerCase) && 'Mixture of both uppercase and lowercase letters.\n'
-          }${(!hasLowerCase || !hasUpperCase) && !hasNumeric && 'Mixture of letters and numbers.\n'}${
-            !hasSpecialChar && 'Include at least one special character.\n'
-          }${!hasMinLength ? 'Make it at least 8 characters long. ' : ''}`,
+          message: `Your password isn't strong enough.
+          Recommendations:
+          ${(!hasUpperCase || !hasLowerCase) && 'Mixture of both uppercase and lowercase letters.'}
+          ${(!hasLowerCase || !hasUpperCase) && !hasNumeric && 'Mixture of letters and numbers.'}
+          ${!hasSpecialChar && 'Include at least one special character.'}
+          ${!hasMinLength ? 'Make it at least 8 characters long. ' : ''}`,
         },
       }
     }

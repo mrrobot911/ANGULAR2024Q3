@@ -22,12 +22,12 @@ const routes: Routes = [
     ],
   },
   {
-    path: ':id',
-    component: YoutubeDetailsPageComponent,
-  },
-  {
     path: 'admin',
     component: AdminComponent,
+  },
+  {
+    path: ':id',
+    component: YoutubeDetailsPageComponent,
   },
 ]
 

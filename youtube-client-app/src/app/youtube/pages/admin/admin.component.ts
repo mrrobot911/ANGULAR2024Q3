@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms'
-import { ButtonType } from '@shared/enums/buttonType'
+import { ButtonType } from '@shared/enums/button-type.enum'
 import { futureDateValidator } from '@youtube/helpers/date-validator'
 
 @Component({
@@ -25,18 +25,6 @@ export class AdminComponent {
     })
   }
 
-  createTag(): FormGroup {
-    return this.builder.group({
-      tag: ['', Validators.required],
-    })
-  }
-
-  addTag(): void {
-    if (this.tags.length < 5) {
-      this.tags.push(this.createTag())
-    }
-  }
-
   resetForm(): void {
     this.form.reset()
     this.tags.clear()
@@ -59,11 +47,23 @@ export class AdminComponent {
     return control ? control.touched && control.invalid : false
   }
 
-  getErrorMsg(controlName: string, validator: string) {
-    return this.form.get(controlName)?.errors?.[validator]
+  getControl(controlName: string) {
+    return this.form.get(controlName)
+  }
+
+  addTag(): void {
+    if (this.tags.length < 5) {
+      this.tags.push(this.createTag())
+    }
   }
 
   get tags(): FormArray {
     return this.form.get('tags') as FormArray
+  }
+
+  private createTag(): FormGroup {
+    return this.builder.group({
+      tag: ['', Validators.required],
+    })
   }
 }

@@ -15,9 +15,9 @@
       <input formControlName="password" matInput placeholder="Enter your password" />
       <ng-container *ngIf="password?.invalid && password?.touched">
         <mat-error class="error" *ngIf="password?.errors?.['required']">Please enter a password</mat-error>
-        <mat-error class="error" *ngIf="password?.errors?.['passwordStrength']">{{
-          password?.errors?.['passwordStrength'].message
-        }}</mat-error>
+        <mat-error class="error" *ngIf="password?.errors?.['passwordStrength']">
+          {{ password?.errors?.['passwordStrength'].message }}
+        </mat-error>
       </ng-container>
     </mat-form-field>
 

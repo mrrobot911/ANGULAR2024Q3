@@ -13,7 +13,7 @@
   background-color: #f2f2f2;
 }
 
-h4 {
+.login-tag {
   font-size: 18px;
   font-weight: bold;
   margin: 0;
@@ -23,16 +23,20 @@ h4 {
   display: flex;
   flex-direction: column;
   align-items: start;
+
   :last-child {
     align-self: flex-end;
   }
+
   .form-field {
     width: 300px;
     margin-bottom: 3px;
   }
+
   .error {
     font-size: 10px;
   }
+
   .controls-box {
     display: flex;
     flex-direction: row;

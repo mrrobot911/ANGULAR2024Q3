@@ -22,6 +22,7 @@ import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtub
 import { ActivityStatsComponent } from './components/activity-stats/activity-stats.component'
 import { YoutubeRoutingModule } from './youtube-routing.module'
 import { AdminComponent } from './pages/admin/admin.component'
+import { ValidatorErrorsPipe } from './pipes/validator-errors.pipe'
 
 @NgModule({
   declarations: [
@@ -33,6 +34,7 @@ import { AdminComponent } from './pages/admin/admin.component'
     YoutubeDetailsPageComponent,
     ActivityStatsComponent,
     AdminComponent,
+    ValidatorErrorsPipe,
   ],
   imports: [
     CommonModule,
@@ -52,6 +54,5 @@ import { AdminComponent } from './pages/admin/admin.component'
     MatDatepickerModule,
     MatNativeDateModule,
   ],
-  providers: [MatDatepickerModule],
 })
 export class YoutubeModule {}

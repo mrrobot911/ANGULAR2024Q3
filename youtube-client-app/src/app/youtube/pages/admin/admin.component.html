@@ -1,13 +1,13 @@
 <mat-card class="login-card">
-  <h4>Login</h4>
+  <h4 class="login-tag">Login</h4>
   <form [formGroup]="form" class="login-form" (ngSubmit)="onSubmit()">
     <mat-form-field class="form-field" appearance="outline">
       <mat-label>Title</mat-label>
       <input formControlName="title" matInput placeholder="Enter a title" />
       <mat-error class="error" *ngIf="isInvalid('title')">
-        <span *ngIf="getErrorMsg('title', 'required')">Please enter a title</span>
-        <span *ngIf="getErrorMsg('title', 'minlength')">The title is too short</span>
-        <span *ngIf="getErrorMsg('title', 'maxlength')">The title is too long</span>
+        <span *ngIf="form.get('title') | validatorErrors: 'required'">Please enter a title</span>
+        <span *ngIf="form.get('title') | validatorErrors: 'minlength'">The title is too short</span>
+        <span *ngIf="form.get('title') | validatorErrors: 'maxlength'">The title is too long</span>
       </mat-error>
     </mat-form-field>
 
@@ -15,7 +15,7 @@
       <mat-label>Description</mat-label>
       <textarea formControlName="description" matInput></textarea>
       <mat-error class="error" *ngIf="isInvalid('description')">
-        <span *ngIf="getErrorMsg('description', 'maxlength')">The description is too long</span>
+        <span *ngIf="form.get('description') | validatorErrors: 'maxlength'">The description is too long</span>
       </mat-error>
     </mat-form-field>
 
@@ -23,7 +23,7 @@
       <mat-label>Image</mat-label>
       <input formControlName="image" matInput placeholder="Link to the image" />
       <mat-error class="error" *ngIf="isInvalid('image')">
-        <span *ngIf="getErrorMsg('image', 'required')">Please enter a link to the image</span>
+        <span *ngIf="form.get('image') | validatorErrors: 'required'">Please enter a link to the image</span>
       </mat-error>
     </mat-form-field>
 
@@ -31,7 +31,7 @@
       <mat-label>Video</mat-label>
       <input formControlName="video" matInput placeholder="Link to the video" />
       <mat-error class="error" *ngIf="isInvalid('video')">
-        <span *ngIf="getErrorMsg('video', 'required')">Please enter a link to the image</span>
+        <span *ngIf="form.get('video') | validatorErrors: 'required'">Please enter a link to the image</span>
       </mat-error>
     </mat-form-field>
 
@@ -42,8 +42,8 @@
       <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
       <mat-datepicker #picker></mat-datepicker>
       <mat-error class="error" *ngIf="isInvalid('creationDate')">
-        <span *ngIf="getErrorMsg('creationDate', 'required')">Please enter a creation date</span>
-        <span *ngIf="getErrorMsg('creationDate', 'futureDate')">The date is invalid</span>
+        <span *ngIf="form.get('creationDate') | validatorErrors: 'required'">Please enter a creation date</span>
+        <span *ngIf="form.get('creationDate') | validatorErrors: 'futureDate'">The date is invalid</span>
       </mat-error>
     </mat-form-field>
 
@@ -64,19 +64,23 @@
       [buttonClass]="tags.length >= 5 ? 'disabled' : 'card'"
       (click)="addTag()"
       [isDisabled]="tags.length >= 5"
-      >Add Tag</youtube-button
     >
+      Add Tag
+    </youtube-button>
+
     <div class="controls-box">
-      <youtube-button [buttonType]="buttonType.flat" buttonClass="card" (click)="resetForm()"
-        >Reset</youtube-button
-      >
+      <youtube-button [buttonType]="buttonType.flat" buttonClass="card" (click)="resetForm()">
+        Reset
+      </youtube-button>
+
       <youtube-button
         [buttonType]="buttonType.flat"
         [buttonClass]="form.invalid ? 'disabled' : 'card'"
         type="submit"
         [isDisabled]="form.invalid"
-        >Create card</youtube-button
       >
+        Create card
+      </youtube-button>
     </div>
   </form>
 </mat-card>
