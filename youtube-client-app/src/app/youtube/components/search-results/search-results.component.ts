@@ -39,7 +39,7 @@ export class SearchResultsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.items$ = this.youtubeService.getVideosByWord().pipe(map((result) => result.items))
+    this.items$ = this.youtubeService.getVideosByWord().pipe(map(({ items }) => items))
 
     this.isOpen$ = this.searchWordService.searchWord$.pipe(map(Boolean))
 
