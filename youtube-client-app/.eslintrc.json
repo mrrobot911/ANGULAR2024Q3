@@ -1,20 +1,12 @@
 {
   "root": true,
-  "ignorePatterns": [
-    "projects/**/*"
-  ],
-  "plugins": [
-    "prettier"
-  ],
+  "ignorePatterns": ["projects/**/*"],
+  "plugins": ["prettier"],
   "overrides": [
     {
-      "files": [
-        "*.ts"
-      ],
+      "files": ["*.ts"],
       "parserOptions": {
-        "project": [
-          "tsconfig.(app|spec).json"
-        ]
+        "project": ["tsconfig.(app|spec).json"]
       },
       "extends": [
         "airbnb-base",
@@ -47,6 +39,7 @@
         "@typescript-eslint/no-explicit-any": "error",
         "import/prefer-default-export": "off",
         "object-curly-newline": "off",
+        "implicit-arrow-linebreak": "off",
         "max-len": [
           "error",
           {
@@ -56,41 +49,24 @@
         "import/no-unresolved": [
           "error",
           {
-            "ignore": [
-              "^@core",
-              "^@youtube",
-              "^@auth",
-              "^@shared"
-            ]
+            "ignore": ["^@core", "^@youtube", "^@auth", "^@shared"]
           }
         ],
         "class-methods-use-this": [
           "error",
           {
-            "exceptMethods": [
-              "transform",
-              "logMessage"
-            ]
+            "exceptMethods": ["transform", "logMessage"]
           }
         ]
       }
     },
     {
-      "files": [
-        "*.html"
-      ],
-      "extends": [
-        "plugin:@angular-eslint/template/recommended",
-        "plugin:@angular-eslint/template/accessibility"
-      ]
+      "files": ["*.html"],
+      "extends": ["plugin:@angular-eslint/template/recommended", "plugin:@angular-eslint/template/accessibility"]
     },
     {
-      "files": [
-        "*.ts"
-      ],
-      "extends": [
-        "plugin:@ngrx/all"
-      ]
+      "files": ["*.ts"],
+      "extends": ["plugin:@ngrx/all"]
     }
   ]
 }

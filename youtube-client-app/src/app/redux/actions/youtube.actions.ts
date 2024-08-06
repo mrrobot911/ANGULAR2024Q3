@@ -1,11 +1,13 @@
 import { createActionGroup, props } from '@ngrx/store'
 import { SearchItem } from '@youtube/models/search-item.model'
 
-export const addTask = createActionGroup({
+export const videoActions = createActionGroup({
   source: 'Youtube Page',
   events: {
     'Add Video': props<{ video: SearchItem }>(),
-    'Remove Video': props<{ video: SearchItem }>(),
-    'Get Video': props<{ id: string }>(),
+    'Remove Video': props<{ id: string }>(),
+    'Fetch Videos': props<{ word: string }>(),
+    'Fetch Videos Success': props<{ videos: SearchItem[] }>(),
+    'Fetch Videos Failure': props<{ error: Error }>(),
   },
 })

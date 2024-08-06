@@ -8,13 +8,14 @@ import { ProdLoggerService } from '@core/service/loggers/prod-logger.service'
 import { apiInterceptor } from '@core/interseptors/api.interceptor'
 import { DevLoggerService } from '@core/service/loggers/dev-logger.service'
 import { StoreModule } from '@ngrx/store'
+import { EffectsModule } from '@ngrx/effects'
 import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
 import { environment } from '../environments/environment.prod'
 
 @NgModule({
   declarations: [AppComponent],
-  imports: [BrowserModule, AppRoutingModule, CoreModule, StoreModule.forRoot({}, {})],
+  imports: [BrowserModule, AppRoutingModule, CoreModule, StoreModule.forRoot({}, {}), EffectsModule.forRoot([])],
   providers: [
     provideAnimationsAsync(),
     provideHttpClient(),
