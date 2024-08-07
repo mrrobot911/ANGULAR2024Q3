@@ -1,13 +1,15 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef, inject } from '@angular/core'
 import { map, Observable } from 'rxjs'
 import { SearchItem } from '@youtube/models/search-item.model'
-import { YoutubeService } from '@youtube/services/youtube-search.service'
 import { SearchWordService } from '@core/service/search-word.service'
 import { FilterByValueService } from '@youtube/services/filter-by-value.service'
 import { FilterByWordService } from '@youtube/services/filter-by-word.service'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
+import { Store } from '@ngrx/store'
+import { VideoState } from '@redux/state.model'
+import { selectVideosPerPage } from '@redux/selectors/youtube.selector'
 
 @Component({
   selector: 'youtube-search-results',
@@ -31,7 +33,8 @@ export class SearchResultsComponent implements OnInit {
   private destroyRef = inject(DestroyRef)
 
   constructor(
-    private youtubeService: YoutubeService,
+    // eslint-disable-next-line @ngrx/no-typed-global-store
+    private readonly store: Store<VideoState>,
     private searchWordService: SearchWordService,
     private filterValueService: FilterByValueService,
     private filterWordService: FilterByWordService,
@@ -39,7 +42,7 @@ export class SearchResultsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.items$ = this.youtubeService.getVideosByWord().pipe(map(({ items }) => items))
+    this.items$ = this.store.select(selectVideosPerPage)
 
     this.isOpen$ = this.searchWordService.searchWord$.pipe(map(Boolean))
 

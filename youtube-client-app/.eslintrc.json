@@ -49,7 +49,7 @@
         "import/no-unresolved": [
           "error",
           {
-            "ignore": ["^@core", "^@youtube", "^@auth", "^@shared"]
+            "ignore": ["^@core", "^@youtube", "^@auth", "^@shared", "^@redux"]
           }
         ],
         "class-methods-use-this": [

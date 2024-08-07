@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core'
-import { BehaviorSubject, debounceTime, Observable } from 'rxjs'
+import { Store } from '@ngrx/store'
+import { videoActions } from '@redux/actions/youtube.actions'
+import { BehaviorSubject, debounceTime, filter, Observable, tap } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -7,11 +9,15 @@ import { BehaviorSubject, debounceTime, Observable } from 'rxjs'
 export class SearchWordService {
   private searchWordSubject: BehaviorSubject<string> = new BehaviorSubject<string>('')
 
-  searchWord$: Observable<string> = this.searchWordSubject.asObservable().pipe(debounceTime(1000))
+  searchWord$: Observable<string> = this.searchWordSubject.asObservable().pipe(
+    debounceTime(1000),
+    filter((word) => word.length >= 3),
+    tap((word) => this.store.dispatch(videoActions.fetchVideos({ word }))),
+  )
+
+  constructor(private readonly store: Store) {}
 
   setSearchWord(word: string): void {
-    if (word.length >= 3) {
-      this.searchWordSubject.next(word)
-    }
+    this.searchWordSubject.next(word)
   }
 }

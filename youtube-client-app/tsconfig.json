@@ -25,7 +25,8 @@
       "@core/*": ["app/core/*"],
       "@youtube/*": ["app/youtube/*"],
       "@shared/*": ["app/shared/*"],
-      "@auth/*": ["app/auth/*"]
+      "@auth/*": ["app/auth/*"],
+      "@redux/*": ["app/redux/*"]
     }
   },
   "angularCompilerOptions": {

@@ -7,19 +7,19 @@ import { videoActions } from '../actions/youtube.actions'
 
 @Injectable()
 export class VideoEffects {
-  constructor(
-    private actions$: Actions,
-    private youtubeHttpService: YoutubeHttpService,
-  ) {}
-
   loadVideos$ = createEffect(() => {
     return this.actions$.pipe(
       ofType(videoActions.fetchVideos),
-      mergeMap((action) =>
-        this.youtubeHttpService.getVideoList(action.word).pipe(
+      mergeMap(() =>
+        this.youtubeHttpService.getVideoList('youtube').pipe(
           map(({ items }) => videoActions.fetchVideosSuccess({ videos: items })),
           catchError((error) => of(videoActions.fetchVideosFailure({ error }))),
         )),
     )
   })
+
+  constructor(
+    private actions$: Actions,
+    private youtubeHttpService: YoutubeHttpService,
+  ) {}
 }
