@@ -3,9 +3,11 @@ import { ActivatedRoute } from '@angular/router'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { ICONS_MAP } from '@core/tokens'
 import { SearchItem } from '@youtube/models/search-item.model'
-import { YoutubeHttpService } from '@core/service/youtube-http.service'
-import { map, Observable } from 'rxjs'
+import { Observable } from 'rxjs'
 import { IconsMap } from '@shared/models/icons.model'
+import { Store } from '@ngrx/store'
+import { VideoState } from '@redux/state.model'
+import { selectVideoById } from '@redux/selectors/youtube.selector'
 
 @Component({
   selector: 'youtube-details-page',
@@ -19,7 +21,8 @@ export class YoutubeDetailsPageComponent implements OnInit {
   cardData$!: Observable<SearchItem | undefined>
 
   constructor(
-    private youtubeHttpService: YoutubeHttpService,
+    // eslint-disable-next-line @ngrx/no-typed-global-store
+    private readonly store: Store<{ videoState: VideoState }>,
     private route: ActivatedRoute,
     @Inject(ICONS_MAP) public iconsMap: IconsMap,
   ) {}
@@ -27,7 +30,7 @@ export class YoutubeDetailsPageComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id')
     if (id) {
-      this.cardData$ = this.youtubeHttpService.getVideoById(id).pipe(map(({ items }) => items[0]))
+      this.cardData$ = this.store.select(selectVideoById(id))
     }
   }
 }
