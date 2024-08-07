@@ -47,10 +47,6 @@ export class AdminComponent {
     return control ? control.touched && control.invalid : false
   }
 
-  getControl(controlName: string) {
-    return this.form.get(controlName)
-  }
-
   addTag(): void {
     if (this.tags.length < 5) {
       this.tags.push(this.createTag())

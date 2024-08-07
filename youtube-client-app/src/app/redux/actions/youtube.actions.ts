@@ -8,6 +8,6 @@ export const videoActions = createActionGroup({
     'Remove Video': props<{ id: string }>(),
     'Fetch Videos': props<{ word: string }>(),
     'Fetch Videos Success': props<{ videos: SearchItem[] }>(),
-    'Fetch Videos Failure': props<{ error: Error }>(),
+    'Fetch Videos Failure': props<{ error: string }>(),
   },
 })

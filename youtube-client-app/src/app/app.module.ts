@@ -22,7 +22,7 @@ import { environment } from '../environments/environment.prod'
     BrowserModule,
     AppRoutingModule,
     CoreModule,
-    StoreModule.forRoot({ videoState: videosReducer }, {}),
+    StoreModule.forRoot({ videoState: videosReducer }),
     EffectsModule.forRoot([VideoEffects]),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
   ],

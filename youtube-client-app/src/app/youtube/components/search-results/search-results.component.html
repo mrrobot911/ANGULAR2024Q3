@@ -1,5 +1,5 @@
-<ng-container *ngIf="{ isOpen: isOpen$ | async } as hasSearchWord">
-  <div *ngIf="hasSearchWord.isOpen">
+<ng-container *ngIf="{ hasWord: hasWord$ | async } as hasSearchWord">
+  <div *ngIf="hasSearchWord.hasWord">
     <div *ngIf="errorMessage; else loadedTemplate" class="card-container">
       <p class="spinner">{{ errorMessage }}</p>
     </div>
