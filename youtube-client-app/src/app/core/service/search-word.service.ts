@@ -10,7 +10,7 @@ export class SearchWordService {
   private searchWordSubject: BehaviorSubject<string> = new BehaviorSubject<string>('')
 
   searchWord$: Observable<string> = this.searchWordSubject.asObservable().pipe(
-    debounceTime(3000),
+    debounceTime(1000),
     filter((word) => word.length >= 3),
     tap((word) => this.store.dispatch(videoActions.fetchVideos({ word }))),
     shareReplay(1),

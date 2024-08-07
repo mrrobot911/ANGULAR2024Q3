@@ -5,16 +5,16 @@ export const selectVideos = (state: { videoState: VideoState }) => state.videoSt
 
 export const selectPage = (state: { videoState: VideoState }) => state.videoState.actualPage
 
-export const selectSlug = (state: { videoState: VideoState }) => {
-  console.log(state.videoState)
-  return state.videoState.slug
-}
+export const selectSlug = (state: { videoState: VideoState }) => state.videoState.slug
+
+export const selectIsLoading = (state: { videoState: VideoState }) => state.videoState.isLoading
 
 export const selectVideoById = (videoId: string) =>
   createSelector(selectVideos, (videos) => videos.find((video) => video.id === videoId))
 
-export const selectVideosPerPage = createSelector(selectVideos, selectPage, selectSlug, (videos, pageNumber) => {
-  console.log(`video: ${videos} number: ${pageNumber}`)
-  if (!videos) return []
-  return videos
-})
+export const selectVideosPerPage = createSelector(
+  selectVideos,
+  selectPage,
+  selectSlug,
+  (videos, pageNumber, slug) => videos.slice(pageNumber * slug, (pageNumber + 1) * slug),
+)

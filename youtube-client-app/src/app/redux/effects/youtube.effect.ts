@@ -10,8 +10,8 @@ export class VideoEffects {
   loadVideos$ = createEffect(() => {
     return this.actions$.pipe(
       ofType(videoActions.fetchVideos),
-      switchMap(() =>
-        this.youtubeHttpService.getVideoList('youtube').pipe(
+      switchMap(({ word }) =>
+        this.youtubeHttpService.getVideoList(word).pipe(
           map(({ items }) => videoActions.fetchVideosSuccess({ videos: items })),
           catchError((error) => of(videoActions.fetchVideosFailure({ error: error.message }))),
         )),

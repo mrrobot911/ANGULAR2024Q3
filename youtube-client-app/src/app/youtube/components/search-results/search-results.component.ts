@@ -8,7 +8,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 import { Store } from '@ngrx/store'
 import { VideoState } from '@redux/state.model'
-import { selectSlug, selectVideosPerPage } from '@redux/selectors/youtube.selector'
+import { selectIsLoading, selectVideosPerPage } from '@redux/selectors/youtube.selector'
 
 @Component({
   selector: 'youtube-search-results',
@@ -19,9 +19,7 @@ import { selectSlug, selectVideosPerPage } from '@redux/selectors/youtube.select
 export class SearchResultsComponent implements OnInit {
   items$ = this.store.select(selectVideosPerPage)
 
-  slug$ = this.store.select(selectSlug)
-
-  loaded: boolean = false
+  isLoading$ = this.store.select(selectIsLoading)
 
   hasWord$!: Observable<boolean>
 
@@ -40,13 +38,9 @@ export class SearchResultsComponent implements OnInit {
     private filterValueService: FilterByValueService,
     private filterWordService: FilterByWordService,
     private cdr: ChangeDetectorRef,
-  ) {
-    this.items$.subscribe((items) => console.log(`constructor${items}`))
-  }
+  ) {}
 
   ngOnInit(): void {
-    this.slug$.subscribe((slug) => console.log(`slug ${slug}`))
-
     this.hasWord$ = this.searchWordService.searchWord$.pipe(map(Boolean))
 
     this.filterWord$ = this.filterWordService.filterWord$.pipe(map(String))
