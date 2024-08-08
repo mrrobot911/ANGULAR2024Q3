@@ -4,6 +4,7 @@ import { VideoState } from '../state.model'
 
 export const initialState: VideoState = {
   videos: [],
+  favorite: [],
   actualPage: 0,
   slug: 20,
   isFetched: false,
@@ -21,10 +22,17 @@ export const videosReducer = createReducer(
     }),
   ),
   on(
-    videoActions.removeVideo,
+    videoActions.addFavoriteVideo,
+    (state, { video }): VideoState => ({
+      ...state,
+      favorite: [...state.favorite, video],
+    }),
+  ),
+  on(
+    videoActions.removeFavoriteVideo,
     (state, { id }): VideoState => ({
       ...state,
-      videos: [...state.videos.filter((video) => video.id !== id)],
+      favorite: [...state.favorite.filter((video) => video.id !== id)],
     }),
   ),
   on(

@@ -5,7 +5,8 @@ export const videoActions = createActionGroup({
   source: 'Youtube Page',
   events: {
     'Add Video': props<{ video: SearchItem }>(),
-    'Remove Video': props<{ id: string }>(),
+    'Add Favorite Video': props<{ video: SearchItem }>(),
+    'Remove Favorite Video': props<{ id: string }>(),
     'Fetch Videos': props<{ word: string }>(),
     'Fetch Videos Success': props<{ videos: SearchItem[] }>(),
     'Fetch Videos Failure': props<{ error: string }>(),

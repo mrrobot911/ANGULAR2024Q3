@@ -27,5 +27,7 @@ export class ButtonComponent {
 
   @Input() size!: number
 
+  @Input() color!: string
+
   @Input() isDisabled: boolean = false
 }

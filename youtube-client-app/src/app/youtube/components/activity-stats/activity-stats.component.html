@@ -1,4 +1,11 @@
 <div class="activity">
+  <youtube-button
+    [buttonType]="buttonType.icon"
+    [icon]="iconsMap['favoriteCount']"
+    [color]="isFavorite ? 'green' : 'black'"
+    (click)="toggleFavorite()"
+  />
+
   <div class="card_activity" *ngFor="let entry of card.statistics | keyvalue | filterByKey: 'favoriteCount'">
     <mat-icon class="mat-icon">{{ iconsMap[entry.key] }}</mat-icon>
     <span *ngIf="entry.key !== 'viewCount'; else withPipe">{{ entry.value }}</span>

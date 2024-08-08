@@ -17,6 +17,7 @@ export const ICONS_MAP = new InjectionToken<IconsMap>('ICONS_MAP', {
     viewCount: 'visibility',
     likeCount: 'favorite',
     commentCount: 'filter_none',
+    favoriteCount: 'star',
     arrow: 'arrow_back_ios',
     tune: 'tune',
     account: 'account_circle',
