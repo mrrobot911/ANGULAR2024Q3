@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, Input, Inject, OnInit } from '@angular/core'
+import { ChangeDetectionStrategy, Component, Input, Inject, OnInit, DestroyRef, inject } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ICONS_MAP } from '@core/tokens'
 import { Store } from '@ngrx/store'
 import { videoActions } from '@redux/actions/youtube.actions'
@@ -21,6 +22,8 @@ export class ActivityStatsComponent implements OnInit {
 
   isFavorite!: boolean
 
+  private destroyRef = inject(DestroyRef)
+
   constructor(
     @Inject(ICONS_MAP) public iconsMap: IconsMap,
     // eslint-disable-next-line @ngrx/no-typed-global-store
@@ -29,9 +32,12 @@ export class ActivityStatsComponent implements OnInit {
 
   ngOnInit() {
     // eslint-disable-next-line @ngrx/no-store-subscription
-    this.store.select(selectFavoriteStatus(this.card.id)).subscribe((favorite) => {
-      this.isFavorite = favorite
-    })
+    this.store
+      .select(selectFavoriteStatus(this.card.id))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((favorite) => {
+        this.isFavorite = favorite
+      })
   }
 
   toggleFavorite() {
