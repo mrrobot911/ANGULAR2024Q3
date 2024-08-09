@@ -8,6 +8,7 @@ import { IconsMap } from '@shared/models/icons.model'
 import { Store } from '@ngrx/store'
 import { VideoState } from '@redux/state.model'
 import { selectVideoById } from '@redux/selectors/youtube.selector'
+import { CustomSearchItem } from '@youtube/models/custom-search-item.model'
 
 @Component({
   selector: 'youtube-details-page',
@@ -18,7 +19,7 @@ import { selectVideoById } from '@redux/selectors/youtube.selector'
 export class YoutubeDetailsPageComponent implements OnInit {
   buttonType = ButtonType
 
-  cardData$!: Observable<SearchItem | undefined>
+  cardData$!: Observable<SearchItem | CustomSearchItem | undefined>
 
   constructor(
     // eslint-disable-next-line @ngrx/no-typed-global-store
@@ -32,5 +33,10 @@ export class YoutubeDetailsPageComponent implements OnInit {
     if (id) {
       this.cardData$ = this.store.select(selectVideoById(id))
     }
+  }
+
+  // eslint-disable-next-line class-methods-use-this
+  searchItemCard(data: SearchItem | CustomSearchItem): SearchItem | null {
+    return 'statistics' in data ? data : null
   }
 }

@@ -19,7 +19,10 @@
 
         <p class="description-title">Description:</p>
         <p class="description-text">{{ cardData.snippet.description }}</p>
-        <youtube-activity-stats class="activity" [card]="cardData" />
+
+        <ng-container *ngIf="searchItemCard(cardData) as data">
+          <youtube-activity-stats class="activity" [card]="data" />
+        </ng-container>
       </mat-card-content>
 
       <div [youtubeCardColour]="cardData.snippet.publishedAt" class="footer"></div>

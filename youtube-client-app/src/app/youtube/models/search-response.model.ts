@@ -10,6 +10,7 @@ export interface SearchResponce {
   etag: string
   pageInfo: PageInfo
   items: Array<SearchItem>
+  nextPageToken: string
 }
 
 export interface SearchResponceDTO {
@@ -17,4 +18,5 @@ export interface SearchResponceDTO {
   etag: string
   pageInfo: PageInfo
   items: Array<SearchItemDTO>
+  nextPageToken: string
 }

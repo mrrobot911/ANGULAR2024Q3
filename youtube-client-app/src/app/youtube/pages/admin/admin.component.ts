@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms'
+import { Router } from '@angular/router'
+import { Store } from '@ngrx/store'
+import { videoActions } from '@redux/actions/youtube.actions'
+import { VideoState } from '@redux/state.model'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { futureDateValidator } from '@youtube/helpers/date-validator'
 
@@ -14,7 +18,12 @@ export class AdminComponent {
 
   buttonType = ButtonType
 
-  constructor(private builder: FormBuilder) {
+  constructor(
+    private builder: FormBuilder,
+    // eslint-disable-next-line @ngrx/no-typed-global-store
+    private readonly store: Store<{ videoState: VideoState }>,
+    private router: Router,
+  ) {
     this.form = this.builder.group({
       title: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
       description: ['', [Validators.maxLength(255)]],
@@ -33,8 +42,25 @@ export class AdminComponent {
 
   onSubmit(): void {
     if (this.form.valid) {
-      console.log('Form Submitted', this.form.value)
+      this.store.dispatch(
+        videoActions.addVideo({
+          video: {
+            id: new Date().toString(),
+            snippet: {
+              title: this.form.get('title')?.value,
+              description: this.form.get('description')?.value,
+              thumbnails: {
+                medium: this.form.get('image')?.value,
+                maxres: this.form.get('image')?.value,
+              },
+              tags: this.form.get('tags')?.value,
+              publishedAt: this.form.get('creationDate')?.value,
+            },
+          },
+        }),
+      )
     }
+    this.router.navigate(['youtube'])
   }
 
   isInvalid(controlName: string): boolean {

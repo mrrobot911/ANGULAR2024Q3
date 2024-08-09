@@ -13,6 +13,20 @@
           [card]="item"
         />
       </div>
+
+      <div>
+        <youtube-button
+          [buttonType]="buttonType.flat"
+          [buttonClass]="pageNumber === 0 ? 'disabled' : 'card'"
+          [isDisabled]="pageNumber === 0"
+          (click)="prevPage()"
+        >
+          prev
+        </youtube-button>
+        <youtube-button [buttonType]="buttonType.flat" [buttonClass]="'card'" (click)="nextPage()">
+          next
+        </youtube-button>
+      </div>
     </ng-container>
   </ng-template>
 

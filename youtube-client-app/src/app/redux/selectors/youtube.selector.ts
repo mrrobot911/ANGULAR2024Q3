@@ -5,7 +5,11 @@ export const selectVideos = (state: { videoState: VideoState }) => state.videoSt
 
 export const selectPage = (state: { videoState: VideoState }) => state.videoState.actualPage
 
-export const selectSlug = (state: { videoState: VideoState }) => state.videoState.slug
+const selectSlug = (state: { videoState: VideoState }) => state.videoState.slug
+
+const selecTotalDownloadPages = (state: { videoState: VideoState }) => state.videoState.totalDownlodPages
+
+export const selectToken = (state: { videoState: VideoState }) => state.videoState.nextPageToken
 
 export const selectIsLoading = (state: { videoState: VideoState }) => state.videoState.isLoading
 
@@ -23,3 +27,5 @@ export const selectVideosPerPage = createSelector(
 
 export const selectFavoriteStatus = (videoId: string) =>
   createSelector(selectFavoriteVideo, (video) => Boolean(video.find(({ id }) => videoId === id)))
+
+export const selectPages = createSelector(selectPage, selecTotalDownloadPages, (page, total) => ({ page, total }))

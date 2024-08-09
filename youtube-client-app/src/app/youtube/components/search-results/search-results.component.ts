@@ -8,7 +8,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 import { Store } from '@ngrx/store'
 import { VideoState } from '@redux/state.model'
-import { selectIsLoading, selectVideosPerPage } from '@redux/selectors/youtube.selector'
+import { selectIsLoading, selectPage, selectVideosPerPage } from '@redux/selectors/youtube.selector'
+import { ButtonType } from '@shared/enums/button-type.enum'
+import { videoActions } from '@redux/actions/youtube.actions'
 
 @Component({
   selector: 'youtube-search-results',
@@ -17,6 +19,10 @@ import { selectIsLoading, selectVideosPerPage } from '@redux/selectors/youtube.s
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchResultsComponent implements OnInit {
+  buttonType = ButtonType
+
+  pageNumber = 0
+
   items$ = this.store.select(selectVideosPerPage)
 
   isLoading$ = this.store.select(selectIsLoading)
@@ -50,5 +56,23 @@ export class SearchResultsComponent implements OnInit {
       .subscribe((direction) => {
         this.filterDirection = direction
       })
+    // eslint-disable-next-line @ngrx/no-store-subscription
+    this.store
+      .select(selectPage)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((number) => {
+        this.pageNumber = number
+      })
+  }
+
+  prevPage() {
+    if (this.pageNumber <= 0) {
+      return
+    }
+    this.store.dispatch(videoActions.changePageNumber({ number: -1 }))
+  }
+
+  nextPage() {
+    this.store.dispatch(videoActions.changePageNumber({ number: 1 }))
   }
 }

@@ -6,6 +6,8 @@ export const initialState: VideoState = {
   videos: [],
   favorite: [],
   actualPage: 0,
+  totalDownlodPages: 0,
+  nextPageToken: '',
   slug: 20,
   isFetched: false,
   isLoading: false,
@@ -45,11 +47,13 @@ export const videosReducer = createReducer(
   ),
   on(
     videoActions.fetchVideosSuccess,
-    (state, { videos }): VideoState => ({
+    (state, { nextPageToken, videos }): VideoState => ({
       ...state,
+      totalDownlodPages: state.totalDownlodPages + 1,
       isLoading: false,
       isFetched: true,
-      videos,
+      nextPageToken,
+      videos: [...state.videos, ...videos],
     }),
   ),
   on(
@@ -58,6 +62,13 @@ export const videosReducer = createReducer(
       ...state,
       isLoading: false,
       error,
+    }),
+  ),
+  on(
+    videoActions.changePageNumber,
+    (state, { number }): VideoState => ({
+      ...state,
+      actualPage: state.actualPage + number,
     }),
   ),
 )
