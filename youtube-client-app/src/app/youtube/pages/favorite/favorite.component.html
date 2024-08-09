@@ -1,0 +1,15 @@
+<ng-container *ngIf="cards$ | async as cards">
+  <youtube-button
+    [buttonType]="buttonType.icon"
+    [icon]="iconsMap['favoriteCount']"
+    [color]="'black'"
+    [routerLink]="['..']"
+  />
+  <div *ngIf="cards.length > 0; else noData" class="card-container">
+    <youtube-search-item *ngFor="let card of cards" [card]="card" />
+  </div>
+</ng-container>
+
+<ng-template #noData>
+  <p class="spinner">No data was found</p>
+</ng-template>

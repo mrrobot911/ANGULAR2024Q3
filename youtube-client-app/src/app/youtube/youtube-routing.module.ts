@@ -4,6 +4,7 @@ import { YoutubePageComponent } from './pages/youtube-page/youtube-page.componen
 import { SearchResultsComponent } from './components/search-results/search-results.component'
 import { YoutubeDetailsPageComponent } from './pages/youtube-details-page/youtube-details-page.component'
 import { AdminComponent } from './pages/admin/admin.component'
+import { FavoriteComponent } from './pages/favorite/favorite.component'
 
 const routes: Routes = [
   {
@@ -24,6 +25,10 @@ const routes: Routes = [
   {
     path: 'admin',
     component: AdminComponent,
+  },
+  {
+    path: 'favorite',
+    component: FavoriteComponent,
   },
   {
     path: ':id',

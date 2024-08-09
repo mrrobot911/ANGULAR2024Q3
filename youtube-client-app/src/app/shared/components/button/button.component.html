@@ -17,7 +17,7 @@
 </ng-template>
 
 <ng-template #iconButton>
-  <button mat-icon-button class="icon" [style.color]="color" [disabled]="isDisabled">
+  <button mat-icon-button [ngClass]="buttonClass" [style.color]="color" [disabled]="isDisabled">
     <mat-icon>{{ icon }}</mat-icon>
   </button>
 </ng-template>

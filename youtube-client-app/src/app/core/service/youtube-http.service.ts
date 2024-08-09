@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { SearchResponce, SearchResponceDTO } from '@youtube/models/search-response.model'
-import { catchError, forkJoin, map, Observable, of, switchMap, tap, throwError } from 'rxjs'
+import { catchError, forkJoin, map, Observable, of, switchMap, throwError } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -20,7 +20,6 @@ export class YoutubeHttpService {
 
     if (nextPageToken) {
       params = params.set('pageToken', nextPageToken)
-      console.log(nextPageToken)
     }
 
     return this.http.get<SearchResponceDTO>('search', { params }).pipe(
@@ -48,7 +47,6 @@ export class YoutubeHttpService {
           nextPageToken: searchResponse.nextPageToken,
         } as SearchResponce
       }),
-      tap((res) => console.log(res)),
       catchError((error: HttpErrorResponse) => {
         console.error('Error fetching video list:', error)
         return throwError(() => new Error('Error fetching video list'))

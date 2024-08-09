@@ -1,4 +1,12 @@
-import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, DestroyRef, inject } from '@angular/core'
+import {
+  Component,
+  OnInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  DestroyRef,
+  inject,
+  Inject,
+} from '@angular/core'
 import { map, Observable } from 'rxjs'
 import { SearchWordService } from '@core/service/search-word.service'
 import { FilterByValueService } from '@youtube/services/filter-by-value.service'
@@ -11,6 +19,8 @@ import { VideoState } from '@redux/state.model'
 import { selectIsLoading, selectPage, selectVideosPerPage } from '@redux/selectors/youtube.selector'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { videoActions } from '@redux/actions/youtube.actions'
+import { IconsMap } from '@shared/models/icons.model'
+import { ICONS_MAP } from '@core/tokens'
 
 @Component({
   selector: 'youtube-search-results',
@@ -38,6 +48,7 @@ export class SearchResultsComponent implements OnInit {
   private destroyRef = inject(DestroyRef)
 
   constructor(
+    @Inject(ICONS_MAP) public iconsMap: IconsMap,
     // eslint-disable-next-line @ngrx/no-typed-global-store
     private readonly store: Store<{ videoState: VideoState }>,
     private searchWordService: SearchWordService,

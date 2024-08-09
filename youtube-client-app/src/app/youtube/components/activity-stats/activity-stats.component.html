@@ -2,8 +2,9 @@
   <youtube-button
     [buttonType]="buttonType.icon"
     [icon]="iconsMap['favoriteCount']"
-    [color]="isFavorite ? 'green' : 'black'"
+    [color]="isFavorite ? 'gold' : 'black'"
     (click)="toggleFavorite()"
+    buttonClass="icon"
   />
 
   <div class="card_activity" *ngFor="let entry of card.statistics | keyvalue | filterByKey: 'favoriteCount'">

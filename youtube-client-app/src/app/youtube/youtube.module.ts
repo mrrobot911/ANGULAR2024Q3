@@ -23,6 +23,7 @@ import { ActivityStatsComponent } from './components/activity-stats/activity-sta
 import { YoutubeRoutingModule } from './youtube-routing.module'
 import { AdminComponent } from './pages/admin/admin.component'
 import { ValidatorErrorsPipe } from './pipes/validator-errors.pipe'
+import { FavoriteComponent } from './pages/favorite/favorite.component'
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import { ValidatorErrorsPipe } from './pipes/validator-errors.pipe'
     ActivityStatsComponent,
     AdminComponent,
     ValidatorErrorsPipe,
+    FavoriteComponent,
   ],
   imports: [
     CommonModule,
