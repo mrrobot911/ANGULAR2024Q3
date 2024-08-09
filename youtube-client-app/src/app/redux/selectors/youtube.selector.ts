@@ -13,7 +13,7 @@ export const selectToken = (state: { videoState: VideoState }) => state.videoSta
 
 export const selectIsLoading = (state: { videoState: VideoState }) => state.videoState.isLoading
 
-export const selectFavoriteVideo = (state: { videoState: VideoState }) => state.videoState.favorite
+export const selectFavoriteVideo = (state: { videoState: VideoState }) => state.videoState.favoriteVideos
 
 export const selectVideoById = (videoId: string) =>
   createSelector(selectVideos, (videos) => videos.find((video) => video.id === videoId))

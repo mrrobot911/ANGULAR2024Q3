@@ -4,7 +4,8 @@ import { VideoState } from '../state.model'
 
 export const initialState: VideoState = {
   videos: [],
-  favorite: [],
+  favoriteVideos: [],
+  customVideos: [],
   actualPage: 0,
   totalDownlodPages: 0,
   nextPageToken: '',
@@ -17,30 +18,39 @@ export const initialState: VideoState = {
 export const videosReducer = createReducer(
   initialState,
   on(
-    videoActions.addVideo,
+    videoActions.addCustomVideo,
     (state, { video }): VideoState => ({
       ...state,
+      customVideos: [...state.customVideos, video],
       videos: [video, ...state.videos],
     }),
   ),
+  on(videoActions.removeCustomVideo, (state, { id }) => ({
+    ...state,
+    customVideos: [...state.customVideos.filter((video) => video.id !== id)],
+    videos: [...state.videos.filter((video) => video.id !== id)],
+  })),
   on(
     videoActions.addFavoriteVideo,
     (state, { video }): VideoState => ({
       ...state,
-      favorite: [...state.favorite, video],
+      favoriteVideos: [...state.favoriteVideos, video],
     }),
   ),
   on(
     videoActions.removeFavoriteVideo,
     (state, { id }): VideoState => ({
       ...state,
-      favorite: [...state.favorite.filter((video) => video.id !== id)],
+      favoriteVideos: [...state.favoriteVideos.filter((video) => video.id !== id)],
     }),
   ),
   on(
     videoActions.fetchVideos,
     (state): VideoState => ({
       ...state,
+      videos: [...state.customVideos],
+      actualPage: 0,
+      totalDownlodPages: 0,
       isLoading: true,
       error: null,
     }),
@@ -53,7 +63,7 @@ export const videosReducer = createReducer(
       isLoading: false,
       isFetched: true,
       nextPageToken,
-      videos: [...state.videos, ...videos],
+      videos: [...state.customVideos, ...videos],
     }),
   ),
   on(
@@ -69,6 +79,17 @@ export const videosReducer = createReducer(
     (state, { number }): VideoState => ({
       ...state,
       actualPage: state.actualPage + number,
+    }),
+  ),
+  on(
+    videoActions.fetchMoreVideosSuccess,
+    (state, { nextPageToken, videos }): VideoState => ({
+      ...state,
+      totalDownlodPages: state.totalDownlodPages + 1,
+      isLoading: false,
+      isFetched: true,
+      nextPageToken,
+      videos: [...state.videos, ...videos],
     }),
   ),
 )

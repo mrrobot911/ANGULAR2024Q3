@@ -43,7 +43,7 @@ export class AdminComponent {
   onSubmit(): void {
     if (this.form.valid) {
       this.store.dispatch(
-        videoActions.addVideo({
+        videoActions.addCustomVideo({
           video: {
             id: new Date().toString(),
             snippet: {

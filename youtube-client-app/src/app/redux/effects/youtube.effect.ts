@@ -20,7 +20,7 @@ export class VideoEffects {
     return this.actions$.pipe(
       ofType(videoActions.fetchVideos),
       switchMap(({ word }) =>
-        this.youtubeHttpService.getVideoList(word, this.nextPageToken).pipe(
+        this.youtubeHttpService.getVideoList(word).pipe(
           map(({ nextPageToken, items }) => videoActions.fetchVideosSuccess({ nextPageToken, videos: items })),
           catchError((error) => of(videoActions.fetchVideosFailure({ error: error.message }))),
         )),
@@ -32,9 +32,14 @@ export class VideoEffects {
       ofType(videoActions.changePageNumber),
       // eslint-disable-next-line @ngrx/prefer-concat-latest-from
       withLatestFrom(this.store.select(selectPages)),
+
       switchMap(([action, { page, total }]) => {
-        if (page + action.number > total) {
-          return of(videoActions.fetchVideos({ word: this.searchWord }))
+        if (page + action.number >= total) {
+          return this.youtubeHttpService.getVideoList(this.searchWord, this.nextPageToken).pipe(
+            map(({ nextPageToken, items }) =>
+              videoActions.fetchMoreVideosSuccess({ nextPageToken, videos: items })),
+            catchError((error) => of(videoActions.fetchVideosFailure({ error: error.message }))),
+          )
         }
         return of()
       }),

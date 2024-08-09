@@ -5,12 +5,15 @@ import { SearchItem } from '@youtube/models/search-item.model'
 export const videoActions = createActionGroup({
   source: 'Youtube Page',
   events: {
-    'Add Video': props<{ video: CustomSearchItem }>(),
+    'Add Custom Video': props<{ video: CustomSearchItem }>(),
+    'Remove Custom Video': props<{ id: string }>(),
     'Add Favorite Video': props<{ video: SearchItem }>(),
     'Remove Favorite Video': props<{ id: string }>(),
     'Fetch Videos': props<{ word: string }>(),
     'Fetch Videos Success': props<{ nextPageToken: string; videos: SearchItem[] }>(),
     'Fetch Videos Failure': props<{ error: string }>(),
+    'Fetch More Videos Success': props<{ nextPageToken: string; videos: SearchItem[] }>(),
+    'Fetch More Videos Failure': props<{ error: string }>(),
     'Change Page Number': props<{ number: number }>(),
   },
 })

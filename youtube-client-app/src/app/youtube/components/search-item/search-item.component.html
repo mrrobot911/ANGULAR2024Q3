@@ -2,7 +2,7 @@
   <img class="card-image" img mat-card-image [src]="card.snippet.thumbnails.medium.url" alt="video preview" />
 
   <mat-card-content>
-    <ng-container *ngIf="searchItemCard">
+    <ng-container *ngIf="searchItemCard; else removeButton">
       <youtube-activity-stats [card]="searchItemCard" />
     </ng-container>
 
@@ -14,3 +14,9 @@
 
   <div [youtubeCardColour]="card.snippet.publishedAt" class="footer"></div>
 </mat-card>
+
+<ng-template #removeButton>
+  <youtube-button [buttonType]="buttonType.flat" buttonClass="card remove" (click)="removeCustomCard(card.id)">
+    Remove Card
+  </youtube-button>
+</ng-template>

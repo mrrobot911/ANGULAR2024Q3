@@ -3,7 +3,8 @@ import { SearchItem } from '@youtube/models/search-item.model'
 
 export interface VideoState {
   videos: Array<SearchItem | CustomSearchItem>
-  favorite: SearchItem[]
+  favoriteVideos: SearchItem[]
+  customVideos: CustomSearchItem[]
   actualPage: number
   totalDownlodPages: number
   nextPageToken: string
