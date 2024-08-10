@@ -11,9 +11,8 @@ export const videoActions = createActionGroup({
     'Remove Favorite Video': props<{ id: string }>(),
     'Fetch Videos': props<{ word: string }>(),
     'Fetch Videos Success': props<{ nextPageToken: string; videos: SearchItem[] }>(),
-    'Fetch Videos Failure': props<{ error: string }>(),
     'Fetch More Videos Success': props<{ nextPageToken: string; videos: SearchItem[] }>(),
-    'Fetch More Videos Failure': props<{ error: string }>(),
+    'Fetch Videos Failure': props<{ error: string }>(),
     'Change Page Number': props<{ number: number }>(),
   },
 })
