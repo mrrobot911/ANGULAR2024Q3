@@ -6,7 +6,6 @@ import { SearchItem } from '@youtube/models/search-item.model'
 import { Observable } from 'rxjs'
 import { IconsMap } from '@shared/models/icons.model'
 import { Store } from '@ngrx/store'
-import { VideoState } from '@redux/state.model'
 import { selectVideoById } from '@redux/selectors/youtube.selector'
 import { CustomSearchItem } from '@youtube/models/custom-search-item.model'
 
@@ -22,8 +21,7 @@ export class YoutubeDetailsPageComponent implements OnInit {
   cardData$!: Observable<SearchItem | CustomSearchItem | undefined>
 
   constructor(
-    // eslint-disable-next-line @ngrx/no-typed-global-store
-    private readonly store: Store<{ videoState: VideoState }>,
+    private readonly store: Store,
     private route: ActivatedRoute,
     @Inject(ICONS_MAP) public iconsMap: IconsMap,
   ) {}

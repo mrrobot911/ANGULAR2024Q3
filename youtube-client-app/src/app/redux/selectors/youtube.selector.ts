@@ -1,19 +1,21 @@
-import { createSelector } from '@ngrx/store'
+import { createFeatureSelector, createSelector } from '@ngrx/store'
 import { VideoState } from '../state.model'
 
-export const selectVideos = (state: { videoState: VideoState }) => state.videoState.videos
+const selectFeature = createFeatureSelector<VideoState>('videoState')
 
-export const selectPage = (state: { videoState: VideoState }) => state.videoState.actualPage
+export const selectVideos = createSelector(selectFeature, (state) => state.videos)
 
-const selectSlug = (state: { videoState: VideoState }) => state.videoState.slug
+export const selectPage = createSelector(selectFeature, (state) => state.actualPage)
 
-const selecTotalDownloadPages = (state: { videoState: VideoState }) => state.videoState.totalDownlodPages
+const selectSlug = createSelector(selectFeature, (state) => state.slug)
 
-export const selectToken = (state: { videoState: VideoState }) => state.videoState.nextPageToken
+const selectTotalDownloadPages = createSelector(selectFeature, (state) => state.totalDownlodPages)
 
-export const selectIsLoading = (state: { videoState: VideoState }) => state.videoState.isLoading
+export const selectToken = createSelector(selectFeature, (state) => state.nextPageToken)
 
-export const selectFavoriteVideo = (state: { videoState: VideoState }) => state.videoState.favoriteVideos
+export const selectIsLoading = createSelector(selectFeature, (state) => state.isLoading)
+
+export const selectFavoriteVideo = createSelector(selectFeature, (state) => state.favoriteVideos)
 
 export const selectVideoById = (videoId: string) =>
   createSelector(selectVideos, (videos) => videos.find((video) => video.id === videoId))
@@ -28,4 +30,4 @@ export const selectVideosPerPage = createSelector(
 export const selectFavoriteStatus = (videoId: string) =>
   createSelector(selectFavoriteVideo, (video) => Boolean(video.find(({ id }) => videoId === id)))
 
-export const selectPages = createSelector(selectPage, selecTotalDownloadPages, (page, total) => ({ page, total }))
+export const selectPages = createSelector(selectPage, selectTotalDownloadPages, (page, total) => ({ page, total }))

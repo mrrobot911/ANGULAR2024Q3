@@ -15,7 +15,6 @@ import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 import { Store } from '@ngrx/store'
-import { VideoState } from '@redux/state.model'
 import { selectIsLoading, selectPage, selectVideosPerPage } from '@redux/selectors/youtube.selector'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { videoActions } from '@redux/actions/youtube.actions'
@@ -49,8 +48,7 @@ export class SearchResultsComponent implements OnInit {
 
   constructor(
     @Inject(ICONS_MAP) public iconsMap: IconsMap,
-    // eslint-disable-next-line @ngrx/no-typed-global-store
-    private readonly store: Store<{ videoState: VideoState }>,
+    private readonly store: Store,
     private searchWordService: SearchWordService,
     private filterValueService: FilterByValueService,
     private filterWordService: FilterByWordService,
@@ -67,7 +65,6 @@ export class SearchResultsComponent implements OnInit {
       .subscribe((direction) => {
         this.filterDirection = direction
       })
-    // eslint-disable-next-line @ngrx/no-store-subscription
     this.store
       .select(selectPage)
       .pipe(takeUntilDestroyed(this.destroyRef))

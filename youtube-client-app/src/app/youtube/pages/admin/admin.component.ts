@@ -3,7 +3,6 @@ import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms'
 import { Router } from '@angular/router'
 import { Store } from '@ngrx/store'
 import { videoActions } from '@redux/actions/youtube.actions'
-import { VideoState } from '@redux/state.model'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { futureDateValidator } from '@youtube/helpers/date-validator'
 
@@ -20,8 +19,7 @@ export class AdminComponent {
 
   constructor(
     private builder: FormBuilder,
-    // eslint-disable-next-line @ngrx/no-typed-global-store
-    private readonly store: Store<{ videoState: VideoState }>,
+    private readonly store: Store,
     private router: Router,
   ) {
     this.form = this.builder.group({

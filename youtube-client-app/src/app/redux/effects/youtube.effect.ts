@@ -5,7 +5,6 @@ import { Actions, createEffect, ofType } from '@ngrx/effects'
 import { catchError, map, switchMap, of, withLatestFrom } from 'rxjs'
 import { Store } from '@ngrx/store'
 import { selectPages, selectToken } from '@redux/selectors/youtube.selector'
-import { VideoState } from '@redux/state.model'
 import { SearchWordService } from '@core/service/search-word.service'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { videoActions } from '../actions/youtube.actions'
@@ -51,8 +50,7 @@ export class VideoEffects {
   constructor(
     private actions$: Actions,
     private youtubeHttpService: YoutubeHttpService,
-    // eslint-disable-next-line @ngrx/no-typed-global-store
-    private readonly store: Store<{ videoState: VideoState }>,
+    private readonly store: Store,
     private searchWordService: SearchWordService,
   ) {
     this.searchWordService.searchWord$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((word) => {

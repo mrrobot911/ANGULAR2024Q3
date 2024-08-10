@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, Inject } from '@angular/core'
 import { ICONS_MAP } from '@core/tokens'
 import { Store } from '@ngrx/store'
 import { selectFavoriteVideo } from '@redux/selectors/youtube.selector'
-import { VideoState } from '@redux/state.model'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { IconsMap } from '@shared/models/icons.model'
 import { SearchItem } from '@youtube/models/search-item.model'
@@ -20,8 +19,7 @@ export class FavoriteComponent {
   buttonType = ButtonType
 
   constructor(
-    // eslint-disable-next-line @ngrx/no-typed-global-store
-    private readonly store: Store<{ videoState: VideoState }>,
+    private readonly store: Store,
     @Inject(ICONS_MAP) public iconsMap: IconsMap,
   ) {}
 }
