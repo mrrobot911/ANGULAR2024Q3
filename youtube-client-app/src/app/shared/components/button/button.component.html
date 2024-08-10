@@ -11,7 +11,7 @@
 </ng-template>
 
 <ng-template #defaultButton>
-  <button mat-flat-button [ngClass]="buttonClass" [disabled]="isDisabled">
+  <button mat-flat-button [ngClass]="buttonClass" [disabled]="isDisabled" [type]="type ? type : 'button'">
     <ng-content />
   </button>
 </ng-template>
