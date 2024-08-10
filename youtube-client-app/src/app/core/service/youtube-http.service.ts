@@ -26,27 +26,14 @@ export class YoutubeHttpService {
       switchMap((searchResponse) => {
         const videoIDs = searchResponse.items.map((item) => item.id.videoId).join(',')
         return forkJoin({
-          searchResponse: of(searchResponse),
+          token: of(searchResponse.nextPageToken),
           videoDetails: this.getVideoById(videoIDs),
         })
       }),
-      map(({ searchResponse, videoDetails }) => {
-        const itemsWithDetails = searchResponse.items.map((item, index) => ({
-          ...item,
-          id: item.id.videoId,
-          snippet: {
-            ...item.snippet,
-            ...videoDetails.items[index]?.snippet,
-          },
-          statistics: videoDetails.items[index]?.statistics,
-        }))
-
-        return {
-          ...searchResponse,
-          items: itemsWithDetails,
-          nextPageToken: searchResponse.nextPageToken,
-        } as SearchResponce
-      }),
+      map(({ token, videoDetails }) => ({
+        ...videoDetails,
+        nextPageToken: token,
+      })),
       catchError((error: HttpErrorResponse) => {
         console.error('Error fetching video list:', error)
         return throwError(() => new Error('Error fetching video list'))
