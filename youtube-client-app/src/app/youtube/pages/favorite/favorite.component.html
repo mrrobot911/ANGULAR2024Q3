@@ -6,7 +6,7 @@
     [routerLink]="['..']"
   />
   <div *ngIf="cards.length > 0; else noData" class="card-container">
-    <youtube-search-item *ngFor="let card of cards" [card]="card" />
+    <youtube-search-item *ngFor="let card of cards" [card]="card" route=".." />
   </div>
 </ng-container>
 

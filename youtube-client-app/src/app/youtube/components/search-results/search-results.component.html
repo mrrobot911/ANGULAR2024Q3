@@ -18,6 +18,7 @@
         <youtube-search-item
           *ngFor="let item of items | containWord: (filterWord$ | async) || '' | sort: filterDirection"
           [card]="item"
+          route=""
         />
       </div>
     </ng-container>

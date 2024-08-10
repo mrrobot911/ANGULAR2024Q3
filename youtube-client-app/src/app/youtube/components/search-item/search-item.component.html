@@ -7,7 +7,11 @@
     </ng-container>
 
     <h4 class="title" [title]="card.snippet.title">{{ card.snippet.title }}</h4>
-    <youtube-button [buttonType]="buttonType.flat" buttonClass="card" [routerLink]="card.id">
+    <youtube-button
+      [buttonType]="buttonType.flat"
+      buttonClass="card"
+      [routerLink]="route ? [route, card.id] : card.id"
+    >
       more...
     </youtube-button>
   </mat-card-content>

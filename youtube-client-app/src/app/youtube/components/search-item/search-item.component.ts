@@ -16,6 +16,8 @@ export class SearchItemComponent {
 
   @Input() card!: SearchItem | CustomSearchItem
 
+  @Input() route!: string
+
   constructor(private readonly store: Store) {}
 
   get searchItemCard(): SearchItem | null {
