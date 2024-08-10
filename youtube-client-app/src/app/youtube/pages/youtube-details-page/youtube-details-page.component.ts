@@ -35,7 +35,6 @@ export class YoutubeDetailsPageComponent implements OnInit {
     }
   }
 
-  // eslint-disable-next-line class-methods-use-this
   searchItemCard(data: SearchItem | CustomSearchItem): SearchItem | null {
     return 'statistics' in data ? data : null
   }
