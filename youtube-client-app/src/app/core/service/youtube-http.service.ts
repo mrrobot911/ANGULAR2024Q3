@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { SearchResponce, SearchResponceDTO } from '@youtube/models/search-response.model'
-import { catchError, forkJoin, map, Observable, of, switchMap, throwError } from 'rxjs'
+import { catchError, map, Observable, switchMap, throwError } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -11,29 +11,24 @@ export class YoutubeHttpService {
 
   private size = 20
 
-  getVideoList(querry: string, nextPageToken?: string): Observable<SearchResponce> {
-    let params = new HttpParams()
+  getVideoList(query: string, nextPageToken?: string): Observable<SearchResponce> {
+    const params = new HttpParams()
       .set('type', 'video')
       .set('part', 'snippet')
       .set('maxResults', this.size)
-      .set('q', querry)
-
-    if (nextPageToken) {
-      params = params.set('pageToken', nextPageToken)
-    }
+      .set('q', query)
+      .set('pageToken', nextPageToken || '')
 
     return this.http.get<SearchResponceDTO>('search', { params }).pipe(
       switchMap((searchResponse) => {
         const videoIDs = searchResponse.items.map((item) => item.id.videoId).join(',')
-        return forkJoin({
-          token: of(searchResponse.nextPageToken),
-          videoDetails: this.getVideoById(videoIDs),
-        })
+        return this.getVideoById(videoIDs).pipe(
+          map((videoDetails) => ({
+            ...videoDetails,
+            nextPageToken: searchResponse.nextPageToken,
+          })),
+        )
       }),
-      map(({ token, videoDetails }) => ({
-        ...videoDetails,
-        nextPageToken: token,
-      })),
       catchError((error: HttpErrorResponse) => {
         console.error('Error fetching video list:', error)
         return throwError(() => new Error('Error fetching video list'))
