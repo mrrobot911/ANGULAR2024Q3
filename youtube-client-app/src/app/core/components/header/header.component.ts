@@ -43,6 +43,7 @@ export class HeaderComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.isSearchPage = this.router.url.endsWith('youtube')
     this.router.events
       .pipe(
         takeUntilDestroyed(this.destroyRef),
@@ -50,7 +51,7 @@ export class HeaderComponent implements OnInit {
         watch(this.cdr),
       )
       .subscribe(() => {
-        this.isSearchPage = this.router.url.endsWith('/youtube')
+        this.isSearchPage = this.router.url.endsWith('youtube')
       })
 
     this.userName$ = this.authService.userName$

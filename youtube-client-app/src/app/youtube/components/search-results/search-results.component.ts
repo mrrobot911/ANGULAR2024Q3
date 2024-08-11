@@ -6,13 +6,14 @@ import {
   DestroyRef,
   inject,
   Inject,
+  signal,
 } from '@angular/core'
 import { map, Observable } from 'rxjs'
 import { SearchWordService } from '@core/service/search-word.service'
 import { FilterByValueService } from '@youtube/services/filter-by-value.service'
 import { FilterByWordService } from '@youtube/services/filter-by-word.service'
 import { watch } from '@shared/helpers/mark-for-check-pipe'
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop'
 import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 import { Store } from '@ngrx/store'
 import { selectIsLoading, selectPage, selectVideosPerPage } from '@redux/selectors/youtube.selector'
@@ -30,7 +31,7 @@ import { ICONS_MAP } from '@core/tokens'
 export class SearchResultsComponent implements OnInit {
   buttonType = ButtonType
 
-  pageNumber = 0
+  pageNumber = signal(0)
 
   items$ = this.store.select(selectVideosPerPage)
 
@@ -65,16 +66,11 @@ export class SearchResultsComponent implements OnInit {
       .subscribe((direction) => {
         this.filterDirection = direction
       })
-    this.store
-      .select(selectPage)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((number) => {
-        this.pageNumber = number
-      })
+    this.pageNumber.update((pre) => toSignal(this.store.select(selectPage))() ?? pre)
   }
 
   prevPage() {
-    if (this.pageNumber <= 0) {
+    if (this.pageNumber() <= 0) {
       return
     }
     this.store.dispatch(videoActions.changePageNumber({ number: -1 }))

@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, OnInit } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  WritableSignal,
+} from '@angular/core'
 import { ToggleFilterBlockService } from '@core/service/toggle-filter-block.service'
 import { SearchWordService } from '@core/service/search-word.service'
 import { FilterByWordService } from '@youtube/services/filter-by-word.service'
@@ -22,7 +30,7 @@ export class FiltersComponent implements OnInit {
 
   hasSearchWord!: boolean
 
-  isOpened!: boolean
+  isOpen!: WritableSignal<boolean>
 
   private destroyRef = inject(DestroyRef)
 
@@ -33,7 +41,9 @@ export class FiltersComponent implements OnInit {
     private wordSearchService: SearchWordService,
     private filtersControllerService: FiltersControllerService,
     private cdr: ChangeDetectorRef,
-  ) {}
+  ) {
+    this.isOpen = this.toggleService.isOpen
+  }
 
   ngOnInit(): void {
     this.wordSearchService.searchWord$
@@ -45,20 +55,16 @@ export class FiltersComponent implements OnInit {
       .subscribe((word) => {
         this.hasSearchWord = Boolean(word)
       })
-
-    this.toggleService.isOpen$.pipe(takeUntilDestroyed(this.destroyRef), watch(this.cdr)).subscribe((isOpen) => {
-      this.isOpened = isOpen
-    })
   }
 
   sortByWord(word: string) {
-    if (this.isOpened && this.hasSearchWord) {
+    if (this.isOpen() && this.hasSearchWord) {
       this.wordFilterService.setFilterWord(word)
     }
   }
 
   sortByValue(param: ButtonsName) {
-    if (this.isOpened && this.hasSearchWord) {
+    if (this.isOpen() && this.hasSearchWord) {
       this.valueFilterService.setFilterWord(param)
     }
   }

@@ -1,19 +1,12 @@
-import { Injectable } from '@angular/core'
-import { BehaviorSubject, Observable } from 'rxjs'
+import { Injectable, signal } from '@angular/core'
 
 @Injectable({
   providedIn: 'root',
 })
 export class ToggleFilterBlockService {
-  private isOpenSubject: BehaviorSubject<boolean> = new BehaviorSubject(false)
-
-  isOpen$: Observable<boolean> = this.isOpenSubject.asObservable()
+  isOpen = signal(false)
 
   setToggle(): void {
-    this.isOpenSubject.next(!this.isOpenSubject.value)
-  }
-
-  getToggleValue(): boolean {
-    return this.isOpenSubject.value
+    this.isOpen.update((value) => !value)
   }
 }
