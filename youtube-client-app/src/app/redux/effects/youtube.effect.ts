@@ -2,9 +2,9 @@
 import { DestroyRef, inject, Injectable } from '@angular/core'
 import { YoutubeHttpService } from '@core/service/youtube-http.service'
 import { Actions, createEffect, ofType } from '@ngrx/effects'
-import { catchError, map, switchMap, of, withLatestFrom } from 'rxjs'
+import { catchError, map, switchMap, of, withLatestFrom, take } from 'rxjs'
 import { Store } from '@ngrx/store'
-import { selectPages, selectToken } from '@redux/selectors/youtube.selector'
+import { selectPages, selectToken, selectVideoById } from '@redux/selectors/youtube.selector'
 import { SearchWordService } from '@core/service/search-word.service'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { videoActions } from '../actions/youtube.actions'
@@ -42,6 +42,25 @@ export class VideoEffects {
         }
         return of()
       }),
+    )
+  })
+
+  loadVideoById$ = createEffect(() => {
+    return this.actions$.pipe(
+      ofType(videoActions.fetchVideoById),
+      switchMap(({ id }) =>
+        this.store.select(selectVideoById(id)).pipe(
+          take(1),
+          switchMap((video) => {
+            if (video) {
+              return of(videoActions.fetchVideoByIdSuccess({ video }))
+            }
+            return this.youtubeHttpService.getVideoById(id).pipe(
+              map(({ items }) => videoActions.fetchVideoByIdSuccess({ video: items[0] })),
+              catchError((error) => of(videoActions.fetchVideoByIdFailure({ error: error.message }))),
+            )
+          }),
+        )),
     )
   })
 

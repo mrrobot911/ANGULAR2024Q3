@@ -6,8 +6,9 @@ import { SearchItem } from '@youtube/models/search-item.model'
 import { Observable } from 'rxjs'
 import { IconsMap } from '@shared/models/icons.model'
 import { Store } from '@ngrx/store'
-import { selectVideoById } from '@redux/selectors/youtube.selector'
+import { selectVideoByIdSuccess } from '@redux/selectors/youtube.selector'
 import { CustomSearchItem } from '@youtube/models/custom-search-item.model'
+import { videoActions } from '@redux/actions/youtube.actions'
 
 @Component({
   selector: 'youtube-details-page',
@@ -18,7 +19,7 @@ import { CustomSearchItem } from '@youtube/models/custom-search-item.model'
 export class YoutubeDetailsPageComponent implements OnInit {
   buttonType = ButtonType
 
-  cardData$!: Observable<SearchItem | CustomSearchItem | undefined>
+  cardData$!: Observable<SearchItem | CustomSearchItem | null>
 
   constructor(
     private readonly store: Store,
@@ -29,7 +30,8 @@ export class YoutubeDetailsPageComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id')
     if (id) {
-      this.cardData$ = this.store.select(selectVideoById(id))
+      this.store.dispatch(videoActions.fetchVideoById({ id }))
+      this.cardData$ = this.store.select(selectVideoByIdSuccess)
     }
   }
 

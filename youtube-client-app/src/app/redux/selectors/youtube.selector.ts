@@ -18,7 +18,11 @@ export const selectIsLoading = createSelector(selectFeature, (state) => state.is
 export const selectFavoriteVideo = createSelector(selectFeature, (state) => state.favoriteVideos)
 
 export const selectVideoById = (videoId: string) =>
-  createSelector(selectVideos, (videos) => videos.find((video) => video.id === videoId))
+  createSelector(selectVideos, (state) => state.find((video) => video.id === videoId))
+
+export const selectVideoByIdSuccess = createSelector(selectFeature, (state) => state.videoById.success)
+
+export const selectVideoByIdFailure = createSelector(selectFeature, (state) => state.videoById.failure)
 
 export const selectVideosPerPage = createSelector(
   selectVideos,

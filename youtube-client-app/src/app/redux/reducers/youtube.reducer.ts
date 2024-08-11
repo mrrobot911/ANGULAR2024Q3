@@ -6,11 +6,14 @@ export const initialState: VideoState = {
   videos: [],
   favoriteVideos: [],
   customVideos: [],
+  videoById: {
+    success: null,
+    failure: '',
+  },
   actualPage: 0,
   totalDownlodPages: 0,
   nextPageToken: '',
   slug: 20,
-  isFetched: false,
   isLoading: false,
   error: null,
 }
@@ -61,7 +64,6 @@ export const videosReducer = createReducer(
       ...state,
       totalDownlodPages: state.totalDownlodPages + 1,
       isLoading: false,
-      isFetched: true,
       nextPageToken,
       videos: [...state.customVideos, ...videos],
     }),
@@ -87,9 +89,38 @@ export const videosReducer = createReducer(
       ...state,
       totalDownlodPages: state.totalDownlodPages + 1,
       isLoading: false,
-      isFetched: true,
       nextPageToken,
       videos: [...state.videos, ...videos],
+    }),
+  ),
+  on(
+    videoActions.fetchVideoById,
+    (state): VideoState => ({
+      ...state,
+      videoById: {
+        failure: '',
+        success: null,
+      },
+    }),
+  ),
+  on(
+    videoActions.fetchVideoByIdSuccess,
+    (state, { video }): VideoState => ({
+      ...state,
+      videoById: {
+        failure: '',
+        success: video,
+      },
+    }),
+  ),
+  on(
+    videoActions.fetchVideoByIdFailure,
+    (state, { error }): VideoState => ({
+      ...state,
+      videoById: {
+        failure: error,
+        success: null,
+      },
     }),
   ),
 )
