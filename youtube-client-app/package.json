@@ -10,10 +10,6 @@
     "lint": "ng lint",
     "prepare": "husky"
   },
-  "jest": {
-    "preset": "jest-preset-angular",
-    "setupTestFrameworkScriptFile": "<rootDir>/setup-jest.ts"
-  },
   "private": true,
   "dependencies": {
     "@angular/animations": "^18.0.0",
@@ -59,6 +55,7 @@
     "jest": "^29.7.0",
     "lint-staged": "^15.2.7",
     "prettier": "^3.3.2",
+    "ts-node": "^10.9.2",
     "typescript": "~5.4.2"
   }
 }
