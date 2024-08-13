@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
+import { provideMockStore } from '@ngrx/store/testing'
+import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { AdminComponent } from './admin.component'
 
 describe('AdminComponent', () => {
@@ -9,6 +11,8 @@ describe('AdminComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AdminComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [provideMockStore({})],
     }).compileComponents()
 
     fixture = TestBed.createComponent(AdminComponent)
