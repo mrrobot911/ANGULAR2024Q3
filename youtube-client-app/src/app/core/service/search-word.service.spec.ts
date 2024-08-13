@@ -1,7 +1,6 @@
-import { TestBed } from '@angular/core/testing'
+import { fakeAsync, TestBed, tick } from '@angular/core/testing'
 import { provideMockStore, MockStore } from '@ngrx/store/testing'
 
-import { TestScheduler } from 'rxjs/testing'
 import { videoActions } from '@redux/actions/youtube.actions'
 import { SearchWordService } from './search-word.service'
 
@@ -9,39 +8,67 @@ describe('SearchWordService', () => {
   let service: SearchWordService
   let store: MockStore
   let dispatchSpy: jest.SpyInstance
-  let testScheduler: TestScheduler
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [SearchWordService, provideMockStore({})],
+      providers: [SearchWordService, provideMockStore()],
     })
 
     service = TestBed.inject(SearchWordService)
     store = TestBed.inject(MockStore)
+
     dispatchSpy = jest.spyOn(store, 'dispatch')
   })
 
-  afterEach(() => {
-    jest.clearAllMocks()
+  it('should create the service', () => {
+    expect(service).toBeTruthy()
   })
 
-  it('should debounce and filter search terms', () => {
-    testScheduler.run(({ cold, expectObservable }) => {
-      const searchTerms = cold('-a-b---c---|', { a: 'ab', b: 'abc', c: 'abcd' })
-      const expected = '--- 1s 500ms b---c---|'
+  it('should dispatch fetchVideos action when a valid word is set', (done) => {
+    const word = 'hello'
 
-      searchTerms.subscribe((term) => service.setSearchWord(term))
+    service.setSearchWord(word)
 
-      expectObservable(service.searchWord$).toBe(expected, { b: 'abc', c: 'abcd' })
+    service.searchWord$.subscribe({
+      next: () => {
+        expect(dispatchSpy).toHaveBeenCalledWith(videoActions.fetchVideos({ word }))
+        done()
+      },
     })
   })
 
-  it('should dispatch fetchVideos action', () => {
-    testScheduler.run(({ cold }) => {
-      const searchTerms = cold('-a|', { a: 'video' })
-      searchTerms.subscribe((term) => service.setSearchWord(term))
+  it('should not dispatch fetchVideos action if the word is shorter than 3 characters', fakeAsync(() => {
+    const word = 'he'
 
-      expect(dispatchSpy).toHaveBeenCalledWith(videoActions.fetchVideos({ word: 'video' }))
+    service.setSearchWord(word)
+
+    let hasNextBeenCalled = false
+
+    service.searchWord$.subscribe({
+      next: () => {
+        hasNextBeenCalled = true
+      },
+    })
+
+    tick(1000)
+
+    expect(hasNextBeenCalled).toBe(false)
+
+    expect(dispatchSpy).not.toHaveBeenCalled()
+  }))
+
+  it('should debounce the input by 1000ms', (done) => {
+    const word = 'hello'
+    const startTime = Date.now()
+
+    service.setSearchWord(word)
+
+    service.searchWord$.subscribe({
+      next: () => {
+        const elapsed = Date.now() - startTime
+        expect(elapsed).toBeGreaterThanOrEqual(1000)
+        done()
+      },
     })
   })
 })
