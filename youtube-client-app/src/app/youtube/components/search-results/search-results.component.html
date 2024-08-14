@@ -13,7 +13,7 @@
   </div>
 
   <ng-template #loadedTemplate>
-    <ng-container *ngIf="items$ | async as items">
+    <ng-container *ngIf="itemsSignal() as items">
       <div *ngIf="items.length > 0; else noData" class="card-container">
         <youtube-search-item
           *ngFor="let item of items | containWord: (filterWord$ | async) || '' | sort: filterDirection"
@@ -41,7 +41,7 @@
   <ng-template #noData>
     <ng-container *ngIf="isLoading$ | async as isLoading">
       <p *ngIf="isLoading" class="spinner">Loading...</p>
-      <p *ngIf="!isLoading" class="spinner">No data was found</p>
+      <p *ngIf="!isLoading" class="spinner">{{ errorSignal() }}</p>
     </ng-container>
   </ng-template>
 </ng-container>

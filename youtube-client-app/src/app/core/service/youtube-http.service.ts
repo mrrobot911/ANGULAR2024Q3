@@ -1,7 +1,8 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
-import { Injectable } from '@angular/core'
+import { Injectable, signal } from '@angular/core'
+import { SearchItem } from '@youtube/models/search-item.model'
 import { SearchResponce, SearchResponceDTO } from '@youtube/models/search-response.model'
-import { catchError, map, Observable, switchMap, throwError } from 'rxjs'
+import { catchError, map, Observable, switchMap, tap, throwError } from 'rxjs'
 
 @Injectable({
   providedIn: 'root',
@@ -9,9 +10,13 @@ import { catchError, map, Observable, switchMap, throwError } from 'rxjs'
 export class YoutubeHttpService {
   constructor(private http: HttpClient) {}
 
+  videoListSignal = signal<SearchItem[] | []>([])
+
+  errorSignal = signal<string | null>(null)
+
   private size = 20
 
-  getVideoList(query: string, nextPageToken?: string): Observable<SearchResponce> {
+  getVideoList(query: string, nextPageToken?: string) {
     const params = new HttpParams()
       .set('type', 'video')
       .set('part', 'snippet')
@@ -23,6 +28,7 @@ export class YoutubeHttpService {
       switchMap((searchResponse) => {
         const videoIDs = searchResponse.items.map((item) => item.id.videoId).join(',')
         return this.getVideoById(videoIDs).pipe(
+          tap((resp) => this.videoListSignal.set(resp.items)),
           map((videoDetails) => ({
             ...videoDetails,
             nextPageToken: searchResponse.nextPageToken,
@@ -30,7 +36,7 @@ export class YoutubeHttpService {
         )
       }),
       catchError((error: HttpErrorResponse) => {
-        console.error('Error fetching video list:', error)
+        this.errorSignal.set(error.message)
         return throwError(() => new Error('Error fetching video list'))
       }),
     )

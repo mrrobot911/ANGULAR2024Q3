@@ -16,11 +16,12 @@ import { watch } from '@shared/helpers/mark-for-check-pipe'
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop'
 import { ButtonSortName } from '@shared/enums/button-sort-name.enum'
 import { Store } from '@ngrx/store'
-import { selectIsLoading, selectPage, selectVideosPerPage } from '@redux/selectors/youtube.selector'
+import { selectIsLoading, selectPage } from '@redux/selectors/youtube.selector'
 import { ButtonType } from '@shared/enums/button-type.enum'
 import { videoActions } from '@redux/actions/youtube.actions'
 import { IconsMap } from '@shared/models/icons.model'
 import { ICONS_MAP } from '@core/tokens'
+import { YoutubeHttpService } from '@core/service/youtube-http.service'
 
 @Component({
   selector: 'youtube-search-results',
@@ -33,7 +34,9 @@ export class SearchResultsComponent implements OnInit {
 
   pageNumber = signal(0)
 
-  items$ = this.store.select(selectVideosPerPage)
+  itemsSignal = this.youtubeHttpService.videoListSignal
+
+  errorSignal = this.youtubeHttpService.errorSignal
 
   isLoading$ = this.store.select(selectIsLoading)
 
@@ -50,6 +53,7 @@ export class SearchResultsComponent implements OnInit {
   constructor(
     @Inject(ICONS_MAP) public iconsMap: IconsMap,
     private readonly store: Store,
+    private youtubeHttpService: YoutubeHttpService,
     private searchWordService: SearchWordService,
     private filterValueService: FilterByValueService,
     private filterWordService: FilterByWordService,
