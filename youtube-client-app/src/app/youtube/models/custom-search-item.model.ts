@@ -7,7 +7,7 @@ interface ThumbnailList {
   maxres: Thumbnail
 }
 
-interface Snippet {
+interface CustomSnippet {
   publishedAt: string
   title: string
   description: string
@@ -17,5 +17,5 @@ interface Snippet {
 
 export interface CustomSearchItem {
   id: string
-  snippet: Snippet
+  snippet: CustomSnippet
 }

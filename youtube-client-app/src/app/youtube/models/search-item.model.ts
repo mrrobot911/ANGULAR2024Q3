@@ -4,7 +4,7 @@ interface Thumbnail {
   height: number
 }
 
-interface ThumbnailList {
+export interface ThumbnailList {
   default: Thumbnail
   medium: Thumbnail
   high: Thumbnail
@@ -24,7 +24,7 @@ interface Localized {
   description: string
 }
 
-interface Snippet {
+export interface Snippet {
   publishedAt: string
   channelId: string
   title: string

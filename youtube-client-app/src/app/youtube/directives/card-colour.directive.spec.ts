@@ -1,13 +1,19 @@
-import { Renderer2 } from '@angular/core'
+import { Component, Renderer2 } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { CardColourDirective } from './card-colour.directive'
-import { TestComponent } from './test.component'
 import { MockRenderer2 } from './mockRenderer2'
 
 describe('CardColourDirective', () => {
   let fixture: ComponentFixture<TestComponent>
   let component: TestComponent
   let element: HTMLElement
+
+  @Component({
+    template: '<div [youtubeCardColour]="date"></div>',
+  })
+  class TestComponent {
+    date = '2024-01-01T00:00:00Z'
+  }
 
   beforeEach(() => {
     TestBed.configureTestingModule({

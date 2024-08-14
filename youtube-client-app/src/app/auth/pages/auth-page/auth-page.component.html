@@ -5,7 +5,9 @@
       <mat-label>Login</mat-label>
       <input formControlName="login" matInput placeholder="Enter your login" />
       <ng-container *ngIf="login?.invalid && login?.touched">
-        <mat-error class="error" *ngIf="login?.errors?.['required']">Please enter a login email</mat-error>
+        <mat-error class="error loginError" *ngIf="login?.errors?.['required']"
+          >Please enter a login email</mat-error
+        >
         <mat-error class="error" *ngIf="login?.errors?.['email']">The login email is invalid</mat-error>
       </ng-container>
     </mat-form-field>
@@ -14,7 +16,9 @@
       <mat-label>Password</mat-label>
       <input formControlName="password" matInput placeholder="Enter your password" />
       <ng-container *ngIf="password?.invalid && password?.touched">
-        <mat-error class="error" *ngIf="password?.errors?.['required']">Please enter a password</mat-error>
+        <mat-error class="error passwordError" *ngIf="password?.errors?.['required']"
+          >Please enter a password</mat-error
+        >
         <mat-error class="error" *ngIf="password?.errors?.['passwordStrength']">
           {{ password?.errors?.['passwordStrength'].message }}
         </mat-error>
