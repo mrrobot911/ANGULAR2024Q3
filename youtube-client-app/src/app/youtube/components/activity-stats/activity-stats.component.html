@@ -2,7 +2,7 @@
   <youtube-button
     [buttonType]="buttonType.icon"
     [icon]="iconsMap['favoriteCount']"
-    [color]="isFavorite ? 'gold' : 'black'"
+    [color]="isFavorite() ? 'gold' : 'black'"
     (click)="toggleFavorite()"
     buttonClass="icon"
   />

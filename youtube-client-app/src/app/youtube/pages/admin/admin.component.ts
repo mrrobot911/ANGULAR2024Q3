@@ -18,9 +18,9 @@ export class AdminComponent {
   buttonType = ButtonType
 
   constructor(
-    private builder: FormBuilder,
+    private readonly builder: FormBuilder,
     private readonly store: Store,
-    private router: Router,
+    private readonly router: Router,
   ) {
     this.form = this.builder.group({
       title: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
@@ -39,25 +39,27 @@ export class AdminComponent {
   }
 
   onSubmit(): void {
-    if (this.form.valid) {
-      this.store.dispatch(
-        videoActions.addCustomVideo({
-          video: {
-            id: new Date().toString(),
-            snippet: {
-              title: this.form.get('title')?.value,
-              description: this.form.get('description')?.value,
-              thumbnails: {
-                medium: this.form.get('image')?.value,
-                maxres: this.form.get('image')?.value,
-              },
-              tags: this.form.get('tags')?.value,
-              publishedAt: this.form.get('creationDate')?.value,
-            },
-          },
-        }),
-      )
+    if (!this.form.valid) {
+      return
     }
+    this.store.dispatch(
+      videoActions.addCustomVideo({
+        video: {
+          id: new Date().toString(),
+          isCustom: true,
+          snippet: {
+            title: this.form.get('title')?.value,
+            description: this.form.get('description')?.value,
+            thumbnails: {
+              medium: this.form.get('image')?.value,
+              maxres: this.form.get('image')?.value,
+            },
+            tags: this.form.get('tags')?.value,
+            publishedAt: this.form.get('creationDate')?.value,
+          },
+        },
+      }),
+    )
     this.router.navigate(['youtube'])
   }
 

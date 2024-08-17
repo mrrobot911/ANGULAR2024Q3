@@ -18,4 +18,5 @@ interface Snippet {
 export interface CustomSearchItem {
   id: string
   snippet: Snippet
+  isCustom: boolean
 }

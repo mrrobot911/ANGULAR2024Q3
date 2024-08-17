@@ -29,8 +29,8 @@ export class SortPipe implements PipeTransform {
     value: Array<SearchItem | CustomSearchItem>,
     params: ButtonSortName,
   ): Array<SearchItem | CustomSearchItem> {
-    const searchItems = value.filter((item): item is SearchItem => 'statistics' in item)
-    const customItems = value.filter((item): item is CustomSearchItem => !('statistics' in item))
+    const searchItems = value.filter((item): item is SearchItem => !('isCustom' in item))
+    const customItems = value.filter((item): item is CustomSearchItem => 'isCustom' in item)
     const sortFn = this.sortMap.get(params)
     const result = sortFn ? sortFn(searchItems) : value
     return [...customItems, ...result]

@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, Input, Inject, OnInit, DestroyRef, inject } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  Inject,
+  OnInit,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ICONS_MAP } from '@core/tokens'
 import { Store } from '@ngrx/store'
@@ -19,7 +28,7 @@ export class ActivityStatsComponent implements OnInit {
 
   buttonType = ButtonType
 
-  isFavorite!: boolean
+  isFavorite = signal(false)
 
   private destroyRef = inject(DestroyRef)
 
@@ -33,12 +42,12 @@ export class ActivityStatsComponent implements OnInit {
       .select(selectFavoriteStatus(this.card.id))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((favorite) => {
-        this.isFavorite = favorite
+        this.isFavorite.set(favorite)
       })
   }
 
   toggleFavorite() {
-    if (this.isFavorite) {
+    if (this.isFavorite()) {
       this.store.dispatch(videoActions.removeFavoriteVideo({ id: this.card.id }))
     } else {
       this.store.dispatch(videoActions.addFavoriteVideo({ video: this.card }))
